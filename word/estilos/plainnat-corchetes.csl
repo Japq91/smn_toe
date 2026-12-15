@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0"
+       demote-non-dropping-particle="never" default-locale="en-US">
+  <!-- Imita natbib + plainnat tal como sale en informe_e1_revisado.pdf:
+       citas "Autor [año]" / "[Autor, año]" y bibliografia alfabetica con
+       nombres completos. Para usar "y" en lugar de "and", cambiar el
+       termino "and" abajo. -->
+  <info>
+    <title>plainnat con corchetes (informe E1)</title>
+    <id>plainnat-corchetes-informe-e1</id>
+    <updated>2026-10-12T00:00:00+00:00</updated>
+  </info>
+  <locale>
+    <terms>
+      <term name="and">and</term>
+      <term name="et-al">et al.</term>
+      <term name="in">In</term>
+      <term name="page" form="long"><single>page</single><multiple>pages</multiple></term>
+    </terms>
+  </locale>
+
+  <macro name="autores-cita">
+    <names variable="author">
+      <name form="short" and="text" delimiter=", "/>
+      <substitute><names variable="editor"/><text variable="title"/></substitute>
+    </names>
+  </macro>
+  <macro name="anio">
+    <date variable="issued"><date-part name="year"/></date>
+  </macro>
+  <macro name="autores-bib">
+    <names variable="author">
+      <name and="text" delimiter=", " delimiter-precedes-last="contextual"
+            initialize="false"/>
+      <substitute><names variable="editor"/></substitute>
+    </names>
+  </macro>
+  <macro name="doi">
+    <text variable="DOI" prefix="doi: "/>
+  </macro>
+
+  <citation et-al-min="3" et-al-use-first="1" disambiguate-add-year-suffix="true"
+            collapse="year" cite-group-delimiter=", ">
+    <layout prefix="[" suffix="]" delimiter="; ">
+      <group delimiter=", ">
+        <text macro="autores-cita"/>
+        <text macro="anio"/>
+      </group>
+      <text variable="locator" prefix=", "/>
+    </layout>
+  </citation>
+
+  <bibliography hanging-indent="true" entry-spacing="0">
+    <sort>
+      <key macro="autores-cita" names-min="99" names-use-first="99"/>
+      <key variable="author"/>
+      <key macro="anio"/>
+    </sort>
+    <layout>
+      <group delimiter=". " suffix=".">
+        <text macro="autores-bib"/>
+        <text variable="title"/>
+        <choose>
+          <if type="article-journal">
+            <group delimiter=", ">
+              <text variable="container-title"/>
+              <group>
+                <text variable="volume"/>
+                <text variable="issue" prefix="(" suffix=")"/>
+                <text variable="page" prefix=":"/>
+              </group>
+              <text macro="anio"/>
+            </group>
+          </if>
+          <else-if type="chapter paper-conference">
+            <group delimiter=", ">
+              <group delimiter=" ">
+                <text term="in"/>
+                <text variable="container-title"/>
+              </group>
+              <group delimiter=" ">
+                <text term="volume"/>
+                <text variable="volume"/>
+                <text value="of"/>
+                <text variable="collection-title"/>
+              </group>
+              <group delimiter=" ">
+                <label variable="page" form="long"/>
+                <text variable="page"/>
+              </group>
+            </group>
+            <group delimiter=", ">
+              <text variable="publisher"/>
+              <text macro="anio"/>
+            </group>
+          </else-if>
+          <else-if type="thesis">
+            <group delimiter=", ">
+              <text variable="genre"/>
+              <text variable="publisher"/>
+              <text variable="publisher-place"/>
+              <text macro="anio"/>
+            </group>
+          </else-if>
+          <else>
+            <group delimiter=", ">
+              <text variable="container-title"/>
+              <text variable="publisher"/>
+              <text macro="anio"/>
+            </group>
+          </else>
+        </choose>
+        <text macro="doi"/>
+      </group>
+    </layout>
+  </bibliography>
+</style>

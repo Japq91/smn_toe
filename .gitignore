@@ -103,3 +103,7 @@ e3_informe/informe_e3*.fls
 /TDR_COSTA_NORTE_p1_completado_4meses.docx
 /tdr_senamhi.txt
 scripts_e2/actualizacion_manual.txt
+# Version Word de los informes (word/convertir.sh): el .docx y sus
+# carpetas de trabajo se regeneran, no se versionan. Las herramientas
+# de word/ si se versionan.
+/e*_informe/word/
