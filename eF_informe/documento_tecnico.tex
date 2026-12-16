@@ -1,0 +1,447 @@
+\documentclass[11pt,a4paper]{article}
+
+% ============================================================
+% ESTUDIO TECNICO FINAL (actividad e del TdR) -- Documento 2 de 2:
+% codigo, bases de datos procesadas y logica del pipeline E1--E4.
+% ============================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{geometry}
+\geometry{a4paper,margin=2.3cm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{float}
+\usepackage[titles]{tocloft}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{natbib}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{fancyvrb}
+\usepackage{longtable}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!50!black,
+  urlcolor=blue!60!black,
+  citecolor=blue!50!black,
+  pdftitle={Estudio tecnico final -- Documento tecnico: codigo, datos y pipeline},
+  pdfauthor={Jonathan Paredes}
+}
+
+\urlstyle{tt}
+\newcommand{\archivo}[1]{\begingroup\hypersetup{urlcolor=black}\url{#1}\endgroup}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\fvset{fontsize=\small,frame=single,framesep=2mm}
+
+\captionsetup{font=small,labelfont=bf}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Estudio técnico final -- Documento técnico: código, datos y \emph{pipeline}}
+\fancyhead[R]{\small \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\setlength{\parskip}{0.4em}
+\setlength{\cftbeforesecskip}{1pt}
+\setlength{\cftbeforesubsecskip}{0pt}
+\setlength{\cftbeforetabskip}{1pt}
+\setlength{\parindent}{1.2em}
+
+\begin{document}
+\selectlanguage{spanish}
+
+% ============================================================
+\begin{titlepage}
+\centering
+\noindent\rule{\textwidth}{0.6pt}
+
+\vspace{1.2cm}
+{\Large \bfseries ESTUDIO TÉCNICO FINAL \par}
+\vspace{0.4cm}
+{\large Documento 2 de 2: documento técnico\\
+código, bases de datos procesadas y lógica del \emph{pipeline} \par}
+\vspace{1.0cm}
+\rule{0.7\textwidth}{0.6pt}
+
+\vspace{1.2cm}
+{\normalsize \bfseries Concepto: \par}
+\vspace{0.3cm}
+{\large \bfseries Servicio de asistencia en temas de investigación para evaluar\\
+la influencia del cambio climático en los eventos de El Niño\\
+y sus impactos en el Perú \par}
+
+\vspace{1.4cm}
+{\small Servicio prestado para el SENAMHI \par}
+
+\vspace{1.4cm}
+{\normalsize \bfseries Actividad: \par}
+\vspace{0.2cm}
+{\normalsize Actividad e) del numeral 6 del TDR, parte del cuarto entregable \par}
+
+\vspace{1.2cm}
+\rule{0.7\textwidth}{0.6pt}
+
+\vspace{0.3cm}
+{\small \bfseries Responsable: \par}
+\vspace{0.2cm}
+{\small Ing. Jonathan Aaron Paredes Quispe \par}
+\vspace{0.3cm}
+\rule{0.7\textwidth}{0.6pt}
+
+\vfill
+{\small \bfseries FECHA: \today \par}
+\vspace{0.6cm}
+\noindent\rule{\textwidth}{0.6pt}
+\end{titlepage}
+
+\begingroup
+\setlength{\parskip}{0pt}
+\tableofcontents
+\listoftables
+\endgroup
+\clearpage
+
+% ============================================================
+\section{Propósito}
+\label{sec:proposito}
+% ============================================================
+
+La actividad~(e) del TdR pide que el estudio técnico final integre ``la documentación metodológica, las bases de datos procesadas, los scripts reproducibles, las figuras, tablas y resultados''. Este documento cubre la parte reproducible: describe cómo está organizado el código del repositorio \archivo{smn_toe}, qué hace cada paso, qué datos produce, qué decisiones de método están fijadas en el código y cómo se vuelven a obtener todos los resultados desde cero. Los resultados y su interpretación están en el \emph{Estudio final} (Documento~1) y en los informes de cada entregable.
+
+El documento sigue el orden lógico del trabajo: primero los principios comunes (Sección~\ref{sec:principios}), después la cadena completa de datos (Sección~\ref{sec:cadena}), cada entregable paso a paso (Secciones~\ref{sec:e1}--\ref{sec:e4}), las bases de datos (Sección~\ref{sec:datos}), las decisiones de método (Sección~\ref{sec:decisiones}), la verificación (Sección~\ref{sec:verificacion}) y cómo reproducir y mantener el \emph{pipeline} (Secciones~\ref{sec:reproducir} y~\ref{sec:mantener}).
+
+% ============================================================
+\section{Principios del código}
+\label{sec:principios}
+% ============================================================
+
+Los cuatro entregables siguen las mismas reglas:
+\begin{itemize}[nosep]
+\item \textbf{Un punto de entrada por entregable.} \archivo{run.sh} (E1), \archivo{rune2.sh}, \archivo{rune3.sh} y \archivo{rune4.sh} corren todos los pasos de cálculo, o un rango (\texttt{./rune4.sh r03 r07}). Las figuras tienen su propio orquestador: \archivo{rune2plot.sh}, \archivo{rune3plot.sh}, \archivo{rune4plot.sh}.
+\item \textbf{Pasos numerados e idempotentes.} Repetir un paso con los mismos datos da el mismo resultado. Cada paso lee solo las salidas de pasos anteriores y escribe en una carpeta propia del entregable.
+\item \textbf{Contratos de solo lectura.} Un entregable lee lo que dejó el anterior y nunca lo modifica: E2 lee \archivo{data/processed/masked/} (E1); E3 lee \archivo{masked/} y la selección de E2; E4 lee \archivo{masked/}, E2 y E3.
+\item \textbf{Cálculo separado de las figuras.} Los pasos de cálculo escriben tablas (\texttt{.csv}) y campos (\texttt{.nc}); cada figura sale de su propio script \archivo{plot<codigo>_<nombre>.py}, que solo lee esas salidas. El código de la figura es su número en el informe.
+\item \textbf{Constantes en un solo lugar.} Periodos, escenarios, cajas, umbrales y ventanas están en \archivo{config/*.yaml} y en un módulo común por entregable (\archivo{common_e2.py}, \archivo{common_e3.py}, \archivo{common_e4.py}). Ningún script tiene la lista de escenarios fija.
+\item \textbf{Registro.} Cada orquestador deja un \emph{log} en \archivo{logs/}.
+\end{itemize}
+
+\noindent\textbf{Entorno.} Todo corre en un entorno \texttt{conda} definido en \archivo{environment.yml} (Python~3.11, CDO~2.1.1, \texttt{xarray}, \texttt{netCDF4}, \texttt{numpy}, \texttt{pandas}, \texttt{scipy}, \texttt{scikit-learn}, \texttt{matplotlib}, \texttt{cartopy}, \texttt{geopandas}). Se crea una vez con \texttt{conda env create -f environment.yml}; los orquestadores lo activan solos. La variable \texttt{PYTHONNOUSERSITE=1} evita que paquetes instalados fuera del entorno lo rompan.
+
+% ============================================================
+\section{Estructura del repositorio}
+\label{sec:repo}
+% ============================================================
+
+\begin{Verbatim}
+smn_toe/
+  run.sh  rune2.sh  rune3.sh  rune4.sh          orquestadores del calculo
+  rune2plot.sh  rune3plot.sh  rune4plot.sh      orquestadores de las figuras
+  environment.yml                               entorno conda
+  config/      periods.yaml, domains.yaml, listas de modelos
+  scripts/     E1: descarga, grilla comun, mascara, control de calidad
+  scripts_e2/  E2: p01-p11 + plot*.py + common_e2.py
+  scripts_e3/  E3: q01-q11 + plot*.py + common_e3.py
+  scripts_e4/  E4: r00-r10 + plot*.py + common_e4.py
+  data/raw/        descargas crudas (no se versiona)
+  data/interim/    catalogo ESGF y estado de descargas (no se versiona)
+  data/processed/  masked/ (E1), e2/, e3/, e4/ (no se versiona)
+  figures/     e2/, e3/, e4/  figuras generadas
+  e1_informe/ ... e4_informe/  informes LaTeX y sus figuras
+  eF_informe/  estudio tecnico final (este documento y el Documento 1)
+  logs/        registros de cada corrida
+\end{Verbatim}
+
+Cada carpeta de scripts tiene un \archivo{README.md} con sus decisiones y su lista de pasos, y cada carpeta de \archivo{data/processed/} un \archivo{README.md} con el contenido, las columnas y las unidades de cada archivo. Los datos, los PDF y los papers de referencia no se versionan.
+
+% ============================================================
+\section{La cadena completa}
+\label{sec:cadena}
+% ============================================================
+
+El Cuadro~\ref{tab:cadena} resume cómo fluye la información. La TSM cruda de cada modelo entra una vez, en E1, y desde ahí cada entregable agrega una capa: E2 decide qué modelos usar, E3 qué cambia en el futuro y E4 cuánto de ese cambio es señal frente a ruido.
+
+\begin{table}[htbp]
+\caption{Cadena de datos entre entregables.}
+\label{tab:cadena}
+\centering
+\footnotesize
+\begin{tabular}{@{}lL{4.6cm}L{4.6cm}L{3.4cm}@{}}
+\toprule
+\textbf{Entregable} & \textbf{Entra} & \textbf{Produce} & \textbf{Lo usa} \\
+\midrule
+E1 & TSM cruda de ESGF / Copernicus; ERSSTv5 de NOAA & \archivo{masked/}: TSM mensual 1850--2100 de 40 modelos $\times$ 4 experimentos y ERSSTv5, grilla de 2°, 30°S--30°N, máscara común & E2, E3, E4 \\
+E2 & \archivo{masked/} (\texttt{historical}) & Índices ONI, RONI, ICEN; eventos; \emph{skill score}; \archivo{seleccion_1900-2014.csv} (15 modelos) & E3, E4 \\
+E3 & \archivo{masked/} (historical + SSP); selección de E2 & \archivo{series_cajas_1850-2100.nc}; cambios de estado medio, variabilidad y eventos; síntesis multimodelo & E4 \\
+E4 & \archivo{masked/}; E2; series de E3 & Partición, STN, TOE, ToD, mapas, inventario de productos & Estudio final \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================
+\section{Entregable~1: datos}
+\label{sec:e1}
+% ============================================================
+
+\archivo{run.sh [desde] [hasta] [max_modelos]} corre los pasos del Cuadro~\ref{tab:e1}. Los experimentos que procesa vienen de \archivo{config/periods.yaml} (clave \texttt{escenarios}); el dominio, de \archivo{config/domains.yaml}.
+
+\begin{table}[htbp]
+\caption[Pasos del Entregable~1.]{Pasos del Entregable~1 (\archivo{scripts/}).}
+\label{tab:e1}
+\centering
+\footnotesize
+\begin{tabular}{@{}lL{5.2cm}L{\dimexpr\textwidth-5.2cm-2.2cm-4\tabcolsep\relax}@{}}
+\toprule
+\textbf{Paso} & \textbf{Script} & \textbf{Qué hace} \\
+\midrule
+00 & \archivo{00_setup_env.sh} & Verifica dependencias (CDO, \texttt{wget}, Python) y crea las carpetas \\
+00b & \archivo{00b_build_model_list.py} & Lista todos los modelos CMIP6 con \texttt{tos}/\texttt{Omon} en ESGF que publican \texttt{historical} y los tres SSP bajo una misma grilla (102 candidatos) \\
+01 & \archivo{01_query_esgf_catalog.py} & Busca el miembro común a los cuatro experimentos (prefiere \texttt{r1i1p1f1}) y las URLs de cada archivo; reintenta la paginación completa si se corta \\
+02 & \archivo{02_download_all_sources.sh} & Descarga en cascada: nodo principal de ESGF, otros nodos (CEDA, DKRZ, IPSL, NSC, NCI) y Copernicus CDS como último recurso \\
+03 & \archivo{03_download_ersstv5.sh} & Descarga ERSSTv5 de NOAA PSL y la recorta al dominio \\
+04 & \archivo{04_process_to_common_grid.sh} & Por modelo y experimento: filtra por grilla, calendario estándar, unidades (°C), interpolación a la grilla de ERSSTv5 (bilineal; conservativa en mallas no estructuradas) y unión de los archivos \\
+05 & \archivo{05_apply_ocean_mask.py} & Aplica la máscara océano-tierra de ERSSTv5 a todos los modelos; filtra valores físicamente imposibles \\
+06 & \archivo{06_qc_checks.py} & Control de calidad: rango físico ($-2$ a 39\,°C) y cobertura temporal por experimento \\
+07 & \archivo{07_build_inventory_report.py} & Inventario final: un modelo queda seleccionado solo si sus cuatro experimentos pasan el control \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textbf{Salida.} \archivo{data/processed/masked/tos_<modelo>_<experimento>.nc} (40 modelos $\times$ 4 experimentos) y \archivo{ersstv5_region.nc}, más \archivo{models_inventory_final.csv} y \archivo{qc_report.csv}. Son la única entrada de TSM de los entregables siguientes.
+
+\noindent\textbf{Errores encontrados y corregidos.} Valores espurios en FGOALS-f3-L (filtro por valor físico, paso~05); paginación de ESGF cortada en silencio por fallas de red (paso~01); archivos de dos grillas mezclados en un mismo modelo (CESM2, paso~04); un inventario que aceptaba modelos con descarga parcial (paso~07); y una caché del control de calidad que no se actualizaba tras una redescarga (paso~06). Están documentados en el informe del Entregable~1.
+
+% ============================================================
+\section{Entregable~2: evaluación y selección}
+\label{sec:e2}
+% ============================================================
+
+\archivo{./rune2.sh} corre \texttt{p01}--\texttt{p11} (Cuadro~\ref{tab:e2}). El periodo de evaluación es 1981--2014 para el estado medio, el ciclo anual y la variabilidad, y 1900--2014 para los eventos.
+
+\begin{table}[htbp]
+\caption[Pasos del Entregable~2.]{Pasos del Entregable~2 (\archivo{scripts_e2/}); salidas en \archivo{data/processed/e2/}.}
+\label{tab:e2}
+\centering
+\footnotesize
+\begin{tabular}{@{}lL{6.4cm}L{\dimexpr\textwidth-6.4cm-1.2cm-4\tabcolsep\relax}@{}}
+\toprule
+\textbf{Paso} & \textbf{Qué hace} & \textbf{Salida} \\
+\midrule
+p01 & Índices ONI, RONI e ICEN de cada modelo & \archivo{indices_enso_1900-2014.csv} \\
+p02 & Ciclo anual por caja & \archivo{climatologia_<caja>_1981-2014.csv} \\
+p03 & Mapa de sesgo de la TSM media & \archivo{sesgo_tsm_ref1981-2014.nc} \\
+p04 & Mapa de variabilidad (desviación estándar de la anomalía) & \archivo{variabilidad_tsm_ref1981-2014.nc} \\
+p05 & Estadísticos de Taylor de la serie completa & \archivo{taylor_<caja>_ref1981-2014.csv} \\
+p06 & Correlación punto a punto con grados de libertad efectivos & \archivo{correlacion_tsm_ref1981-2014.nc} \\
+p07 & Eventos cálidos y su clasificación & \archivo{eventos_<indice>_1900-2014.csv} \\
+p08 & Evento típico (compuesto) y sus estadísticos de Taylor & \archivo{taylor_compuesto_*.csv} \\
+p09 & \emph{Skill score} y \emph{gap statistic} & \archivo{skill_score_vent<V>m_1900-2014.csv} \\
+p10 & Pruebas de frecuencia, duración y estacionalidad (Holm) & \archivo{pruebas_eventos_1900-2014.csv} \\
+p11 & Selección: modelos que pasan el filtro, ordenados por \emph{skill score} & \archivo{seleccion_1900-2014.csv} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textbf{Lógica de la selección.} El diagrama de Taylor de la serie completa no discrimina ($r \approx 0$), porque una simulación libre no reproduce la cronología de los eventos. Por eso p08 alinea los eventos de cada modelo en su pico y compara el evento típico. La selección (p11) es el filtro de p10: un modelo pasa si ninguna de las seis pruebas (tres para RONI y tres para ICEN) rechaza la igualdad con ERSSTv5 tras la corrección de Holm. El \emph{skill score} (p09) solo ordena. \archivo{seleccion_1900-2014.csv} es la entrada de E3 y E4.
+
+% ============================================================
+\section{Entregable~3: proyecciones}
+\label{sec:e3}
+% ============================================================
+
+\archivo{./rune3.sh} corre \texttt{q01}--\texttt{q11} (Cuadro~\ref{tab:e3}). Compara cada modelo consigo mismo entre el Histórico (1985--2014) y los periodos P1 (2036--2065) y P2 (2071--2100), para los 15 modelos (principal) y los 40 (contraste).
+
+\begin{table}[htbp]
+\caption[Pasos del Entregable~3.]{Pasos del Entregable~3 (\archivo{scripts_e3/}); salidas en \archivo{data/processed/e3/}.}
+\label{tab:e3}
+\centering
+\footnotesize
+\begin{tabular}{@{}lL{6.4cm}L{\dimexpr\textwidth-6.4cm-1.2cm-4\tabcolsep\relax}@{}}
+\toprule
+\textbf{Paso} & \textbf{Qué hace} & \textbf{Salida} \\
+\midrule
+q01 & Series mensuales de las cajas, 1850--2100 & \archivo{series_cajas_1850-2100.nc} \\
+q02 & Cambio del estado medio y serie anual & \archivo{estado_medio_ref1985-2014.csv} \\
+q03 & Mapas de cambio de la media y de la variabilidad & \archivo{cambio_tsm_mapas_ref1985-2014.nc} \\
+q04 & Ciclo anual y su amplitud & \archivo{ciclo_anual_ref1985-2014.csv} \\
+q05 & Variabilidad: desviación estándar, asimetría, curtosis, ventanas móviles & \archivo{variabilidad_cajas_ref1985-2014.csv} \\
+q06 & Índices ONI, RONI, ICEN y de base fija hasta 2100 & \archivo{indices_enso_<esc>_1850-2100.csv} \\
+q07 & Eventos cálidos y su tipo & \archivo{eventos_<esc>_1850-2100.csv} \\
+q08 & Métricas de eventos por periodo y pruebas por modelo & \archivo{cambio_eventos_ref1985-2014.csv} \\
+q09 & Espectro de Welch & \archivo{espectro_resumen_86a.csv} \\
+q10 & Síntesis multimodelo: mediana, acuerdo de signo, Wilcoxon y Holm & \archivo{resumen_multimodelo_ref1985-2014.csv} \\
+q11 & Curvas y mapas multimodelo para las figuras & \archivo{ens_*.csv}, \archivo{ens_mapas_ref1985-2014.nc} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================
+\section{Entregable~4: incertidumbre, señal-ruido y TOE}
+\label{sec:e4}
+% ============================================================
+
+\archivo{./rune4.sh} corre \texttt{r00}--\texttt{r10} (Cuadro~\ref{tab:e4}). Todo el cálculo usa solo los datos comunes a los 15 modelos (1901--2098 y, en los mapas, los puntos donde los 15 tienen océano); \archivo{common_e4.verificar_comun} detiene el cálculo si falta algún año.
+
+\begin{table}[htbp]
+\caption[Pasos del Entregable~4.]{Pasos del Entregable~4 (\archivo{scripts_e4/}); salidas en \archivo{data/processed/e4/}.}
+\label{tab:e4}
+\centering
+\footnotesize
+\begin{tabular}{@{}lL{6.4cm}L{\dimexpr\textwidth-6.4cm-1.2cm-4\tabcolsep\relax}@{}}
+\toprule
+\textbf{Paso} & \textbf{Qué hace} & \textbf{Salida} \\
+\midrule
+r00 & Prueba las funciones con series sintéticas de respuesta conocida; si falla, corta & (registro) \\
+r01 & Series anuales y trimestrales de modelos y ERSSTv5, incluida la banda 30°S--30°N & \archivo{series_estacionales_1850-2100.nc} \\
+r02 & Polinomio de 4.º grado (señal), residuo y $\Delta T$ por referencia & \archivo{senal_residuo_1951-2098.nc} \\
+r03 & $V$, $M$, $S$, $T$, $G$, fracciones, STN; ruido observado & \archivo{particion.csv}, \archivo{ruido_obs.csv}, \archivo{ruido_modelos.nc} \\
+r04 & TOE del conjunto, por escenario y por modelo & \archivo{toe_conjunto.csv}, \archivo{toe_por_modelo.csv} \\
+r05 & ToD de modelos y ERSSTv5 (desde 1921 y 1960; inicios 1890--1980; variantes de fin, fórmula y caja de Gopika) & \archivo{tod.csv}, \archivo{tod_pvalores.nc}, \archivo{tod_obs_inicio.csv}, \archivo{tod_obs_variantes.csv} \\
+r06 & Variabilidad interna frente a dispersión entre modelos de los cambios de E3 & \archivo{ruido_enso.csv} \\
+r07 & Tablas resumen, contraste TOE--ToD, hipótesis Niño~1+2 frente a Niño~3.4 & \archivo{resumen_*.csv}, \archivo{hipotesis_nino12_nino34.csv} \\
+r08 & TOE y ToD por punto de grilla (unos 55 minutos) & \archivo{mapas_toe_tod.nc} \\
+r08b & Señal y ruido por punto de grilla (controles del TOE) & \archivo{mapas_senal_ruido.nc} \\
+r09 & Exporta la TSM al formato de entrada de \archivo{uncert_cmip} & \archivo{uncert_cmip/<tri>/*.nc} \\
+r10 & Inventario con SHA-256 de E1--E4; con \texttt{--paquete}, el \texttt{.tar.gz} & \archivo{inventario_productos.csv} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textbf{Lógica del cálculo.} r02 ajusta a cada serie (modelo, escenario, caja, estación) un polinomio de 4.º grado en 1951--2098: el polinomio es la señal y el residuo, el ruido. r03 calcula $V(t)$ como la varianza de los residuos de los 45 pares modelo-escenario en $[t-30, t-1]$, suavizada con una media móvil de 10 años hacia atrás; $M(t)$ como la media sobre escenarios de la varianza entre modelos de $\Delta T$; $S(t)$ como la varianza entre escenarios de la media multimodelo; y reescala $V$ por $V_{\mathrm{ERSSTv5}}/V_{\mathrm{modelos}}$ (residuos de 1951--2025) para el ruido observado. r04 busca el primer año con $|G|/\sqrt{V} > \kappa$. r05, independiente de r02--r04, regresa la TSM sobre el índice de calentamiento tropical en $[1921, T]$ y busca el año desde el cual la pendiente es significativa hasta el final. r08 repite r02--r05 en cada punto de grilla con versiones vectorizadas de las mismas funciones (\archivo{common_e4.varianza_interna_acumulada}, \archivo{common_e4.tod_campo}).
+
+% ============================================================
+\section{Figuras}
+\label{sec:figuras}
+% ============================================================
+
+Cada figura de los informes E2--E4 tiene su script \archivo{scripts_eN/plot<codigo>_<nombre>.py}, que lee solo \archivo{data/processed/eN/} y guarda \archivo{figures/eN/eN_<codigo>_<nombre>.png}. El código es el número de la figura en el informe: \archivo{01}, \archivo{02}, \ldots{} en el cuerpo y \archivo{A01}, \archivo{A02}, \ldots{} en el Anexo. Por ejemplo, la Figura~6 del Entregable~4 es \archivo{e4_06_mapas_toe.png}, de \archivo{plot06_mapas_toe.py}. \archivo{bash rune4plot.sh} genera todas las figuras de E4 y las copia a \archivo{e4_informe/figuras/}; \archivo{bash rune4plot.sh 06} solo la Figura~6; \archivo{bash rune4plot.sh A} solo las del Anexo. Lo común (cargas, colores, escalas de los mapas) está en \archivo{plot00_comun_e4.py}. El estilo de los mapas y de las fracciones de incertidumbre sigue al de \archivo{uncert_cmip}.
+
+% ============================================================
+\section{Bases de datos procesadas}
+\label{sec:datos}
+% ============================================================
+
+\archivo{r10} lista cada archivo de \archivo{data/processed/} con su tamaño, su suma SHA-256 y el script que lo produce (\archivo{data/processed/e4/inventario_productos.csv}). La suma permite comprobar que una copia entregada es idéntica a la generada (\texttt{sha256sum -c}). El Cuadro~\ref{tab:inventario} resume el inventario.
+
+\begin{table}[htbp]
+\caption{Inventario de las bases de datos procesadas.}
+\label{tab:inventario}
+\centering
+\footnotesize
+\begin{tabular}{@{}llrrL{6.6cm}@{}}
+\toprule
+\textbf{Entregable} & \textbf{Carpeta} & \textbf{Archivos} & \textbf{Tamaño} & \textbf{Contenido} \\
+\midrule
+E1 & \archivo{masked/} & 161 & 4.3\,GB & TSM mensual de 40 modelos $\times$ 4 experimentos y ERSSTv5, grilla común, 30°S--30°N \\
+E2 & \archivo{e2/} & 33 & 7\,MB & Índices, climatologías, sesgo, Taylor, eventos, \emph{skill score}, selección \\
+E3 & \archivo{e3/} & 30 & 77\,MB & Series de las cajas 1850--2100, cambios, índices y eventos futuros, síntesis \\
+E4 & \archivo{e4/} & 246 & 0.4\,GB & Señal y residuo, partición, TOE, ToD, mapas, exportación a \archivo{uncert_cmip}, inventario \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textbf{Formatos.} Las tablas son CSV con encabezado y separador coma; los campos y series, NetCDF4 con coordenadas con nombre (\texttt{number}, \texttt{escenario}, \texttt{variable}, \texttt{estacion}, \texttt{anio}, \texttt{lat}, \texttt{lon}). Los modelos se identifican con el código M01--M40 del Entregable~2 y su nombre CMIP6. Las longitudes están en 0--360°, salvo la exportación a \archivo{uncert_cmip} ($-180$ a 180°, como exige ese código).
+
+\noindent\textbf{Archivos principales del Entregable~4.}
+\begin{itemize}[nosep]
+\item \archivo{particion.csv}: por referencia, caja, estación y año, $G$, $V$, $M$, $S$, $T$, fracciones, STN, $|G|/\sqrt{V}$ y su versión con ruido observado.
+\item \archivo{toe_conjunto.csv} y \archivo{resumen_toe_rango.csv}: el TOE oficial, como par ruido de los modelos / ruido observado.
+\item \archivo{tod.csv}: ToD de cada par modelo-escenario y de ERSSTv5.
+\item \archivo{mapas_toe_tod.nc}: TOE, ToD y fracciones por punto de grilla, con \texttt{n\_modelos} (cuántos modelos tienen océano en cada punto).
+\end{itemize}
+
+\noindent\textbf{Paquete de entrega.} \texttt{R10\_PAQUETE=1 ./rune4.sh r10} arma \archivo{data/processed/e4/paquete_datos_e1-e4.tar.gz} con los productos de E2--E4, sus README y el inventario. No incluye \archivo{masked/} (4.3\,GB), que se entrega aparte en disco o se regenera con \archivo{run.sh}; el inventario trae sus sumas de verificación.
+
+% ============================================================
+\section{Decisiones de método fijadas en el código}
+\label{sec:decisiones}
+% ============================================================
+
+\begin{longtable}{@{}L{4.4cm}L{3.6cm}L{\dimexpr\textwidth-8.0cm-4\tabcolsep\relax}@{}}
+\caption{Decisiones de método y dónde están en el código.}
+\label{tab:decisiones}\\
+\toprule
+\textbf{Decisión} & \textbf{Valor} & \textbf{Dónde / motivo} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Decisión} & \textbf{Valor} & \textbf{Dónde / motivo} \\
+\midrule
+\endhead
+Escenarios & SSP2-4.5, SSP3-7.0, SSP5-8.5 & \archivo{config/periods.yaml}; SSP3-7.0 se agregó a los dos del TdR \\
+Grilla y máscara & 2° de ERSSTv5; océano de ERSSTv5 & E1, pasos 04--05; misma huella para todas las fuentes \\
+Selección de modelos & 15 que pasan el filtro de eventos & E2, p10--p11 \\
+Periodos E3 & Hist. 1985--2014; P1 2036--2065; P2 2071--2100 & \archivo{common_e3.py}; 30 años cada uno \\
+Significancia E3 & Wilcoxon pareado y Holm, $p < 0.05$; robusto si $\geq 80$\,\% coincide en signo & q10 \\
+Periodo común E4 & 1901--2098; ajuste 1951--2098 & \archivo{common_e4.COMUN}; IITM-ESM empieza en 1901 y termina en 2098--2099 \\
+Referencias E4 & 1985--2014 (principal), 1951--1980 & \archivo{common_e4.REFERENCIAS}; misma regla de \citet{szabo2016} \\
+Señal & Polinomio de 4.º grado & \citet[Ec.~12.1]{szabo2016} \\
+Ventana de $V$ & $[t-30, t-1]$ + media móvil de 10 años hacia atrás & \citet{szabo2016}; convención de \archivo{uncert_cmip} \\
+Varianzas & Poblacionales (ddof~$=0$) & Como \citet{hawkins2009} \\
+TOE & Primer año con $|G|/\sqrt{V} > \kappa$; $\kappa = 1, 2$ & \citet[Ec.~12.9]{szabo2016}; $\kappa = 2$ de \citet{hawkins2012} \\
+Ruido observado & $V \cdot V_{\mathrm{obs}}/V_{\mathrm{mod}}$, residuos 1951--2025 & Única sensibilidad; motivación de \citet{hawkins2012} \\
+ToD: regresión & $[1921, T]$; $W$ = TSM 30°S--30°N, base 1901--1950 & \citet{gopika2024}; base acortada al periodo común \\
+ToD: $n_{\mathrm{ef}}$ & Producto de autocorrelaciones residuo $\times$ $W$ & \citet{bretherton1999}; r00: 7\,\% de falsas detecciones frente a 9--13\,\% \\
+ToD: dirección & Una cola (TSM), dos colas (TSM relativa) & Fijada de antemano \\
+ToD observado & También desde 1960 e inicios 1890--1980 & Datos dudosos antes de 1960 \citep{gopika2024} \\
+Mapas E4 & Solo puntos con océano en los 15 modelos & r08; 3759 de 4231 puntos \\
+\bottomrule
+\end{longtable}
+
+% ============================================================
+\section{Verificación}
+\label{sec:verificacion}
+% ============================================================
+
+\begin{itemize}
+\item \textbf{Control de calidad de los datos} (E1, paso~06): rango físico y cobertura temporal de cada archivo; \archivo{qc_report.csv}.
+\item \textbf{Pruebas de los métodos con series sintéticas} (E4, r00): series con señal y ruido conocidos comprueban que la partición recupera las varianzas, que el TOE cae en el año calculado analíticamente, que los trimestres y el ajuste son exactos, y que la tasa de falsas detecciones del ToD con ruido puro no supera el doble del 5\,\% nominal (7\,\% con el $n_{\mathrm{ef}}$ adoptado). Si alguna falla, \archivo{rune4.sh} se detiene.
+\item \textbf{Verificación contra \archivo{uncert_cmip}} (E4, r09): con los mismos datos, la implementación de referencia del equipo y \archivo{common_e4} dan los mismos $V$, $M$, $S$ y $G/\sqrt{V}$ (diferencias relativas de $10^{-5}$) y el mismo año del TOE en 4229 de 4231 puntos; los dos restantes son empates en el umbral.
+\item \textbf{Comprobación con la cronología oficial} (E2): el ICEN calculado desde la grilla reproduce las fechas de 20 de los 21 Niños costeros de 1950--2014 del ENFEN.
+\item \textbf{Periodo común} (E4): \archivo{common_e4.verificar_comun} detiene r02 y r05 si algún modelo no tiene todos los años de 1901--2098.
+\end{itemize}
+
+% ============================================================
+\section{Reproducir los resultados}
+\label{sec:reproducir}
+% ============================================================
+
+En una máquina Linux con \texttt{conda}:
+\begin{Verbatim}
+conda env create -f environment.yml      # una sola vez
+./run.sh                                 # E1: descarga y homogeneiza (horas a dias)
+./rune2.sh   && bash rune2plot.sh        # E2: evaluacion y seleccion
+./rune3.sh   && bash rune3plot.sh        # E3: proyecciones
+./rune4.sh   && bash rune4plot.sh        # E4: particion, TOE, ToD (~1 h, r08 ~55 min)
+R10_PAQUETE=1 ./rune4.sh r10             # inventario y paquete de datos
+\end{Verbatim}
+Cada orquestador acepta un rango de pasos, por ejemplo \texttt{./rune4.sh r03 r07}. Los informes se compilan con \texttt{pdflatex} y \texttt{bibtex} en cada carpeta \archivo{eN_informe/}. Si ya se tiene \archivo{data/processed/masked/} (entregado en disco), se puede empezar en \archivo{rune2.sh}.
+
+% ============================================================
+\section{Mantenimiento y extensión}
+\label{sec:mantener}
+% ============================================================
+
+\begin{itemize}
+\item \textbf{Agregar un escenario.} Añadirlo en \texttt{escenarios} de \archivo{config/periods.yaml} y correr \archivo{run.sh}; los entregables siguientes leen la lista de ahí.
+\item \textbf{Agregar modelos.} \archivo{run.sh} busca y procesa los modelos nuevos que encuentre; después se repite E2 para decidir si entran en la selección.
+\item \textbf{Actualizar las observaciones.} \archivo{03_download_ersstv5.sh} vuelve a descargar ERSSTv5; el último año completo se fija en \archivo{common_e4.OBS_FIN}.
+\item \textbf{Cambiar el umbral o la referencia del TOE.} Editar \archivo{KAPPAS} o \archivo{REFERENCIAS} en \archivo{common_e4.py} y correr \texttt{./rune4.sh r02}.
+\item \textbf{Otra variable o región.} La cadena E4 funciona con cualquier serie anual; para la lluvia o los vientos hay que agregar la variable en E1 (descarga) y las cajas en \archivo{config/domains.yaml}. \archivo{r09} exporta al formato de \archivo{uncert_cmip}, que ya trabaja con lluvia y temperatura del aire sobre el Perú.
+\end{itemize}
+
+% ============================================================
+\clearpage
+\begingroup
+\setlength{\parskip}{0pt}
+\setlength{\bibsep}{2pt}
+\bibliographystyle{plainnat}
+\bibliography{references}
+\endgroup
+
+\end{document}

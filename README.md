@@ -9,9 +9,12 @@ Código del servicio de asistencia en investigación para SENAMHI sobre la influ
 | E1 | Descarga, homogeneización (grilla, calendario, unidades, máscara) y control de calidad de los modelos CMIP6 y de ERSSTv5 | `run.sh`, `scripts/` | `e1_informe/` | Completo |
 | E2 | Evaluación histórica de los 40 modelos (estado medio, ciclo anual, variabilidad, índices ONI/RONI/ICEN, eventos cálidos) y selección de los que mejor representan el ENOS | `rune2.sh`, `rune2plot.sh`, `scripts_e2/` | `e2_informe/` | Completo |
 | E3 | Proyecciones de la TSM y del ENOS en Niño 3.4 y Niño 1+2 bajo SSP2-4.5, SSP3-7.0 y SSP5-8.5: estado medio, ciclo anual, variabilidad y eventos cálidos (ONI, RONI, ICEN) | `rune3.sh`, `scripts_e3/` | `e3_informe/` | Completo |
-| E4 | Partición de incertidumbre y TOE | — | — | Pendiente |
+| E4 | Partición de la incertidumbre (V, M, S), relación señal-ruido, TOE (Szabó) y ToD (Gopika) en Niño 3.4 y Niño 1+2, anual y por trimestre; inventario de productos del estudio final | `rune4.sh`, `rune4plot.sh`, `scripts_e4/` | `e4_informe/` | Completo |
+| Estudio final | Actividad e) del TdR: integra E1–E4 en dos documentos, `estudio_final.tex` (respuesta al TdR) y `documento_tecnico.tex` (código, datos y lógica del *pipeline*) | todos los anteriores | `eF_informe/` | Completo |
 
 El E2 solo lee lo que deja el E1 (`data/processed/masked/`): hay que correr primero `./run.sh`. Las secciones de Instalación a "Informe" describen el E1; el E2 está en la sección [Entregable 2](#entregable-2--evaluación-histórica-y-selección-de-modelos).
+
+Con los datos ya generados, `bash prueba_rapida.sh` comprueba en unos 10 minutos que todo corre: revisa la sintaxis de los scripts, repite pasos cortos de cada entregable verificando que los resultados no cambien, dibuja algunas figuras y compila los informes.
 
 ## Instalación
 
@@ -97,6 +100,8 @@ data/processed/e2/                                  # E2: rune2.sh (p01-p09)
 figures/e2/                                         # E2: rune2plot.sh (scripts_e2/plot*.py)
 data/processed/e3/                                  # E3: rune3.sh (q01-q11)
 figures/e3/                                         # E3: rune3plot.sh (scripts_e3/plot*.py)
+figures/e4/                                         # E4: rune4plot.sh (scripts_e4/plot*.py)
+data/processed/e4/                                  # E4: rune4.sh (r00-r08)
 ```
 
 `data/interim/processed/` es un paso intermedio (regrillado, todavía sin máscara); `data/processed/masked/` es el dato final. `run.sh` genera los PNG de `figures/e1/` el mismo (`scripts/plot_*.py`, al final de cada corrida).

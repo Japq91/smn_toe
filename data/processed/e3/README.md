@@ -21,7 +21,8 @@ Convenciones comunes a todos los archivos:
 `tos(number, escenario, caja, time)` [°C], mensual 1850-01 a 2100-12:
 historical hasta 2014-12 y el escenario desde 2015-01. El tramo
 histórico se repite en ambos escenarios. NaN donde el modelo no tiene
-dato: IITM-ESM antes de 1900, y CAMS-CSM1-0 e IITM-ESM en 2100.
+dato: IITM-ESM antes de 1900, y CAMS-CSM1-0 e IITM-ESM en 2100 (IITM-ESM
+en SSP3-7.0 termina en 2098-12, así que tampoco tiene 2099).
 Coordenadas auxiliares `model` y `seleccionado`.
 
 ## `estado_medio_ref1985-2014.csv` (q02)

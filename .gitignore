@@ -70,6 +70,10 @@ data/processed/e2/*
 # Resultados de E3 (scripts_e3/qXX, rune3.sh): mismo criterio.
 data/processed/e3/*
 !data/processed/e3/README.md
+# Resultados de E4 (scripts_e4/rXX, rune4.sh): mismo criterio. El
+# repositorio es publico: ni los datos ni el paquete entregable se suben.
+data/processed/e4/*
+!data/processed/e4/README.md
 # Artefactos de compilar e2_informe/informe_e2.tex (mismo criterio que E1).
 e2_informe/informe_e2.aux
 e2_informe/informe_e2.log
@@ -103,6 +107,30 @@ e3_informe/informe_e3*.fls
 /TDR_COSTA_NORTE_p1_completado_4meses.docx
 /tdr_senamhi.txt
 scripts_e2/actualizacion_manual.txt
+# E4 y estudio final (eF): mismo criterio que E3, no se versionan el PDF
+# ni los auxiliares de LaTeX.
+e4_informe/*.pdf
+eF_informe/*.pdf
+e4_informe/*.aux
+eF_informe/*.aux
+e4_informe/*.log
+eF_informe/*.log
+e4_informe/*.toc
+eF_informe/*.toc
+e4_informe/*.lof
+eF_informe/*.lof
+e4_informe/*.lot
+eF_informe/*.lot
+e4_informe/*.out
+eF_informe/*.out
+e4_informe/*.bbl
+eF_informe/*.bbl
+e4_informe/*.blg
+eF_informe/*.blg
+e4_informe/*.fdb_latexmk
+eF_informe/*.fdb_latexmk
+e4_informe/*.fls
+eF_informe/*.fls
 # Version Word de los informes (word/convertir.sh): el .docx y sus
 # carpetas de trabajo se regeneran, no se versionan. Las herramientas
 # de word/ si se versionan.

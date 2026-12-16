@@ -14,7 +14,7 @@ sigma_norm muy distinta entre si, ver taylor_*.csv):
     sostenido >=3 meses consecutivos, sobre el ICEN redondeado a 2
     decimales; categorias debil (0.5,1.3], moderado (1.3,2.1], fuerte
     (2.1,3.5], extraordinario >3.5 -- Nota Tecnica ENFEN 01-2024
-    (files_pdf/ICEN_PERU.pdf, Tabla 2), que reemplaza a la de 2012
+    (files_pdf/enfen2024definicion.pdf, Tabla 2), que reemplaza a la de 2012
     (umbral 0.4 y limites 1.0/1.7/3.0, Takahashi et al. 2014).
     RONI usa las MISMAS categorias que ONI: por construccion, std(RONI)
     == std del Nino3.4 suavizado con la base del RONI, practicamente la
