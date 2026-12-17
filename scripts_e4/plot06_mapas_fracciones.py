@@ -22,7 +22,7 @@ def main():
     m = mapas()
     anios = m.anio_clave.values.tolist()
     # filas = fuentes, columnas = anios (mapas de toda la franja 30S-30N)
-    fig, axs = plt.subplots(len(CMAPS), len(anios), figsize=(14, 1.5 * len(CMAPS) + 1.0), layout="constrained",
+    fig, axs = plt.subplots(len(CMAPS), len(anios), figsize=(12, 1.35 * len(CMAPS) + 0.9), layout="constrained",
                             sharex=True, sharey=True)
     for i, f in enumerate(CMAPS):
         for j, a in enumerate(anios):

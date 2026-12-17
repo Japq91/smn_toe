@@ -24,7 +24,7 @@ def main():
     anios = s.anio.values
     m = (anios >= c4.COMUN[0]) & (anios <= FIN)
     tr = s.tos.sel(number=SEL, variable="trop30", estacion="anual")
-    fig, ax = plt.subplots(figsize=(9, 4.2), layout="constrained")
+    fig, ax = plt.subplots(figsize=(10, 4.6), layout="constrained")
     for esc in ESCS:
         a = c4.anomalia_base(anios, tr.sel(escenario=esc).values)
         for tramo, col, lab in (((anios >= c4.COMUN[0]) & (anios <= 2014), "0.5", "Histórico (mediana, p10-p90)"),

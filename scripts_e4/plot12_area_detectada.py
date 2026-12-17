@@ -35,7 +35,7 @@ def main():
     peso = np.cos(np.deg2rad(m.lat)).broadcast_like(m.razon_ruido_obs.sel(estacion="anual"))
     peso = peso.where(oceano())
     anios = np.arange(1950, FIN + 1)
-    fig, ax = plt.subplots(figsize=(8, 4.5), layout="constrained")
+    fig, ax = plt.subplots(figsize=(10, 5), layout="constrained")
     ax.plot(anios, porcentaje(m.tod_modelo.sel(variable="sst", estacion="anual"), peso, anios), color="#D55E00",
             ls="--", lw=1.8, label="detectada (ToD, 95 %), modelos")
     for k, col in zip(KAPPAS, ("#0072B2", "#56B4E9")):

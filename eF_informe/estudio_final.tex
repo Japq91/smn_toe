@@ -144,6 +144,7 @@ ERSSTv5 & Reconstrucción observada de la TSM de NOAA, versión 5. & SSP & Escen
 ONI / RONI / ICEN & Índices de El Niño: ONI (NOAA, Niño~3.4), RONI (ONI relativo al trópico), ICEN (ENFEN, Niño~1+2). & Histórico, P1, P2 & 1985--2014; 2036--2065; 2071--2100. \\
 Variabilidad interna & Variación natural de un año a otro (Niños y Niñas), sin cambio climático. & Incertidumbre de modelo / escenario & Diferencias entre modelos / entre escenarios en la respuesta al forzamiento. \\
 TOE & Tiempo de emergencia: año desde el cual el calentamiento supera la variabilidad natural. & ToD & Tiempo de detección: año desde el cual la tendencia es estadísticamente significativa. \\
+Ruido de los modelos & $\sqrt{V}$: variación típica de un año a otro en los modelos ($V$: varianza de los residuos). & Ruido observado & $\sqrt{V_{\mathrm{corr}}}$: ruido de los modelos ajustado al nivel de ERSSTv5. $V_{\mathrm{corr}} = V \cdot$ factor, con factor $= V_{\mathrm{obs}}/V_{\mathrm{mod}}$. \\
 Robusto & Al menos el 80\,\% de los modelos coincide en el signo del cambio. & Significativo & No atribuible al azar ($p < 0.05$). \\
 \bottomrule
 \end{tabular}
@@ -200,7 +201,7 @@ Las regiones de estudio son Niño~3.4 (5°S--5°N, 170°--120°O), la caja del O
 La revisión del Entregable~1 mostró que no existe un único método estándar de TOE: los estudios difieren en cómo estiman la señal (tendencia, ajuste suave, diferencia de periodos), el ruido (control preindustrial, residuos, observaciones) y el umbral. Se eligieron dos métodos complementarios:
 
 \begin{itemize}
-\item \textbf{Método de \citet{szabo2016}}, adaptación de \citet{hawkins2009,hawkins2012} y aplicado por \citet{bruno2023} en Sudamérica. A la serie de cada modelo y escenario se le ajusta un polinomio de 4.º grado: el polinomio es la señal y los residuos, el ruido. La incertidumbre se divide en variabilidad interna ($V$, varianza de los residuos en los 30 años previos), modelo ($M$) y escenario ($S$). La relación señal-ruido es $G/\sqrt{V+M+S}$, con $G$ la señal media, y el TOE es el primer año en que $G/\sqrt{V} > \kappa$, con $\kappa = 1$ (umbral de Szabó y Szépszó) o $\kappa = 2$ (emergencia clara). Responde directamente a la actividad~(d).
+\item \textbf{Método de \citet{szabo2016}}, adaptación de \citet{hawkins2009,hawkins2012} y aplicado por \citet{bruno2023} en Sudamérica. A la serie de cada modelo y escenario se le ajusta un polinomio de 4.º grado: el polinomio es la señal y los residuos dan el ruido. La incertidumbre se divide en variabilidad interna ($V$, varianza de los residuos en los 30 años previos), modelo ($M$) y escenario ($S$). La relación señal-ruido es $G/\sqrt{V+M+S}$, con $G$ la señal media, y el TOE es el primer año en que $G/\sqrt{V} > \kappa$, con $\kappa = 1$ (umbral de Szabó y Szépszó) o $\kappa = 2$ (emergencia clara). Responde directamente a la actividad~(d).
 \item \textbf{Tiempo de detección (ToD) de \citet{gopika2024}}, aplicado al Pacífico oriental. Regresa la TSM sobre un índice del calentamiento tropical en una ventana creciente $[1921, T]$ y busca el año desde el cual la pendiente es significativa al 95\,\%. Mide cuándo la tendencia se puede detectar estadísticamente, no cuándo supera la variación de un año, y sirve de contraste independiente.
 \end{itemize}
 
@@ -338,25 +339,25 @@ El Entregable~4 (actividad~d) aplicó el método de \citet{szabo2016} a la TSM a
 
 \subsection{Fuentes de incertidumbre}
 
-La Figura~\ref{fig:pluma} muestra la incertidumbre total de la TSM anual alrededor de la señal media, dividida en sus tres fuentes. La \textbf{variabilidad interna} domina hasta mediados de siglo (Figura~\ref{fig:fraccion}): explica el 84\,\% de la varianza en Niño~3.4 y el 68\,\% en Niño~1+2 en 2050. La \textbf{incertidumbre de modelo} crece con el tiempo y en Niño~1+2 supera a la variabilidad interna hacia 2078. La \textbf{incertidumbre de escenario} solo pesa después de 2070. En otras palabras: hasta 2050 la pregunta ``¿cuánto más cálido será un año dado?'' depende sobre todo de si ese año será Niño o Niña; a fin de siglo, de qué modelo y qué escenario se crean.
+La Figura~\ref{fig:pluma} muestra la incertidumbre total de la TSM anual alrededor de la señal media, dividida en sus tres fuentes. La \textbf{variabilidad interna} domina hasta mediados de siglo (Figura~\ref{fig:fraccion}): explica el 84\,\% de la varianza en Niño~3.4 y el 68\,\% en Niño~1+2 en 2050. La \textbf{incertidumbre de modelo} crece con el tiempo y en Niño~1+2 supera a la variabilidad interna hacia 2078 con el ruido de los modelos; con el ruido observado, que ahí es mayor, la variabilidad interna sigue siendo la mayor fuente hasta 2098 (44\,\% en 2090, en vez de 27\,\%). La \textbf{incertidumbre de escenario} solo pesa después de 2070. En otras palabras: hasta 2050 la pregunta ``¿cuánto más cálido será un año dado?'' depende sobre todo de si ese año será Niño o Niña; a fin de siglo, de qué modelo y qué escenario se crean.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{e4_02_pluma_incertidumbre.png}
-\caption[Incertidumbre total de la TSM anual y sus fuentes (Entregable~4).]{Incertidumbre total (90\,\%) del cambio de la TSM anual respecto de 1985--2014 alrededor de la señal media (blanco), dividida en variabilidad interna (amarillo), modelo (azul) y escenario (rojo), al estilo de \citet{hawkins2011precip}. Gris: rango de los modelos hasta 2015; negro: ERSSTv5; punteado: variabilidad interna con el nivel observado. Fuente: Entregable~4.}
+\caption[Incertidumbre total de la TSM anual y sus fuentes (Entregable~4).]{Incertidumbre total (90\,\%) del cambio de la TSM anual respecto de 1985--2014 alrededor de la señal media (blanco), dividida en variabilidad interna (amarillo), modelo (azul) y escenario (rojo), al estilo de \citet{hawkins2011precip}. Gris: rango de los modelos hasta 2015; negro: ERSSTv5; punteado: variabilidad interna con el ruido observado. Fuente: Entregable~4.}
 \label{fig:pluma}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{e4_03_fraccion_incertidumbre.png}
-\caption[Fracción de la incertidumbre de la TSM anual (Entregable~4).]{Fracción de la varianza total de la TSM anual debida a cada fuente, para Niño~3.4 (a, b) y Niño~1+2 (c, d) y las dos referencias. Punteado: borde de la variabilidad interna con el nivel observado. Fuente: Entregable~4.}
+\caption[Fracción de la incertidumbre de la TSM anual (Entregable~4).]{Fracción de la varianza total de la TSM anual debida a cada fuente, para Niño~3.4 (a, b) y Niño~1+2 (c, d) y las dos referencias. Punteado: borde de la variabilidad interna con el ruido observado. Fuente: Entregable~4.}
 \label{fig:fraccion}
 \end{figure}
 
 \subsection{Relación señal-ruido y tiempo de emergencia}
 
-La variabilidad interna sale de los modelos, y los modelos tienen más variabilidad que ERSSTv5 en Niño~3.4 (la observada es 0.69 veces la de los modelos) y menos de la mitad en Niño~1+2 (2.07 veces). Por eso el TOE se reporta siempre como el par ``ruido de los modelos / ruido observado'' (Cuadro~\ref{tab:toe}).
+La variabilidad interna sale de los modelos, y los modelos tienen más variabilidad que ERSSTv5 en Niño~3.4 y menos en Niño~1+2. El factor $V_{\mathrm{obs}}/V_{\mathrm{mod}}$, la varianza observada entre la de los modelos, es 0.69 y 2.07. El ruido observado es el de los modelos con su varianza multiplicada por ese factor. Por eso el TOE se reporta siempre como el par ``ruido de los modelos / ruido observado'' (Cuadro~\ref{tab:toe}).
 
 \begin{table}[htbp]
 \caption[Tiempo de emergencia de la TSM (Entregable~4).]{TOE del conjunto (15 modelos, tres escenarios), como par ``ruido de los modelos / ruido observado'', referencia 1985--2014.}
@@ -385,7 +386,7 @@ En el mapa (Figura~\ref{fig:mapas_toe}), casi todo el Pacífico tropical emerge 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{e4_05_mapas_toe.png}
-\caption[Mapa del tiempo de emergencia de la TSM anual (Entregable~4).]{TOE de la TSM anual en cada punto de grilla ($\kappa = 1$, referencia 1985--2014), con el ruido de los modelos (a) y el observado (c); (b, d) costa del Perú. Gris: tierra o punto sin dato en alguno de los 15 modelos. Fuente: Entregable~4.}
+\caption[Mapa del tiempo de emergencia de la TSM anual (Entregable~4).]{TOE de la TSM anual en cada punto de grilla ($\kappa = 1$, referencia 1985--2014), con el ruido de los modelos (a) y el ruido observado (c); (b, d) costa del Perú. Gris: tierra o punto sin dato en alguno de los 15 modelos. Fuente: Entregable~4.}
 \label{fig:mapas_toe}
 \end{figure}
 
@@ -402,7 +403,7 @@ La tendencia del calentamiento se detecta mucho antes de emerger (Figura~\ref{fi
 
 \subsection{Niño~1+2 frente a Niño~3.4}
 
-El Entregable~1 propuso, a partir de la bibliografía, que Niño~1+2 emergería más tarde o de forma más incierta que Niño~3.4. El Cuadro~\ref{tab:hipotesis} la pone a prueba con el TOE de cada modelo calculado en el Entregable~4 (45 pares modelo-escenario, prueba de Wilcoxon de los pares). En Niño~1+2 los modelos varían la mitad de lo que muestra la observación, así que con su propia variabilidad el calentamiento sobresale antes de lo que lo haría en la realidad. Por eso, con la variabilidad de los modelos, Niño~1+2 emerge 9 años \emph{antes} que Niño~3.4 (mediana; 41 de 45 pares) y la hipótesis se rechaza. Con la variabilidad observada, que es la más realista, Niño~1+2 emerge 2 años \emph{después} (30 de 45 pares) y la hipótesis se cumple, aunque por poco: las dos cajas emergen en la misma década. La detección de la tendencia ocurre prácticamente a la vez en las dos cajas: Niño~1+2 detecta un año antes, una diferencia estadísticamente clara pero sin importancia práctica.
+El Entregable~1 propuso, a partir de la bibliografía, que Niño~1+2 emergería más tarde o de forma más incierta que Niño~3.4. El Cuadro~\ref{tab:hipotesis} la pone a prueba con el TOE de cada modelo calculado en el Entregable~4 (45 pares modelo-escenario, prueba de Wilcoxon de los pares). En Niño~1+2 la varianza de los modelos es menos de la mitad de la observada, así que con su propio ruido el calentamiento sobresale antes de lo que lo haría en la realidad. Por eso, con el ruido de los modelos, Niño~1+2 emerge 9 años \emph{antes} que Niño~3.4 (mediana; 41 de 45 pares) y la hipótesis se rechaza. Con el ruido observado, que es el más realista, Niño~1+2 emerge 2 años \emph{después} (30 de 45 pares) y la hipótesis se cumple, aunque por poco: las dos cajas emergen en la misma década. La detección de la tendencia ocurre prácticamente a la vez en las dos cajas: Niño~1+2 detecta un año antes, una diferencia estadísticamente clara pero sin importancia práctica.
 
 \begin{table}[htbp]
 \caption[Hipótesis del Entregable~1: Niño~1+2 frente a Niño~3.4.]{Diferencia del año de emergencia (o detección) Niño~1+2 menos Niño~3.4 en los 45 pares modelo-escenario (TSM anual, referencia 1985--2014, $\kappa = 1$). Positivo: Niño~1+2 después. $p$: prueba de Wilcoxon de los pares. Fuente: Entregable~4.}
@@ -411,10 +412,10 @@ El Entregable~1 propuso, a partir de la bibliografía, que Niño~1+2 emergería 
 \footnotesize
 \begin{tabular}{@{}llrrrr@{}}
 \toprule
-\textbf{Método} & \textbf{Variabilidad} & \textbf{Mediana [años]} & \textbf{Niño~1+2 después} & \textbf{Niño~1+2 antes} & $p$ \\
+\textbf{Método} & \textbf{Ruido} & \textbf{Mediana [años]} & \textbf{Niño~1+2 después} & \textbf{Niño~1+2 antes} & $p$ \\
 \midrule
 TOE & modelos & $-9$ & 1 & 41 & $2\times10^{-8}$ \\
-TOE & observada & $+2$ & 30 & 13 & 0.008 \\
+TOE & observado & $+2$ & 30 & 13 & 0.008 \\
 ToD & -- & $-1$ & 18 & 24 & 0.02 \\
 \bottomrule
 \end{tabular}
@@ -442,7 +443,7 @@ El Cuadro~\ref{tab:sintesis} reúne las respuestas del estudio según su grado d
 \midrule
 Calentamiento medio & $+1.9$ a $+3.4$\,°C (Niño~3.4) y $+2.3$ a $+3.6$\,°C (Niño~1+2) en 2071--2100 & Alta: 15 de 15 modelos, significativo \\
 Patrón del calentamiento & Niño~1+2 se calienta 0.4--0.7\,°C más que el trópico & Alta: 15 de 15 modelos \\
-Emergencia de la TSM anual & 2028--2033 (Niño~3.4), 2022--2030 (Niño~1+2); costa del Perú 2020--2030, unos cinco años más tarde con la variabilidad observada & Media: depende del ruido y del umbral \\
+Emergencia de la TSM anual & 2028--2033 (Niño~3.4), 2022--2030 (Niño~1+2); costa del Perú 2020--2030, unos cinco años más tarde con el ruido observado & Media: depende del ruido y del umbral \\
 Detección de la tendencia & Ya ocurrió en los modelos (2004--2009); en ERSSTv5 no es concluyente & Media: depende del periodo observado \\
 Eventos fuertes (ONI, RONI) & De 3 a 5--9 por cada 30 años con escenarios altos & Media: significativo, acuerdo parcial \\
 Variabilidad interanual & Aumento probable en Niño~3.4 ($+11$ a $+26$\,\%); sin cambio claro en Niño~1+2 & Baja: modelos de $-29$ a $+105$\,\% \\
@@ -477,7 +478,7 @@ Para el Perú, el mensaje central es que el cambio climático actúa sobre El Ni
 \item En la actividad~(a) se construyó una base de datos homogénea y verificada de 40 modelos CMIP6 y ERSSTv5, y se eligieron dos métodos de TOE complementarios: \citet{szabo2016} para la emergencia y \citet{gopika2024} para la detección.
 \item La actividad~(b) mostró que los 40 modelos comparten los errores conocidos de CMIP6 frente al Perú. El análisis del evento típico, y no el diagrama de Taylor de la serie completa, permite compararlos. Quince modelos reproducen el régimen de eventos observado y son la base de las proyecciones.
 \item La actividad~(c) mostró que el calentamiento de la TSM es robusto, crece con el escenario y es mayor frente a la costa del Perú que en el trópico. Los eventos fuertes del Pacífico central aumentan; la variabilidad y la frecuencia de eventos tienden a aumentar sin acuerdo entre modelos; la frecuencia de los Niños costeros casi no cambia.
-\item La actividad~(d) mostró que la variabilidad interna es la principal fuente de incertidumbre hasta mediados de siglo. La TSM anual emerge de la variabilidad natural en 2028--2033 en Niño~3.4 y en 2022--2030 en Niño~1+2, y la tendencia ya es detectable. Las dos cajas emergen en la misma década; la hipótesis del Entregable~1, que Niño~1+2 emergería más tarde, solo se cumple, y por poco, con la variabilidad observada, porque los modelos subestiman la de Niño~1+2.
+\item La actividad~(d) mostró que la variabilidad interna es la principal fuente de incertidumbre hasta mediados de siglo. La TSM anual emerge de la variabilidad natural en 2028--2033 en Niño~3.4 y en 2022--2030 en Niño~1+2, y la tendencia ya es detectable. Las dos cajas emergen en la misma década; la hipótesis del Entregable~1, que Niño~1+2 emergería más tarde, solo se cumple, y por poco, con el ruido observado, porque los modelos subestiman la variabilidad de Niño~1+2.
 \item Para la actividad~(e), todos los resultados se pueden reproducir con los scripts y las bases de datos descritos en el Documento técnico.
 \end{enumerate}
 
@@ -489,7 +490,7 @@ Para el Perú, el mensaje central es que el cambio climático actúa sobre El Ni
 \begin{enumerate}[label=\arabic*.]
 \item \textbf{Monitoreo con índices de base móvil o relativos.} Mantener el ICEN con su base móvil y usar el RONI junto al ONI: con una base fija, el calentamiento de fondo haría que la costa esté ``en El Niño'' casi todo el tiempo a fin de siglo.
 \item \textbf{Comunicar por separado el fondo y los eventos.} El calentamiento de fondo es seguro y ya está ocurriendo; el cambio de los eventos es probable pero incierto. Mezclarlos lleva a sobrestimar o subestimar el riesgo.
-\item \textbf{Usar el TOE como rango.} Reportar el TOE como par de ruidos y con los dos umbrales (por ejemplo, Niño~1+2: 2022--2030 con $\kappa = 1$, 2040--2055 con $\kappa = 2$), no como un año único.
+\item \textbf{Usar el TOE como rango.} Reportar el TOE con los dos ruidos (de los modelos y observado) y con los dos umbrales (por ejemplo, Niño~1+2: 2022--2030 con $\kappa = 1$, 2040--2055 con $\kappa = 2$), no como un año único.
 \item \textbf{Distinguir detección y emergencia.} La tendencia ya es detectable; la emergencia (un año normal ya distinto del clima pasado) llega en esta década y la próxima. Son mensajes distintos para la gestión del riesgo.
 \item \textbf{Usar la selección de 15 modelos y revisar su desempeño en la costa.} Para estudios futuros en el Perú, partir de los 15 modelos seleccionados y revisar su $S_{\mathrm{ICEN}}$, porque varios simulan un Niño costero débil.
 \item \textbf{Extender el análisis a la atmósfera.} El siguiente paso es aplicar la misma cadena (selección, proyección, partición y TOE) a la lluvia de la costa norte y a los vientos, que son los que llevan los impactos.

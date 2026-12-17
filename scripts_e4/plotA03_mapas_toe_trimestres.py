@@ -18,7 +18,7 @@ from plot00_comun_e4 import *  # noqa: F401,F403  (config, cargas y funciones de
 
 def main():
     m = mapas()
-    fig, axs = plt.subplots(len(TRIM), 2, figsize=(14, 1.45 * len(TRIM) + 1.0), layout="constrained",
+    fig, axs = plt.subplots(len(TRIM), 2, figsize=(12, 1.3 * len(TRIM) + 0.9), layout="constrained",
                             sharex=True, sharey=True)
     for i, est in enumerate(TRIM):
         for j, ruido in enumerate(RUIDOS):

@@ -20,7 +20,7 @@ COL_EST = {"anual": "k", "DJF": "#0072B2", "MAM": "#009E73", "JJA": "#E69F00", "
 
 def main():
     p = pvalores().p_obs
-    fig, axs = plt.subplots(1, 2, figsize=(10, 3.8), layout="constrained", sharey=True)
+    fig, axs = plt.subplots(1, 2, figsize=(10, 3.8), layout="constrained", sharex=True, sharey=True)
     for j, var in enumerate(CAJAS):
         ax = axs[j]
         for est in ESTS:

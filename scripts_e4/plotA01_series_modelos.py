@@ -27,7 +27,7 @@ def main():
     y0 = c4.AJUSTE[0]
     tos = s.tos.sel(estacion="anual", anio=slice(y0, FIN), number=SEL)
     obs = s.tos_obs.sel(estacion="anual", anio_obs=slice(y0, c4.OBS_FIN))
-    fig, axs = plt.subplots(1, 2, figsize=(12, 4.2), layout="constrained", sharex=True)
+    fig, axs = plt.subplots(1, 2, figsize=(12, 4.2), layout="constrained", sharex=True, sharey=True)
     for i, var in enumerate(CAJAS):
         ax = axs[i]
         t = tos.sel(variable=var)
@@ -45,9 +45,9 @@ def main():
         ax.plot(o.anio_obs, o, color="k", lw=1.0)
         ax.set_xlim(y0, FIN)
         ax.set_xlabel("Año")
-        ax.set_ylabel(f"TSM {NOM_VAR[var]} [°C]")
         ax.grid(axis="y", lw=0.4, alpha=0.4)
         p0.titulo_panel(ax, LETRAS[i], NOM_VAR[var])
+    axs[0].set_ylabel("TSM [°C]")
     h = ([Line2D([], [], color=COL[e], lw=1.8, marker=".", label=NOM_ESC[e]) for e in ESCS] +
          [Line2D([], [], color=COL_HIST, lw=1.6, marker=".", label=f"Histórico ({y0}-{FIN_HIST})"),
           Line2D([], [], color="k", lw=1.0, label="ERSSTv5")])

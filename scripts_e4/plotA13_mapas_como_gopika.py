@@ -41,7 +41,7 @@ def main():
     sr = nc("mapas_senal_ruido.nc")
     te = m.toe_m1_modelo.sel(referencia=REF, kappa=1, estacion="anual")
     td = m.tod_modelo.sel(variable="sst", estacion="anual")
-    fig, axs = plt.subplots(3, 2, figsize=(14, 7.6), layout="constrained")
+    fig, axs = plt.subplots(3, 2, figsize=(12, 7.2), layout="constrained", sharex=True, sharey=True)
     # (a) ToD modelos, (b) TOE modelos
     a = axs[0, 0]
     im = mapa_anio(a, rellenar_no_emerge(m.tod_modelo_mediana.sel(variable="sst", estacion="anual")), NIV_TOD,

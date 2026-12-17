@@ -17,12 +17,12 @@ from plot00_comun_e4 import *  # noqa: F401,F403  (config, cargas y funciones de
 
 
 def main():
-    fig, axs = plt.subplots(1, 2, figsize=(10, 3.6), layout="constrained", sharey=True)
+    fig, axs = plt.subplots(1, 2, figsize=(10, 3.6), layout="constrained", sharex=True, sharey=True)
     for j, var in enumerate(RELS):
         ax = axs[j]
         d = ens(particion(), referencia=REF, variable=var, estacion="anual").dropna(subset=["V"])
         ax.plot(d.anio, d.GV, color=COL_RUIDO["modelos"], lw=1.6, label="|G|/√V, " + NOM_RUIDO["modelos"])
-        ax.plot(d.anio, d.GV_corr, color=COL_RUIDO["obs"], lw=1.6, ls="--", label="|G|/√V, " + NOM_RUIDO["obs"])
+        ax.plot(d.anio, d.GV_corr, color=COL_RUIDO["obs"], lw=1.6, ls="--", label=r"|G|/√V$_{corr}$, " + NOM_RUIDO["obs"])
         ax.plot(d.anio, d.STN.abs(), color="0.5", lw=1.0, label="|G|/√T")
         for k, ls in zip(KAPPAS, (":", "-.")):
             ax.axhline(k, color="k", lw=0.7, ls=ls)

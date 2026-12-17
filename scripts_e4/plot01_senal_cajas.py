@@ -21,7 +21,7 @@ from plot00_comun_e4 import *  # noqa: F401,F403  (config, cargas y funciones de
 def main():
     sr = nc(f"senal_residuo_{c4.AJUSTE[0]}-{c4.AJUSTE[1]}.nc")
     obs = series().tos_obs.sel(estacion="anual", anio_obs=slice(c4.AJUSTE[0], c4.OBS_FIN))
-    fig, axs = plt.subplots(2, 2, figsize=(10, 6.4), layout="constrained", sharex=True, sharey="row")
+    fig, axs = plt.subplots(2, 2, figsize=(10, 6.4), layout="constrained", sharex=True, sharey=True)
     for i, var in enumerate(CAJAS):
         for j, ref in enumerate(REFS):
             ax = axs[i, j]

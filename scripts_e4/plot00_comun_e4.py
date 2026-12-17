@@ -38,6 +38,7 @@ import pandas as pd
 import xarray as xr
 import matplotlib.pyplot as plt
 import matplotlib.colors as mcolors
+import matplotlib.patheffects as pe
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 
@@ -99,10 +100,24 @@ NO_EMERGE = 2200.0                             # valor que va al triangulo super
 plt.rcParams.update({"axes.spines.top": False, "axes.spines.right": False, "hatch.linewidth": 0.4})
 
 
+DPI = 150
+
+
 def guardar(fig, nom):
-    """Guarda en figures/e4/e4_<nom>.png y cierra la figura."""
+    """Guarda en figures/e4/e4_<nom>.png y cierra la figura.
+
+    Todas a DPI (150) y con el ancho exacto de figsize, entre 10 y 12 pulgadas;
+    solo el alto se recorta o se extiende al contenido (p. ej. la nota al pie)."""
+    from matplotlib.transforms import Bbox
+    ancho = fig.get_figwidth()
+    if not 10 <= ancho <= 12:
+        raise ValueError(f"{nom}: ancho {ancho} in; debe estar entre 10 y 12")
     out = OUT_FIG / f"e4_{nom}.png"
-    fig.savefig(out, dpi=150, bbox_inches="tight")
+    fig.canvas.draw()
+    b = fig.get_tightbbox()
+    if b.x0 < -0.01 or b.x1 > ancho + 0.01:
+        print(f"AVISO {nom}: contenido fuera del ancho ({b.x0:.2f}..{b.x1:.2f} in)", file=sys.stderr)
+    fig.savefig(out, dpi=DPI, bbox_inches=Bbox([[0, b.y0 - 0.08], [ancho, b.y1 + 0.08]]))
     plt.close(fig)
     print(f"Listo: {out.relative_to(ROOT)}", file=sys.stderr)
 
@@ -245,7 +260,8 @@ def barra_anio(fig, im, axs, niveles, label="Año", cada=2, **kw):
 def nota_escala(fig, texto=None, y=-0.02):
     texto = texto or (f"Triángulo superior: no emerge antes de {FIN} (fin del período común de los modelos); "
                       "inferior: antes de 2000. Gris: tierra o punto sin dato en alguno de los modelos.")
-    fig.text(0.5, y, texto, ha="center", va="top", fontsize=8)
+    import textwrap
+    fig.text(0.5, y, textwrap.fill(texto, 170), ha="center", va="top", fontsize=8)
 
 
 def mapa_fraccion(ax, da, cmap, titulo=None, letra=None):
@@ -260,14 +276,14 @@ def mapa_fraccion(ax, da, cmap, titulo=None, letra=None):
 def figura_toe(campo, filas, titulo):
     """filas: lista de (ruido, ref, kappa, est). Franja 30S-30N + recuadro del Peru."""
     m = mapas()
-    fig, axs = plt.subplots(len(filas), 2, figsize=(14, 2.0 * len(filas) + 0.9), layout="constrained",
+    fig, axs = plt.subplots(len(filas), 2, figsize=(12, 1.75 * len(filas) + 0.9), layout="constrained", sharex="col",
                             gridspec_kw=dict(width_ratios=ANCHOS_PERU), squeeze=False)
     for i, (ruido, ref, kappa, est) in enumerate(filas):
         da = m[campo].sel(referencia=ref, ruido=ruido, kappa=kappa, estacion=est)
         da = rellenar_no_emerge(da, valido_conjunto() if campo == "toe_m1" else oceano())
         tit = f"{NOM_RUIDO[ruido].capitalize()}, κ = {kappa}, {NOM_REF[ref]}, {NOM_EST[est]}"
         im = mapa_anio(axs[i, 0], da, NIV_TOE, tit, letra=LETRAS[2 * i])
-        mapa_anio(axs[i, 1], da, NIV_TOE, "Costa del Perú", letra=LETRAS[2 * i + 1], recuadro=True)
+        mapa_anio(axs[i, 1], da, NIV_TOE, "      Costa del Perú", letra=LETRAS[2 * i + 1], recuadro=True)
     barra_anio(fig, im, axs, NIV_TOE, label="Año de emergencia", shrink=0.8)
     nota_escala(fig)
     fig.suptitle(titulo)
@@ -314,7 +330,8 @@ def marcar_toe(ax, anio, y, color, marcador="o", texto=True, abajo=False, **kw):
         if texto:
             ax.annotate(f"{anio:.0f}", (anio, y), xytext=(4, -5) if abajo else (-4, 5),
                         textcoords="offset points", fontsize=7, color=color, fontweight="bold",
-                        ha="left" if abajo else "right", va="top" if abajo else "bottom")
+                        ha="left" if abajo else "right", va="top" if abajo else "bottom", zorder=6,
+                        path_effects=[pe.withStroke(linewidth=2.5, foreground="w")])
 
 
 def cajas_escenarios(ax, datos, pos, esc, ancho=0.25, censura=NO_EMERGE, fliers=True):

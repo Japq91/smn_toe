@@ -28,10 +28,12 @@ def main():
     te = m.toe_m1_modelo.sel(referencia=REF, ruido="modelos", kappa=1, estacion="anual")
     x, y = te.values.ravel(), td.values.ravel()
     ok = np.isfinite(x) & np.isfinite(y)
-    fig, axs = plt.subplots(1, 2, figsize=(11, 5), layout="constrained")
+    fig, axs = plt.subplots(1, 2, figsize=(11, 6), layout="constrained", sharex=True, sharey=True)
     ax = axs[0]
     hb = ax.hexbin(x[ok], y[ok], gridsize=40, extent=(1990, FIN, 1940, FIN), bins="log", cmap="viridis", mincnt=1)
-    fig.colorbar(hb, ax=ax, label="Número de casos (punto × par)", shrink=0.8)
+    # barra dentro del panel (zona sin datos), para que los dos paneles queden juntos e iguales
+    cb = fig.colorbar(hb, cax=ax.inset_axes([0.06, 0.36, 0.035, 0.48]), label="Número de casos (punto × par)")
+    cb.ax.tick_params(labelsize=8)
     antes = np.mean(y[ok] < x[ok]) * 100
     ax.text(0.03, 0.97, f"ToD antes que el año de emergencia: {antes:.0f} %\n(κ = 1, {ok.sum()} casos con ambos)",
             transform=ax.transAxes, va="top", fontsize=8, bbox=dict(fc="white", ec="0.7", lw=0.5))
@@ -49,10 +51,12 @@ def main():
     p0.titulo_panel(ax, "b", "Cajas: un punto por par modelo-escenario")
     for ax in axs:
         ax.plot([1940, FIN + 5], [1940, FIN + 5], color="0.4", lw=0.8, ls="--")
-        ax.set_xlim(1990, FIN + 5)
+        # los dos ejes son años: mismo inicio y final, y la diagonal a 45 grados
+        ax.set_xlim(1940, FIN + 5)
         ax.set_ylim(1940, FIN + 5)
+        ax.set_aspect("equal")
         ax.set_xlabel("Año de emergencia de cada modelo")
-        ax.set_ylabel("Tiempo de detección")
+    axs[0].set_ylabel("Tiempo de detección")
     fig.suptitle("ToD frente a año de emergencia, TSM anual (bajo la diagonal: se detecta antes de emerger)")
     guardar(fig, "11_dispersion_toe_tod")
 

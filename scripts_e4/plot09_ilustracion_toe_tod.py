@@ -45,7 +45,7 @@ def main():
     r0, r1 = c4.REFERENCIAS[REF]
     fig = plt.figure(figsize=(12, 9.0), layout="constrained")
     sf = fig.subfigures(2, 1, height_ratios=[2.6, 0.75])
-    axs = sf[0].subplots(2, 2, sharex="col")
+    axs = sf[0].subplots(2, 2, sharex=True, sharey=True)
     for i, var in enumerate(CAJAS):
         # --- TOE del conjunto (15 modelos x 3 escenarios)
         ax = axs[i, 0]
@@ -57,18 +57,17 @@ def main():
         toe_m = toe_valor(REF, var, "anual", "modelos", KAPPA)
         toe_o = toe_valor(REF, var, "anual", "obs", KAPPA)
         ax.fill_between(x.anio, np.nanpercentile(an, 5, axis=1), np.nanpercentile(an, 95, axis=1),
-                        color="0.82", lw=0, label="anomalía anual, 45 pares (5-95 %)")
+                        color="0.82", lw=0, label=f"anomalía (5-95 %; ref. {REF})")
         ax.fill_between(p.anio, -ruido, ruido, color="#9ecae1", alpha=0.8, lw=0,
                         label=f"±{KAPPA}·√V(t), ruido de los modelos")
         for sg in (1, -1):
             ax.plot(p.anio, sg * ruido_o, color="#CC79A7", ls=":", lw=1.3,
-                    label=f"±{KAPPA}·√V(t), ruido observado" if sg == 1 else None)
+                    label=f"±{KAPPA}·√V$_{{corr}}$(t), ruido observado" if sg == 1 else None)
         ax.plot(p.anio, p.G, color="k", lw=1.8, label="señal G(t) del conjunto")
         ax.axvline(toe_m, color="#0072B2", lw=1.5, label=f"TOE, ruido de los modelos: {toe_m:.0f}")
         ax.axvline(toe_o, color="#CC79A7", lw=1.5, ls="--", label=f"TOE, ruido observado: {toe_o:.0f}")
         ax.axhline(0, color="0.6", lw=0.5)
         ax.set_ylabel(f"ΔTSM {NOM_VAR[var]} [°C]")
-        ax.set_xlim(c4.AJUSTE[0], FIN)
         ax.legend(loc="upper left", fontsize=7, frameon=False)
         p0.titulo_panel(ax, LETRAS[2 * i], f"TOE: {NOM_VAR[var]}, {len(SEL)} modelos × 3 escenarios", fontsize=9)
         # --- ToD con todos los modelos (45 pares): cada serie tiene su ToD; se muestra la mediana
@@ -101,7 +100,6 @@ def main():
                 label="señal con todo el período (mediana)")
         ax.plot(ts, np.nanmedian(S_T, axis=0), color="#0072B2", lw=1.8, label="señal con [1921, T], en T (mediana)")
         ax.set_xlim(c4.TOD_INICIO, FIN)
-        ax.set_ylabel(f"ΔTSM {NOM_VAR[var]} [°C]")
         ax2 = ax.twinx()
         sig = 1 - pv.p.sel(number=SEL, variable=var, estacion="anual").stack(par=("number", "escenario"))
         ax2.fill_between(sig["T"], sig.quantile(0.25, "par"), sig.quantile(0.75, "par"),
@@ -126,7 +124,7 @@ def main():
         ax.set_xlabel("Año")
     # --- mapas (Gopika, Fig. 2c-d): TOE del conjunto y ToD del modelo
     m = mapas()
-    am = sf[1].subplots(1, 2)
+    am = sf[1].subplots(1, 2, sharex=True, sharey=True)
     toe = m.toe_m1.sel(referencia=REF, ruido="modelos", kappa=KAPPA, estacion="anual")
     tdd = m.tod_modelo_mediana.sel(variable="sst", estacion="anual")
     # misma escala en los dos mapas, para compararlos directamente

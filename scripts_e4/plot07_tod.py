@@ -64,6 +64,8 @@ def main():
         p0.titulo_panel(ax, LETRAS[i], NOM_VAR[var])
     h = [Patch(facecolor=COL_CAJA, edgecolor="#0072B2", label=f"ToD, {len(SEL)} modelos × 3 escenarios")]
     h += [Line2D([], [], marker=mk, ls="", color="k", label=lab) for mk, lab in MARC_OBS.values()]
+    h += [Line2D([], [], marker="*", ls="", mfc="white", mec="k", ms=8,
+                 label=f"Símbolo hueco en la franja gris: sin detección con datos hasta {c4.OBS_FIN}")]
     h += [Line2D([], [], color=st["color"], ls=st["ls"], lw=1.5, label=st["label"] + " (κ = 1)")
           for st in TOE_ESTILO.values()]
     fig.legend(handles=h, loc="outside lower center", ncol=3, frameon=False, fontsize=8)

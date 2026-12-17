@@ -25,9 +25,9 @@ def main():
     niv = [0.25, 0.33, 0.5, 0.67, 0.8, 0.9, 1.1, 1.25, 1.5, 2, 3, 4]
     cm, norm = p0.discreta("RdBu_r", niv)
     da = mapas().razon_ruido_obs.sel(estacion="anual").sel(lon=slice(*LON))
-    im = p0.mapa(ax, da, cm, norm, "V ERSSTv5 / V modelos, anual (conjunto)", letra="a")
+    im = p0.mapa(ax, da, cm, norm, r"Factor V$_{obs}$/V$_{mod}$, anual (conjunto)", letra="a")
     ejes_geo(ax)
-    cb = sf[0].colorbar(im, ax=ax, ticks=niv, extend="both", shrink=0.9, label="Razón")
+    cb = sf[0].colorbar(im, ax=ax, ticks=niv, extend="both", shrink=0.9, label="Factor")
     cb.ax.tick_params(labelsize=7)
     axs = sf[1].subplots(1, 2, sharey=True)
     r = ruido_obs()
@@ -45,11 +45,11 @@ def main():
         a.yaxis.set_minor_formatter(plt.NullFormatter())
         a.set_xticks(range(len(ESTS)), [NOM_EST[s] for s in ESTS])
         p0.titulo_panel(a, LETRAS[1 + j], NOM_VAR[var])
-    axs[0].set_ylabel("V ERSSTv5 / V modelos")
+    axs[0].set_ylabel(r"Factor V$_{obs}$/V$_{mod}$")
     sf[1].legend(handles=[Patch(color=COL_RUIDO["obs"], alpha=0.6, label="conjunto de 15 modelos"),
                           Line2D([], [], marker="o", ls="", color="k", ms=3, label="cada modelo")],
                  loc="outside lower center", ncol=2, frameon=False, fontsize=8)
-    fig.suptitle("Ruido observado frente al de los modelos (residuos del polinomio, 1951-2025)")
+    fig.suptitle("Factor del ruido observado: varianza de ERSSTv5 / varianza de los modelos (residuos, 1951-2025)")
     guardar(fig, "A06_ruido_observado")
 
 

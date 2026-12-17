@@ -81,7 +81,7 @@ def figura(decadal=False, nombre="02_pluma_incertidumbre"):
     delta = sr.delta.sel(referencia=ref, estacion="anual")
     s = series()
     r0, r1 = (int(a) for a in ref.split("-"))
-    fig, axs = plt.subplots(1, 2, figsize=(12, 4.6), layout="constrained")
+    fig, axs = plt.subplots(1, 2, figsize=(12, 4.6), layout="constrained", sharex=True, sharey=True)
     for k, var in enumerate(CAJAS):
         ax = axs[k]
         d = ens(par, referencia=ref, variable=var, estacion="anual").sort_values("anio")
@@ -122,9 +122,9 @@ def figura(decadal=False, nombre="02_pluma_incertidumbre"):
         ax.axhline(0, color="k", lw=0.4)
         ax.set_xlim(c4.AJUSTE[0], FIN)
         ax.set_xlabel("Año")
-        ax.set_ylabel(f"ΔT {NOM_VAR[var]} [°C] (respecto de {ref})")
         ax.grid(lw=0.4, alpha=0.4)
         p0.titulo_panel(ax, LETRAS[k], NOM_VAR[var])
+    axs[0].set_ylabel(f"ΔT [°C] (respecto de {ref})")
     hnd = [Patch(color=COL_FUENTE[f], label=NOM_FUENTE[f]) for f in "VMS"]
     hnd += [Patch(color=COL_HIST, label=f"Ajustes 1951-{INI_ESC} (5-95 %)"),
             Line2D([], [], color="w", lw=1.6, label="Media del conjunto",

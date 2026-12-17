@@ -41,11 +41,12 @@ def main():
          "Año de emergencia de cada modelo (κ = 1), mediana", te),
         (m.tod_obs.sel(inicio=1921, variable="sst", estacion="anual"), "ToD, ERSSTv5, regresión desde 1921", None),
         (m.tod_obs.sel(inicio=1960, variable="sst", estacion="anual"), "ToD, ERSSTv5, regresión desde 1960", None)]
-    fig, axs = plt.subplots(4, 2, figsize=(14, 9.2), layout="constrained", gridspec_kw=dict(width_ratios=ANCHOS_PERU))
+    fig, axs = plt.subplots(4, 2, figsize=(12, 8.0), layout="constrained", sharex="col",
+                            gridspec_kw=dict(width_ratios=ANCHOS_PERU))
     for i, (da, tit, pares) in enumerate(campos):
         da = rellenar_no_emerge(da)
         im = mapa_anio(axs[i, 0], da, NIV_TOD, tit, letra=LETRAS[2 * i])
-        mapa_anio(axs[i, 1], da, NIV_TOD, "Costa del Perú", letra=LETRAS[2 * i + 1], recuadro=True)
+        mapa_anio(axs[i, 1], da, NIV_TOD, "      Costa del Perú", letra=LETRAS[2 * i + 1], recuadro=True)
         if pares is not None:
             puntos(axs[i, 0], pares)
             puntos(axs[i, 1], pares, recuadro=True)
