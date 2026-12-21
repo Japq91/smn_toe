@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""plot10 -- Figura 10 del informe E4: figures/e4/e4_10_histogramas_toe_tod.png
+"""plot09 -- Figura 9 del informe E4: figures/e4/e4_09_histogramas_toe_tod.png
 
 Distribucion del ToD y del anio de emergencia entre los 45 pares
 modelo-escenario, TSM anual, como las Figs. 5c-d y 8b de Gopika et al.
@@ -10,7 +10,7 @@ conjunto (Szabo y Szepszo) con los dos ruidos. Kappa = 1, referencia
 1985-2014.
 
 Entrada: tod.csv (r05), toe_por_modelo.csv y toe_conjunto.csv (r04)
-Uso: python3 scripts_e4/plot10_histogramas_toe_tod.py   (o bash rune4plot.sh 10)
+Uso: python3 scripts_e4/plot09_histogramas_toe_tod.py   (o bash rune4plot.sh 09)
 """
 import sys
 from pathlib import Path
@@ -74,7 +74,7 @@ def main():
         ax.set_xlim(BINS[0], FIN + 2)
     axs[0, 0].set_ylim(0, 1.25 * axs[0, 0].get_ylim()[1])   # sitio para la leyenda sobre las barras
     fig.suptitle(f"ToD y año de emergencia de los 45 pares modelo-escenario, TSM anual (gris: % acumulado)")
-    guardar(fig, "10_histogramas_toe_tod")
+    guardar(fig, "09_histogramas_toe_tod")
 
 
 if __name__ == "__main__":

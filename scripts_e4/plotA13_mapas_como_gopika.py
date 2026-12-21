@@ -13,7 +13,7 @@ que la Fig. 4 de Gopika et al. (2024), en toda la franja 30S-30N:
   (f) como (b) pero con el ruido observado. Gopika muestran aqui el ToE
       de las observaciones; con el metodo de Szabo y Szepszo la senal sale
       de los modelos, y lo observado entra por el ruido.
-Puntos negros en (a), (b) y (f): el 75 % o mas de los pares ya detecta /
+Achurado negro (///) en (a), (b) y (f): el 75 % o mas de los pares ya detecta /
 ya emergio en 2025 (Gopika: 2022).
 
 Entrada: mapas_toe_tod.nc (r08), mapas_senal_ruido.nc (r08b)
@@ -24,7 +24,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from plot00_comun_e4 import *  # noqa: F401,F403  (config, cargas y funciones de dibujo comunes)
-from plot08_mapas_tod import puntos  # noqa: E402
+from plot07_mapas_tod import achurar  # noqa: E402
 
 NIV_RUIDO = np.arange(0, 1.01, 0.1)
 NIV_SENAL = np.arange(0, 5.01, 0.5)
@@ -46,13 +46,13 @@ def main():
     a = axs[0, 0]
     im = mapa_anio(a, rellenar_no_emerge(m.tod_modelo_mediana.sel(variable="sst", estacion="anual")), NIV_TOD,
                    "ToD (95 %), mediana de 45 pares", letra=LETRAS[0])
-    puntos(a, td)
+    achurar(a, td)
     barra(fig, im, a, NIV_TOD, "Año")
     a = axs[0, 1]
     im = mapa_anio(a, rellenar_no_emerge(m.toe_m1_modelo_mediana.sel(referencia=REF, ruido="modelos", kappa=1,
                                                                     estacion="anual")),
                    NIV_TOD, "Año de emergencia (κ = 1), ruido de los modelos, mediana", letra=LETRAS[1])
-    puntos(a, te.sel(ruido="modelos"))
+    achurar(a, te.sel(ruido="modelos"))
     barra(fig, im, a, NIV_TOD, "Año")
     # (c) ruido, (d) senal
     a = axs[1, 0]
@@ -76,10 +76,10 @@ def main():
     im = mapa_anio(a, rellenar_no_emerge(m.toe_m1_modelo_mediana.sel(referencia=REF, ruido="obs", kappa=1,
                                                                     estacion="anual")),
                    NIV_TOD, "Año de emergencia (κ = 1), ruido observado, mediana", letra=LETRAS[5])
-    puntos(a, te.sel(ruido="obs"))
+    achurar(a, te.sel(ruido="obs"))
     barra(fig, im, a, NIV_TOD, "Año")
     nota_escala(fig, f"Años: triángulo superior = no detectado / no emerge (modelos hasta {FIN}, ERSSTv5 hasta "
-                     f"{c4.OBS_FIN}); inferior = antes de 1940. Puntos: ≥ 75 % de los pares ya en {c4.OBS_FIN}. "
+                     f"{c4.OBS_FIN}); inferior = antes de 1940. Achurado: ≥ 75 % de los pares ya en {c4.OBS_FIN}. "
                      "Gris: tierra o sin dato en alguno de los modelos.")
     fig.suptitle("Detección, emergencia y sus controles en la TSM anual (como Gopika et al. 2024, Fig. 4)")
     guardar(fig, "A13_mapas_como_gopika")

@@ -159,7 +159,7 @@ R10_PAQUETE=1 ./rune4.sh r10
 
 ## Figuras
 
-Cada figura sale de su propio script, `plot<código>_<nombre>.py`, que solo lee `data/processed/e4/` y guarda `figures/e4/e4_<código>_<nombre>.png`. El código es el número (provisional) de la figura en el informe: `01`–`13` las del cuerpo y `A01`–`A13` las del anexo. `rune4plot.sh` las corre en orden y las copia a `e4_informe/figuras/`. Lo común (cargas, colores, mapas, escala del año) está en `plot00_comun_e4.py`.
+Cada figura sale de su propio script, `plot<código>_<nombre>.py`, que solo lee `data/processed/e4/` y guarda `figures/e4/e4_<código>_<nombre>.png`. El código es el número (provisional) de la figura en el informe: `01`–`09` las del cuerpo y `A01`–`A16` las del anexo. `rune4plot.sh` las corre en orden y las copia a `e4_informe/figuras/`. Lo común (cargas, colores, mapas, escala del año) está en `plot00_comun_e4.py`.
 
 Estilo tomado de `uncert_cmip` (`02_grafica.py`, `03_series_modelos.py`):
 - mapas del año con la escala discreta `turbo` abierta en los dos extremos: triángulo superior = no emerge antes de 2098, inferior = antes de 2000. Cubren toda la franja 30°S–30°N (0–360°, como Gopika et al.) y llevan un recuadro de la costa del Perú (93°W–68°W), como los de `uncert_cmip`;
@@ -174,12 +174,9 @@ Estilo tomado de `uncert_cmip` (`02_grafica.py`, `03_series_modelos.py`):
 | 04 | `plot04_cociente_senal_ruido.py` | \|G\|/√V con los dos ruidos, κ = 1 y 2, TOE |
 | 05 | `plot05_mapas_toe.py` | Mapa del TOE (conjunto), los dos ruidos, con recuadro del Perú |
 | 06 | `plot06_mapas_fracciones.py` | Mapas de fV, fM, fS (filas) en 2050 y 2090 (columnas) |
-| 07 | `plot07_tod.py` | ToD por estación con los 45 pares juntos (una caja por estación, como el TOE del conjunto), ERSSTv5 desde 1921 y 1960, contraste con el TOE del conjunto con los dos ruidos |
-| 08 | `plot08_mapas_tod.py` | Como Gopika Fig. 4: mapas de la mediana del ToD y de la emergencia por modelo, ToD de ERSSTv5 (1921, 1960); puntos donde ≥ 75 % ya ocurrió en 2025 |
-| 09 | `plot09_ilustracion_toe_tod.py` | Como Gopika Fig. 2: emergencia con los 15 modelos (señal y ruido del conjunto, TOE con los dos ruidos) y detección con los 45 pares (mediana de la señal en [1921, T], de la significancia y del ToD); mapas del TOE del conjunto y de la mediana del ToD |
-| 10 | `plot10_histogramas_toe_tod.py` | Como Gopika Figs. 5c-d y 8b: histogramas del ToD y de la emergencia de los 45 pares con % acumulado |
-| 11 | `plot11_dispersion_toe_tod.py` | Como Gopika Fig. 3a: ToD frente a emergencia por punto de grilla y en las cajas |
-| 12 | `plot12_area_detectada.py` | Como Gopika Fig. 3c-d: % del área 30°S–30°N ya detectada o emergida, según el año |
+| 07 | `plot07_mapas_tod.py` | Como Gopika Fig. 4: mapas de la mediana del ToD y de la emergencia por modelo, ToD de ERSSTv5 (1921); achurado donde ≥ 75 % ya ocurrió en 2025 |
+| 08 | `plot08_ilustracion_toe_tod.py` | Como Gopika Fig. 2: emergencia con los 15 modelos (señal y ruido del conjunto, TOE con los dos ruidos) y detección con los 45 pares (mediana de la señal en [1921, T], de la significancia y del ToD); mapas del TOE del conjunto y de la mediana del ToD |
+| 09 | `plot09_histogramas_toe_tod.py` | Como Gopika Figs. 5c-d y 8b: histogramas del ToD y de la emergencia de los 45 pares con % acumulado |
 | A01 | `plotA01_series_modelos.py` | Series anuales de los 15 modelos (puntos por escenario) y su media; ERSSTv5 |
 | A02 | `plotA02_fraccion_trimestres.py` | Figura 3 por trimestre |
 | A03 | `plotA03_mapas_toe_trimestres.py` | Figura 5 por trimestre |
@@ -193,10 +190,13 @@ Estilo tomado de `uncert_cmip` (`02_grafica.py`, `03_series_modelos.py`):
 | A11 | `plotA11_indice_calentamiento.py` | Como Gopika Fig. 1a: calentamiento medio 30°S–30°N, modelos y ERSSTv5 |
 | A12 | `plotA12_pluma_decadal.py` | La Figura 2 con la variabilidad interna de medias de 10 años, como el original de Hawkins y Sutton (solo para comparar; el TOE usa la V anual) |
 | A13 | `plotA13_mapas_como_gopika.py` | Como Gopika Fig. 4: ToD y emergencia de los modelos, ruido (2025) y señal (2098) del conjunto, ToD de ERSSTv5 y emergencia con ruido observado |
+| A14 | `plotA14_tod_trimestres.py` | ToD por estación con los 45 pares juntos (una caja por estación, como el TOE del conjunto), ERSSTv5 desde 1921 y 1960, contraste con el TOE del conjunto con los dos ruidos |
+| A15 | `plotA15_dispersion_toe_tod.py` | Como Gopika Fig. 3a: ToD frente a emergencia por punto de grilla y en las cajas |
+| A16 | `plotA16_area_detectada.py` | Como Gopika Fig. 3c-d: % del área 30°S–30°N ya detectada o emergida, según el año |
 
 `extra_toe_trimestres.py` dibuja el TOE del conjunto por estación. Ya no es una figura del informe (sus valores están en el Cuadro de TOE por estación y, para 1951–1980, en el Anexo); `rune4plot.sh` no la corre y ni el informe ni la presentación la usan; se conserva como gráfico de consulta.
 
-El TOE del informe es el del conjunto (Szabó y Szépszó). El de cada modelo (A05 y las Figuras 9–13) es un complemento: muestra la dispersión entre modelos, da los pares para la prueba de la hipótesis del E1 y es el que se compara con el ToD, porque Gopika et al. comparan ToD y ToE modelo por modelo. El ToE observado de Gopika no tiene equivalente con Szabó (necesita el conjunto de modelos).
+El TOE del informe es el del conjunto (Szabó y Szépszó). El de cada modelo (A05, las Figuras 7–9 y A15–A16) es un complemento: muestra la dispersión entre modelos, da los pares para la prueba de la hipótesis del E1 y es el que se compara con el ToD, porque Gopika et al. comparan ToD y ToE modelo por modelo. El ToE observado de Gopika no tiene equivalente con Szabó (necesita el conjunto de modelos).
 
 ```
 bash rune4plot.sh          # todas

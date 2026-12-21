@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""plot07 -- Figura 7 del informe E4: figures/e4/e4_07_tod.png
+"""plotA14 -- Figura A14 del informe E4: figures/e4/e4_A14_tod_trimestres.png
 
 Tiempo de deteccion (ToD, Gopika et al. 2024) de la TSM de Nino 3.4 y
 Nino 1+2 en cada estacion, con TODOS los modelos y escenarios, como el
@@ -13,7 +13,7 @@ Szepszo; kappa = 1, referencia 1985-2014) con el ruido de los modelos y
 con el observado.
 
 Entrada: tod.csv (r05), toe_conjunto.csv (r04)
-Uso: python3 scripts_e4/plot07_tod.py   (o bash rune4plot.sh 07)
+Uso: python3 scripts_e4/plotA14_tod_trimestres.py   (o bash rune4plot.sh A14)
 """
 import sys
 from pathlib import Path
@@ -71,7 +71,7 @@ def main():
     fig.legend(handles=h, loc="outside lower center", ncol=3, frameon=False, fontsize=8)
     fig.suptitle(f"Tiempo de detección de la TSM con todos los modelos y escenarios "
                  f"(cajas: {len(SEL) * len(ESCS)} pares; sobre {FIN} = no detectado)")
-    guardar(fig, "07_tod")
+    guardar(fig, "A14_tod_trimestres")
 
 
 if __name__ == "__main__":

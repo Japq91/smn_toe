@@ -73,21 +73,21 @@ DIAPOS = [
                       ("ToD", "Tiempo de detección: año desde el que la tendencia es estadísticamente significativa.")]),
     ),
     dict(
-        kicker="Datos", titulo="Modelos, escenarios y periodo común", fig="e4_A01_series_modelos.png",
+        kicker="Datos", titulo="Modelos, escenarios y periodo común", fig=None,
         formal="""<ul>
 <li>15 modelos del E2 (un miembro cada uno), <i>historical</i> + SSP2-4.5, SSP3-7.0, SSP5-8.5: 45 pares.</li>
 <li>Solo datos comunes a los 15: periodo 1901–2098 (IITM-ESM empieza en 1901 y termina en 2098–2099); ajuste en 1951–2098.</li>
 <li>Mapas: solo los 3759 de 4231 puntos donde los 15 modelos y ERSSTv5 tienen océano.</li>
 <li>Referencias: 1985–2014 (principal) y 1951–1980.</li>
 </ul>""",
-        basico="""<p>Cada punto de la figura es la temperatura de un año en un modelo. Los colores son los tres futuros de emisiones (azul, verde, rojo); la línea es el promedio de los 15 modelos.</p>
+        basico="""<p>Se trabaja con 15 modelos del clima y tres futuros de emisiones (moderado, alto y muy alto): 45 combinaciones.</p>
 <p>Se usan solo los años y lugares que tienen <b>todos</b> los modelos, para comparar siempre lo mismo.</p>""",
         cart=dict(
-            muestra="La temperatura anual del mar en Niño 3.4 y Niño 1+2 según los 15 modelos, de 1951 a 2098, y lo observado (ERSSTv5).",
-            leer=["Eje horizontal: años. Eje vertical: temperatura del mar en °C.",
-                  "Puntos grises: el pasado simulado (hasta 2014). Puntos azules, verdes y rojos: los tres escenarios de emisiones.",
-                  "Línea de cada color: promedio de los 15 modelos. Línea negra: lo observado."],
-            aprendemos="Todos los escenarios suben, y se separan recién después de 2050. Los puntos muy dispersos alrededor de cada línea son los Niños y las Niñas: esa dispersión es el 'ruido' natural.",
+            muestra="Qué datos se usan: 15 modelos, tres escenarios, el periodo común y las referencias.",
+            leer=["45 pares = 15 modelos × 3 escenarios; cada par es una serie de temperatura del mar.",
+                  "Periodo común 1901–2098: los años que tienen todos los modelos.",
+                  "Referencia: el periodo desde el cual se mide el calentamiento (1985–2014, y 1951–1980 como prueba)."],
+            aprendemos="Todos los resultados comparan siempre los mismos años y lugares en todos los modelos.",
             palabras=[("ERSSTv5", "Reconstrucción de la temperatura del mar observada, de NOAA."),
                       ("Periodo común", "Los años que tienen los 15 modelos: 1901–2098.")]),
     ),
@@ -139,7 +139,27 @@ DIAPOS = [
                       ("κ (kappa)", "Umbral del TOE: 1 o 2 veces la variación natural.")]),
     ),
     dict(
-        kicker="Método · paso 3", titulo="Ruido observado: V de los modelos reescalada con ERSSTv5", fig=None,
+        kicker="Método · paso 3", titulo="¿Por qué un ruido observado?", fig=None,
+        formal="""<ul>
+<li>El TOE compara la señal con el ruido √V de los modelos: si los modelos varían más o menos que la realidad, el TOE se atrasa o se adelanta.</li>
+<li>El E2 mostró que los modelos sobrestiman la variabilidad de Niño 3.4 y subestiman la de Niño 1+2 (menos de la mitad de la observada).</li>
+<li>Hawkins y Sutton (2012) plantean la misma pregunta (qué variabilidad usar para el ToE) y muestran que, donde los modelos varían de más, el ToE sale más tarde que con una estimación observada.</li>
+<li>Por eso el TOE se repite con el nivel de ruido de ERSSTv5. Es la única prueba de sensibilidad del entregable; el reescalado es una decisión de este estudio, con la motivación de Hawkins y Sutton.</li>
+</ul>""",
+        basico="""<p>La emergencia ocurre cuando el calentamiento es más grande que la variación natural de un año a otro.</p>
+<p>Si los modelos tienen <b>menos</b> variación natural que el mar real, el calentamiento parece sobresalir <b>antes</b> de lo que lo hará en la realidad; si tienen <b>más</b>, parece sobresalir <b>después</b>.</p>
+<p>Frente al Perú los modelos varían menos de la mitad que el mar real. Por eso también calculamos la emergencia con una variación del tamaño de la observada.</p>""",
+        cart=dict(
+            muestra="Por qué el tiempo de emergencia se calcula también con un ruido del tamaño del observado.",
+            leer=["Ruido = variación natural de un año a otro (El Niño, La Niña).",
+                  "Emergencia = el calentamiento supera ese ruido.",
+                  "Si el ruido de los modelos no es el real, el año de emergencia tampoco lo es."],
+            aprendemos="El año de emergencia depende tanto del calentamiento como del ruido; por eso se da en par: con el ruido de los modelos y con el observado.",
+            palabras=[("Ruido", "Variación natural de la temperatura de un año a otro."),
+                      ("Sensibilidad", "Repetir un cálculo cambiando un supuesto para ver cuánto cambia el resultado.")]),
+    ),
+    dict(
+        kicker="Método · paso 4", titulo="Ruido observado: V de los modelos reescalada con ERSSTv5", fig=None,
         formal="""<ul><li><b>Ruido de los modelos</b>, √V(t): residuos del polinomio de los 15 modelos y 3 escenarios, en los 30 años previos a t.</li>
 <li><b>Ruido observado</b>, √V<sub>corr</sub>(t): el mismo V(t), reescalado al nivel de ERSSTv5:</li></ul>
 <p class="eq">V<sub>corr</sub>(t) = V(t) · Factor, &nbsp; Factor = V<sub>obs</sub>/V<sub>mod</sub></p>
@@ -167,7 +187,7 @@ DIAPOS = [
                       ("ERSSTv5", "Base de datos de temperatura del mar observada.")]),
     ),
     dict(
-        kicker="Método · paso 4", titulo="Emergencia y detección: definición", fig=None,
+        kicker="Método · paso 5", titulo="Emergencia y detección: definición", fig=None,
         formal="""<p class="eq">TOE = min{t : |G(t)|/√V(t) &gt; κ}</p>
 <ul><li>G(t): media de ΔT en los 45 pares modelo-escenario (ref. 1985–2014). √V(t): desviación estándar de la variabilidad interna; se repite con √V<sub>corr</sub>(t).</li></ul>
 <p class="eq">Y(t) = a·W(t) + b + e(t), t ∈ [1921, T]<br>ToD = min{T₀ : p(T) &lt; 0.05 ∀ T ≥ T₀}</p>
@@ -184,27 +204,34 @@ DIAPOS = [
                   "ToD: se repite la regresión agregando un año cada vez; el ToD es el primer año desde el cual la pendiente es significativa y ya no deja de serlo.",
                   "No basta el primer año con p < 0.05: un Niño o una Niña puede hacer que la significancia aparezca y se pierda."],
             aprendemos="El TOE compara con la variación de un solo año, que casi no disminuye; el ToD usa todos los años acumulados, y con más datos la pendiente se estima con menos error.",
-            palabras=[("Pendiente (a)", "Cuánto sube la temperatura local por cada grado de calentamiento tropical."),
+            palabras=[("Y(t)", "Anomalía de la temperatura del mar en la caja o punto, respecto de 1901–1950."),
+                      ("W(t)", "Calentamiento tropical: temperatura media del mar entre 30°S y 30°N, suavizada."),
+                      ("Pendiente (a)", "Cuánto sube la temperatura local por cada grado de calentamiento tropical."),
+                      ("b", "Constante de la regresión (intercepto)."),
+                      ("e(t)", "Residuo de la regresión: lo que la recta no explica en el año t."),
+                      ("T y T₀", "T: último año usado en la regresión. T₀: año candidato a ToD."),
                       ("Valor p", "Probabilidad de obtener una pendiente así de grande solo por azar, si no hubiera tendencia."),
                       ("Una cola", "La prueba busca solo calentamiento, no enfriamiento.")]),
     ),
     dict(
         kicker="Resultados · Figura 1", titulo="La señal del calentamiento", fig="e4_01_senal_cajas.png",
         formal="""<ul>
-<li>ΔT (ref. 1985–2014) en 2098: +2.1 / +3.1 / +4.0 °C en Niño 3.4 y +2.3 / +3.5 / +4.4 °C en Niño 1+2 (SSP2-4.5 / 3-7.0 / 5-8.5).</li>
+<li>ΔT (ref. 1985–2014), media de los 15 modelos y de cada periodo, para SSP2-4.5 / 3-7.0 / 5-8.5:</li>
+<li>2036–2065 (centrado en 2050): +1.2 / +1.3 / +1.5 °C en Niño 3.4 y +1.4 / +1.5 / +1.8 °C en Niño 1+2.</li>
+<li>2070–2098: +1.9 / +2.5 / +3.2 °C en Niño 3.4 y +2.1 / +2.8 / +3.6 °C en Niño 1+2. Llega a 2098 porque es el último año común a los 15 modelos.</li>
 <li>Hasta 2050 los escenarios casi no se separan (+1.2 a +1.5 °C en Niño 3.4).</li>
 <li>ERSSTv5 (polinomio 1951–2025): +0.06 °C (Niño 3.4) y +0.24 °C (Niño 1+2) en 2025, frente a +0.5–0.7 °C de los modelos.</li>
 </ul>""",
-        basico="""<p>Los tres futuros calientan el mar; con más emisiones, más calor: hasta <b>4 °C</b> en Niño 3.4 y <b>4.4 °C</b> frente al Perú a fin de siglo.</p>
+        basico="""<p>Los tres futuros calientan el mar; con más emisiones, más calor: en promedio de 2070–2098, hasta <b>3.2 °C</b> en Niño 3.4 y <b>3.6 °C</b> frente al Perú.</p>
 <p>La costa (Niño 1+2) se calienta más que el Pacífico central.</p>
 <p>Ojo: el mar real se calentó <b>menos</b> que los modelos en las últimas décadas.</p>""",
         cart=dict(
             muestra="Cuánto se calienta el mar (respecto del promedio 1985–2014) en cada escenario, y lo observado.",
-            leer=["Línea de color: mediana de los 15 modelos en cada escenario; sombra: rango del 80 % de los modelos.",
+            leer=["Línea de color: media de los 15 modelos en cada escenario; sombra: rango del 80 % de los modelos.",
                   "Franja gris: el periodo de referencia (su promedio es el cero).",
                   "Línea negra fina: temperatura observada de cada año; negra discontinua: su curva suave."],
             aprendemos="El calentamiento es seguro y crece con las emisiones. Antes de 2050 el escenario casi no importa; después, mucho.",
-            palabras=[("Mediana", "Valor del medio: la mitad de los modelos está por encima y la mitad por debajo."),
+            palabras=[("Media de modelos", "Promedio de los 15 modelos."),
                       ("p10–p90", "Rango donde cae el 80 % central de los modelos.")]),
     ),
     dict(
@@ -278,7 +305,7 @@ DIAPOS = [
                       ("Ruido observado", "Ruido de los modelos ajustado al nivel de ERSSTv5 (√V_corr).")]),
     ),
     dict(
-        kicker="Resultados · Cuadro de TOE", titulo="TOE por estación del año", fig=None,
+        kicker="Resultados · Cuadro 4", titulo="TOE por estación del año", fig=None,
         formal="""<table><tr><th></th><th>Niño 3.4 κ=1</th><th>Niño 1+2 κ=1</th></tr>
 <tr><td>Anual</td><td>2033 / 2028</td><td>2022 / 2030</td></tr>
 <tr><td>DJF</td><td>2048 / 2044</td><td>2028 / 2032</td></tr>
@@ -308,7 +335,7 @@ DIAPOS = [
 <p>Los colores <b>azules</b> emergen antes; los <b>verdes</b>, después.</p>
 <p>La franja del ecuador, donde nacen los Niños, es la que más tarda. Frente al Perú, el calentamiento emerge entre <b>2020 y 2030</b> con la variación de los modelos, y unos cinco años más tarde con la del mar real.</p>""",
         cart=dict(
-            muestra="El año de emergencia en cada punto del Pacífico tropical, con un acercamiento a la costa del Perú.",
+            muestra="El año de emergencia en cada punto del océano tropical (30°S–30°N), con un acercamiento a la costa del Perú.",
             leer=["El color indica el año (ver la barra de la derecha).",
                   "Rectángulo negro: Niño 3.4. Rectángulo magenta: Niño 1+2.",
                   "Arriba: ruido de los modelos. Abajo: ruido observado. Derecha: zoom de la costa del Perú.",
@@ -335,30 +362,10 @@ DIAPOS = [
             palabras=[("Afloramiento", "Subida de agua fría profunda frente a la costa; los modelos la representan mal.")]),
     ),
     dict(
-        kicker="Sensibilidad", titulo="Ruido observado frente al de los modelos", fig="e4_A06_ruido_observado.png",
-        formal="""<ul>
-<li>Factor V<sub>obs</sub>/V<sub>mod</sub>, con residuos del mismo polinomio en 1951–2025.</li>
-<li>Niño 3.4: 0.45–0.82 según la estación (modelos con más variabilidad).</li>
-<li>Niño 1+2: 1.4–2.4 (modelos con menos variabilidad, coherente con el E2).</li>
-<li>V<sub>corr</sub>(t) = V(t) · Factor; motivación: Hawkins y Sutton (2012).</li>
-</ul>""",
-        basico="""<p>¿Los modelos varían tanto como el mar real?</p>
-<ul><li>En el Pacífico central, los modelos <b>exageran</b> la variación (azul en el mapa).</li>
-<li>Frente al Perú, la <b>subestiman a la mitad</b> (rojo).</li></ul>
-<p>Por eso el año de emergencia se da siempre en pares: con la variación de los modelos y con la observada.</p>""",
-        cart=dict(
-            muestra="Cuánto varía el mar real comparado con los modelos: en el mapa y por estación en las dos cajas.",
-            leer=["Factor = varianza de ERSSTv5 / varianza de los modelos. 1 = iguales.",
-                  "Rojo (más de 1): el mar real varía más que los modelos. Azul (menos de 1): varía menos.",
-                  "Barras: todos los modelos juntos; puntos: cada modelo."],
-            aprendemos="Frente al Perú el mar real varía el doble que en los modelos. Si solo usáramos los modelos, diríamos que el calentamiento emerge antes de lo que probablemente ocurrirá.",
-            palabras=[("Factor", "V_obs dividida entre V_mod; 2 significa que el mar real tiene el doble de varianza que los modelos.")]),
-    ),
-    dict(
-        kicker="Resultados · Figura 7", titulo="Tiempo de detección (ToD)", fig="e4_07_tod.png",
+        kicker="Resultados · Cuadro 5", titulo="Tiempo de detección (ToD)", fig=None,
         formal="""<ul>
 <li>Regresión Y = a·W + b en [1921, T]; W = TSM 30°S–30°N suavizada; n<sub>ef</sub> de Bretherton et al. (1999).</li>
-<li>Como el TOE, con todos los modelos y escenarios: el ToD se calcula en cada uno de los 45 pares y se resume en una caja por estación.</li>
+<li>Como el TOE, con todos los modelos y escenarios: el ToD se calcula en cada uno de los 45 pares y se resume con la mediana y el rango p10–p90.</li>
 <li>Mediana de los 45 pares: 2009 (Niño 3.4), 2004 (Niño 1+2); en 2025 detecta el 89 % y el 93 %.</li>
 <li>ERSSTv5 desde 1921: 1986 y 1983. Desde 1960: no detectado en Niño 3.4 (p = 0.13), 2023 en Niño 1+2.</li>
 </ul>""",
@@ -367,59 +374,38 @@ DIAPOS = [
 <p>En el mar real, la respuesta <b>no es concluyente</b>: con datos desde 1921 la tendencia se detecta; solo desde 1960, en el Pacífico central todavía no.</p>""",
         cart=dict(
             muestra="El año desde el cual la tendencia de calentamiento es estadísticamente segura, con todos los modelos y escenarios juntos y en lo observado.",
-            leer=["Caja celeste: los 45 pares (15 modelos × 3 escenarios) en cada estación; la línea negra y el número son la mediana.",
-                  "Estrella: lo observado usando datos desde 1921. Rombo: usando datos desde 1960. Si el símbolo está hueco, en la franja gris, la tendencia no se detecta con los datos hasta 2025.",
-                  "Líneas horizontales: año de emergencia de todos los modelos, con el ruido de los modelos (azul, discontinua) y con el ruido observado (rosada, punteada), para comparar."],
+            leer=["Modelos: año mediano de detección de los 45 pares (15 modelos × 3 escenarios) y entre paréntesis el rango del 10 al 90 %.",
+                  "% en 2025: cuántos de los 45 pares ya detectan la tendencia hoy.",
+                  "ERSSTv5: detección en el mar real usando datos desde 1921 o solo desde 1960; 'no' = no se detecta con datos hasta 2025.",
+                  "TOE: año de emergencia de todos los modelos (ruido de los modelos / ruido observado), para comparar."],
             aprendemos="Detectar llega antes que emerger. En el mar real, la detección en el Pacífico central depende de incluir los datos anteriores a 1950, que son escasos; Gopika et al. (2024, Fig. 9a) encuentran lo mismo.",
             palabras=[("Significativo", "Que no se explica por azar (probabilidad menor al 5 %)."),
                       ("Regresión", "Ajuste de una recta para medir cómo cambia una variable con otra.")]),
     ),
     dict(
-        kicker="Resultados · Figura 8", titulo="Mapas de detección y emergencia (como Gopika Fig. 4)", fig="e4_08_mapas_tod.png",
+        kicker="Resultados · Figura 7", titulo="Mapas de detección y emergencia (disposición de Gopika Fig. 4)", fig="e4_07_mapas_tod.png",
         formal="""<ul>
 <li>(a) Mediana del ToD de los 45 pares: 1990–2010 en casi todo el dominio.</li>
 <li>(c) Mediana de la emergencia por modelo (κ = 1): 2015–2030; 2040–2045 en la franja ecuatorial y el Pacífico sudeste.</li>
-<li>Puntos: ≥ 75 % de los pares ya detectó/emergió en 2025.</li>
-<li>(e, g) ERSSTv5 desde 1921 y desde 1960: con 1960 no hay detección en el Pacífico ecuatorial oriental ni frente a Perú y Chile.</li>
+<li>Achurado: ≥ 75 % de los pares ya detectó/emergió en 2025.</li>
+<li>(e) ERSSTv5 desde 1921: detección en casi todo el dominio; frente al Perú, 1970–1990.</li>
+<li>La emergencia es la de este informe (señal desde 1985–2014, κ = 1), no el ToE de Gopika (S/N &gt; 1.6 sobre la regresión del ToD).</li>
 </ul>""",
-        basico="""<p>Cuatro mapas:</p>
+        basico="""<p>Tres mapas:</p>
 <ul><li>(a) Cuándo los modelos <b>detectan</b> el calentamiento: casi todo antes de 2010.</li>
 <li>(c) Cuándo <b>emerge</b>: más tarde, 2015–2045.</li>
-<li>(e) y (g) Lo observado, con datos desde 1921 o desde 1960.</li></ul>
-<p>Los puntos negros marcan donde ya ocurrió en 2025 en la mayoría de los modelos.</p>""",
+<li>(e) Lo observado, con datos desde 1921.</li></ul>
+<p>El achurado marca donde ya ocurrió en 2025 en la mayoría de los modelos.</p>""",
         cart=dict(
-            muestra="En qué año se detecta (a) y en qué año emerge (c) el calentamiento en cada lugar, según los modelos, y la detección en el mar real (e, g).",
+            muestra="En qué año se detecta (a) y en qué año emerge (c) el calentamiento en cada lugar, según los modelos, y la detección en el mar real (e).",
             leer=["El color es el año (barra de la derecha).",
-                  "Puntos negros: al menos 3 de cada 4 modelos ya detectaron o emergieron en 2025.",
+                  "Achurado (rayas diagonales): al menos 3 de cada 4 modelos ya detectaron o emergieron en 2025.",
                   "Columna derecha: acercamiento a la costa del Perú."],
-            aprendemos="En los modelos, el calentamiento ya se detecta en casi todo el Pacífico. En el mar real, con datos solo desde 1960 no se detecta en el Pacífico ecuatorial: los modelos se calientan ahí más que lo observado, una diferencia conocida (Gopika et al. 2024).",
+            aprendemos="En los modelos, el calentamiento ya se detecta en casi todo el Pacífico, y emerge décadas después. En el mar real se detecta con datos desde 1921, pero en el Pacífico ecuatorial esa detección depende de los datos anteriores a 1960 (cuadro de ToD).",
             palabras=[("Pares", "Combinación de un modelo con un escenario: 15 × 3 = 45.")]),
     ),
     dict(
-        kicker="Anexo · Figura A13", titulo="Detección, emergencia y sus controles (como Gopika Fig. 4)", fig="e4_A13_mapas_como_gopika.png",
-        formal="""<ul>
-<li>(a) Mediana del ToD de los 45 pares; (b) mediana del TOE de cada modelo (κ = 1, ruido de los modelos); (f) igual con ruido observado.</li>
-<li>(c) Ruido √V del conjunto en 2025: máximo en la franja ecuatorial (0.8 °C en Niño 3.4, 0.6 °C en Niño 1+2).</li>
-<li>(d) Señal G en 2098: 2.0–3.2 °C en el 90 % del dominio; 3.1 °C en Niño 3.4 y 3.4 °C en Niño 1+2.</li>
-<li>Correlación espacial con el ruido: 0.78 (TOE) y 0.60 (ToD); con la señal: −0.22 y −0.10. Gopika: 0.87 / 0.77 y −0.11 / 0.03.</li>
-<li>(f) no es el ToE observado de Gopika: con Szabó la señal sale de los modelos y lo observado entra por el ruido.</li>
-</ul>""",
-        basico="""<p>Seis mapas como los del artículo de Gopika.</p>
-<ul><li>Arriba: cuándo se <b>detecta</b> y cuándo <b>emerge</b> el calentamiento en los modelos.</li>
-<li>Al medio, las dos piezas de la emergencia: cuánto <b>varía</b> el mar cada año (izquierda) y cuánto se <b>calentará</b> (derecha).</li>
-<li>Abajo: lo observado.</li></ul>
-<p>Donde el mar varía más (el ecuador, donde nacen los Niños), la emergencia llega más tarde, aunque ahí el calentamiento sea grande.</p>""",
-        cart=dict(
-            muestra="Los mapas de detección y emergencia junto con lo que los explica: la variación natural (ruido) y el calentamiento (señal).",
-            leer=["Paneles a, b, e y f: año, con la escala de colores de 1940 a 2100; los puntos negros marcan donde la mayoría de los modelos ya detectó o emergió en 2025.",
-                  "Panel c: variación natural en °C (más rojo = varía más). Panel d: calentamiento a fin de siglo en °C (más rojo = más calor).",
-                  "Compara b con c: el dibujo de la emergencia se parece al del ruido, no al de la señal."],
-            aprendemos="El año de emergencia lo decide sobre todo la variación natural de cada lugar: por eso la franja ecuatorial emerge tarde aunque se caliente mucho.",
-            palabras=[("Controles", "Las dos piezas que deciden la emergencia: el ruido y la señal."),
-                      ("Correlación espacial", "Qué tanto se parecen dos mapas: 1 = igual dibujo, 0 = nada que ver, negativo = dibujo opuesto.")]),
-    ),
-    dict(
-        kicker="Resultados · Figura 9", titulo="Cómo se calculan emergencia y detección (como Gopika Fig. 2)", fig="e4_09_ilustracion_toe_tod.png",
+        kicker="Resultados · Figura 8", titulo="Cómo se calculan emergencia y detección (como Gopika Fig. 2)", fig="e4_08_ilustracion_toe_tod.png",
         formal="""<ul>
 <li>(a, c) Emergencia con los 15 modelos × 3 escenarios: G(t) del conjunto frente a ±√V(t) del conjunto → TOE 2033 / 2028 (Niño 3.4) y 2022 / 2030 (Niño 1+2), ruido de los modelos / ruido observado. Gris: p5–p95 de los 45 pares.</li>
 <li>(b, d) Detección también con los 45 pares: el ToD es propio de cada serie, se calcula en cada par (regresión en [1921, T], significancia 1 − p) y se resume con la mediana → ToD 2009 (p10–p90: 1991–2027) y 2004 (1987–2023).</li>
@@ -432,45 +418,30 @@ DIAPOS = [
             muestra="Paso a paso, cómo se obtienen el año de emergencia y el año de detección, los dos con todos los modelos.",
             leer=["Paneles a y c: rango de las temperaturas de los 45 pares (gris), calentamiento promedio (negro), ruido de los modelos (celeste) y ruido observado (punteado). Líneas verticales: emergencia con cada ruido.",
                   "Paneles b y d: curva azul = calentamiento estimado con los datos hasta cada año (mediana de los 45 pares; celeste, su rango); naranja = seguridad estadística (eje derecho, de 0 a 1; mediana y sombra). Línea vertical naranja: detección mediana; sombra gris: rango de los pares (10–90 %).",
-                  "Panel e: emergencia de todos los modelos; panel f: detección mediana de los 45 pares. Misma escala de colores."],
+                  "Panel e: emergencia de todos los modelos; panel f: detección mediana de los 45 pares. Misma escala de colores.",
+                  "El año de cada línea vertical está escrito junto a ella; las leyendas van debajo, una por columna."],
             aprendemos="Para detectar basta con que la tendencia sea clara; para emerger, el calentamiento tiene que ser más grande que un Niño típico. Por eso detectar llega antes.",
             palabras=[("1 − p", "Seguridad estadística: cerca de 1 = casi seguro que la tendencia es real.")]),
     ),
     dict(
-        kicker="Resultados · Figuras 10–11", titulo="Detección frente a emergencia", fig="e4_11_dispersion_toe_tod.png",
+        kicker="Resultados · Figura 9", titulo="Detección frente a emergencia", fig="e4_09_histogramas_toe_tod.png",
         formal="""<ul>
-<li>ToD &lt; año de emergencia en el 96 % de los casos (punto × par, κ = 1).</li>
-<li>Niño 3.4: 45/45 pares, adelanto mediano 22 años (κ = 1) y 49 (κ = 2).</li>
-<li>Niño 1+2: 42/45 pares, 15 y 37 años.</li>
-<li>Histogramas (Fig. 10): la distribución del ToD va ~20 años antes.</li>
+<li>Histogramas de los 45 pares (TSM anual): ToD (a, c) y año de emergencia de cada modelo (b, d; κ = 1, ref. 1985–2014).</li>
+<li>La distribución del ToD va ~20 años antes: mediana del ToD 2009 frente a una emergencia mediana de 2033 (Niño 3.4); 2004 frente a 2023 (Niño 1+2).</li>
+<li>Par por par: Niño 3.4, 45/45 pares detectan antes, adelanto mediano 22 años (κ = 1) y 49 (κ = 2); Niño 1+2, 42/45, 15 y 37 años.</li>
+<li>Año de emergencia = definición de este informe, no el ToE de Gopika (S/N &gt; 1.6).</li>
 </ul>""",
-        basico="""<p>Cada punto compara los dos años en un modelo: si queda <b>debajo de la diagonal</b>, se detectó antes de emerger.</p>
-<p>Casi todos los casos (96 %) están debajo.</p>
-<p>En el Pacífico central, la detección llega unos <b>22 años antes</b>; frente al Perú, unos <b>15 años antes</b>.</p>""",
+        basico="""<p>Cada barra cuenta cuántos de los 45 modelos-escenario detectan (naranja) o ven emerger (azul) el calentamiento en ese quinquenio.</p>
+<p>Las barras naranjas están <b>unos 20 años antes</b> que las azules: primero se puede demostrar que hay calentamiento y después se nota en un año cualquiera.</p>
+<p>En el Pacífico central la detección llega unos <b>22 años antes</b>; frente al Perú, unos <b>15 años antes</b>.</p>""",
         cart=dict(
-            muestra="La comparación directa entre el año de detección y el de emergencia en todos los modelos y lugares.",
-            leer=["Eje horizontal: año de emergencia. Eje vertical: año de detección.",
-                  "Diagonal: los dos años iguales. Debajo: se detecta antes de emerger.",
-                  "Panel a: todos los lugares (más oscuro = más casos). Panel b: solo las dos cajas."],
-            aprendemos="Saber que hay calentamiento (detección) llega décadas antes de que un año normal sea distinto del clima pasado (emergencia).",
-            palabras=[("Diagonal", "Línea donde x = y.")]),
-    ),
-    dict(
-        kicker="Resultados · Figura 12", titulo="Área del Pacífico tropical con detección o emergencia", fig="e4_12_area_detectada.png",
-        formal="""<table><tr><th>Año</th><th>Detectada</th><th>Emergida κ=1</th><th>Emergida κ=2</th></tr>
-<tr><td>2000</td><td>54 %</td><td>0 %</td><td>0 %</td></tr>
-<tr><td>2025</td><td>97 %</td><td>82 %</td><td>29 %</td></tr>
-<tr><td>2050</td><td>99 %</td><td>98 %</td><td>87 %</td></tr></table>
-<p class="nota">Área oceánica 30°S–30°N pesada por cos(lat). ERSSTv5 en 2025: 99 % (desde 1921), 88 % (desde 1960). Sin emergencia antes de 2000 por construcción.</p>""",
-        basico="""<p>¿Qué parte del océano tropical ya "nota" el calentamiento?</p>
-<ul><li>Hoy (2025): se <b>detecta</b> en casi todo (97 %) y ya <b>emergió</b> en el 82 %.</li>
-<li>Con el criterio exigente (κ = 2), solo en el 29 %; en 2050, en el 87 %.</li></ul>""",
-        cart=dict(
-            muestra="El porcentaje del océano tropical donde el calentamiento ya se detecta o ya emergió, año por año.",
-            leer=["Eje horizontal: años. Eje vertical: porcentaje del área del océano entre 30°S y 30°N.",
-                  "Cada línea es un criterio: detección, emergencia con κ = 1 y con κ = 2; también lo observado."],
-            aprendemos="La detección ya cubre casi todo el trópico; la emergencia con el criterio exigente (κ = 2) se generaliza recién hacia mediados de siglo.",
-            palabras=[("Pesado por cos(lat)", "Corrección para que los cuadraditos cerca del ecuador, que son más grandes, cuenten más.")]),
+            muestra="Cuándo se detecta y cuándo emerge el calentamiento en cada uno de los 45 modelos-escenario, en las dos cajas.",
+            leer=["Izquierda (naranja): año de detección. Derecha (azul): año de emergencia. Arriba Niño 3.4, abajo Niño 1+2.",
+                  "Cada barra = número de modelos-escenario en ese quinquenio; la línea gris es el porcentaje acumulado (eje derecho).",
+                  "Líneas verticales: a la izquierda, la detección en el mar real (datos desde 1921 y desde 1960); a la derecha, la emergencia con todos los modelos juntos (con el ruido de los modelos y con el observado)."],
+            aprendemos="Saber que hay calentamiento (detección) llega unas dos décadas antes de que un año normal sea distinto del clima pasado (emergencia).",
+            palabras=[("Quinquenio", "Periodo de cinco años."),
+                      ("Porcentaje acumulado", "Qué parte de los 45 modelos-escenario ya detectó o ya emergió hasta ese año.")]),
     ),
     dict(
         kicker="Cierre", titulo="Conclusiones", fig=None,
@@ -583,16 +554,25 @@ CONTENIDO = [
 <p class="eq">T = V + M + S &nbsp;·&nbsp; STN = G/√T &nbsp;·&nbsp; TOE = primer año con |G|/√V &gt; κ</p>
 <ul><li>κ = 1 (Szabó y Szépszó) y κ = 2 (Hawkins y Sutton 2012).</li>
 <li>El TOE se da con el ruido de los modelos y con el ruido observado.</li></ul>""",
+    # 6a por que un ruido observado
+    """<ul>
+<li>El TOE compara la señal con el <b>ruido</b> √V de los modelos.</li>
+<li>El E2 mostró que los modelos no reproducen la variabilidad observada:
+<ul><li><b>Niño 3.4</b>: varían <b>más</b> que el mar real → el TOE se atrasa.</li>
+<li><b>Niño 1+2</b>: varían <b>menos de la mitad</b> → el TOE se adelanta.</li></ul></li>
+<li>Hawkins y Sutton (2012): ¿qué variabilidad usar para el ToE? Donde los modelos varían de más, sale más tarde que con la observada.</li>
+<li>Por eso el TOE se repite con el ruido al nivel de <b>ERSSTv5</b> (única prueba de sensibilidad).</li></ul>""",
     # 6 ruido observado: V reescalada
     """<ul><li><b>V(t)</b>: variabilidad interna de los modelos en el año t; varianza de los residuos ε de los 30 años previos.</li>
 <li><b>V<sub>mod</sub></b> y <b>V<sub>obs</sub></b>: varianza de los residuos en 1951–2025, en los modelos y en ERSSTv5.</li>
 <li><b>Factor</b> = V<sub>obs</sub> / V<sub>mod</sub>: si es menor que 1, los modelos varían más que el mar real; si es mayor que 1, varían menos.</li></ul>
 <p class="eq">V<sub>corr</sub>(t) = V(t) · Factor &nbsp;&nbsp;→&nbsp;&nbsp; Ruido observado = √V<sub>corr</sub>(t)</p>
+<p class="nota">Se reescala V(t), en vez de usar V<sub>obs</sub> sola, porque las observaciones no tienen futuro: así se conserva la evolución de V(t). La señal G no cambia. En las figuras siguientes aparece como línea punteada.</p>
 <table><tr><th>TSM anual</th><th>V<sub>obs</sub> / V<sub>mod</sub> (°C²)</th><th>Factor</th><th>Ruido en 2025: √V → √V<sub>corr</sub></th></tr>
 <tr><td>Niño&nbsp;3.4</td><td>0.38 / 0.55</td><td><b>0.69</b></td><td>0.75 → 0.62 °C (baja)</td></tr>
 <tr><td>Niño&nbsp;1+2</td><td>0.65 / 0.31</td><td><b>2.07</b></td><td>0.55 → 0.79 °C (sube)</td></tr></table>""",
     # 7 definiciones de TOE y ToD
-    """<div class="dos-col"><div><p><b>Emergencia (TOE)</b></p>
+    """<div class="dos-col con-pie"><div><p><b>Emergencia (TOE)</b></p>
 <p class="eq una">TOE = min{t : |G(t)|/√V(t) &gt; κ}</p>
 <ul><li><b>G</b>: calentamiento medio de los 45 pares.</li>
 <li><b>√V</b>: desviación estándar de la variabilidad interna.</li>
@@ -601,13 +581,21 @@ CONTENIDO = [
 <p class="eq una">Y(t) = a·W(t) + b + e(t), t = 1921…T<br>ToD = min{T₀ : p(T) &lt; 0.05 ∀ T ≥ T₀}</p>
 <ul><li><b>Y</b>: anomalía de TSM; <b>W</b>: calentamiento tropical.</li>
 <li><b>p(T)</b>: valor p de la pendiente a, con datos hasta T.</li>
-<li>Primer año desde el cual la pendiente es siempre significativa.</li></ul></div></div>""",
+<li>Primer año desde el cual la pendiente es siempre significativa.</li></ul></div></div>
+<div class="pie"><b>Símbolos del ToD.</b> <b>Y(t)</b>: anomalía de TSM de la caja o punto (ref. 1901–1950). <b>W(t)</b>: TSM media de 30°S–30°N, suavizada con un polinomio de 4.º grado.
+<b>a</b>: pendiente, °C locales por cada °C de calentamiento tropical. <b>b</b>: constante (intercepto). <b>e(t)</b>: residuo de la regresión.
+<b>T</b>: último año usado en la regresión; avanza de uno en uno hasta 2098 (modelos) o 2025 (ERSSTv5). <b>T₀</b>: año candidato a ToD.
+<b>p(T)</b>: valor p de la prueba t de una cola (a &gt; 0), corregida por autocorrelación. <b>∀ T ≥ T₀</b>: para todos los años desde T₀ hasta el final.</div>""",
     # fig 1
     """<ul>
-<li>Calentamiento en 2098 (ref. 1985–2014):
-<table><tr><th></th><th>SSP2-4.5</th><th>SSP3-7.0</th><th>SSP5-8.5</th></tr>
-<tr><td>Niño 3.4</td><td>+2.1 °C</td><td>+3.1 °C</td><td>+4.0 °C</td></tr>
-<tr><td>Niño 1+2</td><td>+2.3 °C</td><td>+3.5 °C</td><td>+4.4 °C</td></tr></table></li>
+<li>Calentamiento medio del periodo (°C), media de 15 modelos, ref. 1985–2014:
+<table><tr><th>SSP</th><th>2-4.5</th><th>3-7.0</th><th>5-8.5</th></tr>
+<tr><th colspan="4">2036–2065 (centrado en 2050)</th></tr>
+<tr><td>Niño 3.4</td><td>+1.2</td><td>+1.3</td><td>+1.5</td></tr>
+<tr><td>Niño 1+2</td><td>+1.4</td><td>+1.5</td><td>+1.8</td></tr>
+<tr><th colspan="4">2070–2098 (fin de siglo)</th></tr>
+<tr><td>Niño 3.4</td><td>+1.9</td><td>+2.5</td><td>+3.2</td></tr>
+<tr><td>Niño 1+2</td><td>+2.1</td><td>+2.8</td><td>+3.6</td></tr></table></li>
 <li>Hasta 2050 los escenarios casi no se distinguen.</li>
 <li>ERSSTv5 se calentó menos que los modelos, sobre todo en Niño 3.4.</li></ul>""",
     # 7 fig 2
@@ -642,8 +630,8 @@ CONTENIDO = [
 <tr><td>MAM</td><td>2034 / 2024</td><td>2026 / 2038</td></tr>
 <tr><td>JJA</td><td>2035 / 2028</td><td>2030 / 2037</td></tr>
 <tr><td>SON</td><td>2051 / 2047</td><td>2028 / 2035</td></tr></table>
-<ul><li>En Niño 3.4, DJF y SON emergen 15–20 años después.</li>
-<li>La referencia 1951–1980 adelanta el TOE unos 10 años.</li></ul>""",
+<ul><li><b>Niño 3.4, DJF y SON</b>: emergen 15–20 años después que la TSM anual (2048 y 2051, frente a 2033). Se calientan casi lo mismo, pero varían más de un año a otro, porque es la época de El Niño y La Niña.</li>
+<li><b>Si el calentamiento se mide desde 1951–1980</b>, y no desde 1985–2014, el TOE llega unos 10 años antes (Niño 3.4: 2021 en vez de 2033), porque se suma el calentamiento ya ocurrido.</li></ul>""",
     # 11 fig 6
     """<ul>
 <li>Casi todo el Pacífico tropical emerge entre <b>2010 y 2030</b>.</li>
@@ -656,30 +644,21 @@ CONTENIDO = [
 <li><b>2090</b>: domina el escenario en casi todo el dominio.</li>
 <li>Excepciones: la franja ecuatorial (variabilidad interna) y el Pacífico sudeste frente a Perú y Chile (modelo).</li>
 <li>Explica el patrón del mapa del TOE.</li></ul>""",
-    # 13 A06
-    """<ul>
-<li>Factor V<sub>obs</sub>/V<sub>mod</sub> (ERSSTv5 / modelos), residuos de 1951–2025.</li>
-<li><b>Niño 3.4</b>: 0.45–0.82; los modelos tienen <b>más</b> variabilidad que la observada.</li>
-<li><b>Niño 1+2</b>: 1.4–2.4; los modelos tienen <b>menos</b>, coherente con el E2.</li>
-<li>Por eso el TOE se da siempre en par: ruido de los modelos / ruido observado.</li></ul>""",
-    # 14 fig 8
-    """<ul>
-<li>Regresión de la TSM sobre el calentamiento tropical W(t), desde 1921.</li>
-<li>Con los 45 pares juntos, como el TOE: ToD mediano <b>2009</b> (Niño 3.4) y <b>2004</b> (Niño 1+2).</li>
-<li>ERSSTv5 desde 1921: 1986 y 1983.</li>
-<li>ERSSTv5 desde 1960: Niño 3.4 <b>no detectado</b> (p = 0.13); Niño 1+2 en 2023.</li></ul>""",
+    # ToD (Cuadro 5)
+    """<table><tr><th>TSM anual</th><th>Modelos: mediana (p10–p90)</th><th>% en 2025</th><th>ERSSTv5 desde 1921</th><th>ERSSTv5 desde 1960</th><th>TOE</th></tr>
+<tr><td>Niño 3.4</td><td><b>2009</b> (1991–2027)</td><td>89 %</td><td>1986</td><td>no</td><td>2033 / 2028</td></tr>
+<tr><td>Niño 1+2</td><td><b>2004</b> (1987–2023)</td><td>93 %</td><td>1983</td><td>2023</td><td>2022 / 2030</td></tr></table>
+<ul>
+<li>Regresión de la TSM sobre el calentamiento tropical W(t), desde 1921, en cada uno de los 45 pares.</li>
+<li>En los modelos la tendencia se detecta unos <b>20 años antes</b> de emerger.</li>
+<li>En ERSSTv5 la detección <b>no es concluyente</b>: en Niño 3.4 desaparece si la regresión empieza en 1960 (p = 0.13).</li>
+<li>Por trimestre (DJF…SON), Niño 3.4 detecta entre 2010 y 2012; DJF y SON son los más dispersos.</li></ul>""",
     # 15 fig 9
     """<ul>
 <li>Detección en los modelos: 1990–2010 en casi todo el dominio.</li>
 <li>Emergencia (κ = 1): 2015–2030; 2040–2045 en la franja ecuatorial.</li>
-<li>Puntos: al menos el 75 % de los pares ya detectó o emergió en 2025.</li>
-<li>ERSSTv5 desde 1960: sin detección en el Pacífico ecuatorial oriental ni frente a Perú y Chile.</li></ul>""",
-    # 15b A13
-    """<ul>
-<li>Mismo diseño que Gopika et al. (2024, Fig. 4).</li>
-<li>El patrón de la emergencia sigue al del <b>ruido</b> (r = 0.78), no al de la <b>señal</b> (r = −0.22).</li>
-<li>Ruido máximo en la franja ecuatorial: 0.8 °C en Niño 3.4.</li>
-<li>Señal en 2098: 3.1 °C (Niño 3.4) y 3.4 °C (Niño 1+2).</li></ul>""",
+<li>Achurado: al menos el 75 % de los pares ya detectó o emergió en 2025.</li>
+<li>La emergencia es la de este informe (desde 1985–2014, κ = 1), no el ToE de Gopika.</li></ul>""",
     # 16 fig 10
     """<ul>
 <li><b>Emergencia</b> (a, c), 15 modelos × 3 escenarios: la señal sale de la banda ±√V → <b>2033 / 2028</b> y <b>2022 / 2030</b>.</li>
@@ -687,24 +666,17 @@ CONTENIDO = [
 <li>(e) TOE del conjunto y (f) mediana del ToD, con la misma escala.</li></ul>""",
     # 17 figs 11-12
     """<ul>
-<li>El ToD es anterior al TOE en el <b>96 %</b> de los casos.</li>
+<li>Histogramas: la detección va unos <b>20 años</b> antes que la emergencia.</li>
 <li><b>Niño 3.4</b>: 45 de 45 pares; adelanto mediano de 22 años (κ = 1) y 49 años (κ = 2).</li>
 <li><b>Niño 1+2</b>: 42 de 45 pares; adelanto de 15 y 37 años.</li>
 <li>Detectar no es lo mismo que emerger.</li></ul>""",
-    # 18 fig 13
-    """<table><tr><th>Año</th><th>Detectada</th><th>Emergida κ=1</th><th>Emergida κ=2</th></tr>
-<tr><td>2000</td><td>54 %</td><td>0 %</td><td>0 %</td></tr>
-<tr><td>2025</td><td>97 %</td><td>82 %</td><td>29 %</td></tr>
-<tr><td>2050</td><td>99 %</td><td>98 %</td><td>87 %</td></tr></table>
-<p class="nota">Área oceánica 30°S–30°N ponderada por cos(lat).</p>
-<ul><li>ERSSTv5 en 2025: 99 % (desde 1921) y 88 % (desde 1960).</li></ul>""",
     # 20 conclusiones
     """<ol>
 <li>La variabilidad interna domina la incertidumbre hasta mediados de siglo (84 % y 68 % en 2050).</li>
 <li>Emergencia (κ = 1): <b>2028–2033</b> en Niño 3.4 y <b>2022–2030</b> en Niño 1+2.</li>
 <li>DJF y SON emergen 15–20 años después en Niño 3.4.</li>
 <li>En los modelos, la tendencia se detecta unos 20 años antes de emerger (2004–2009); en ERSSTv5 no es concluyente.</li>
-<li>Son años del calentamiento proyectado: el observado es menor en Niño 3.4.</li></ol>""",
+<li>Los años de emergencia (2022–2033) suponen que el océano se calienta como en los modelos. Hasta 2025, Niño 3.4 real se calentó mucho menos (+0.06 °C frente a +0.5 °C en los modelos); si la diferencia se mantiene, la emergencia real llegaría más tarde.</li></ol>""",
     # 21 limitaciones
     """<div class="dos-col"><div><p><b>Limitaciones</b></p><ul>
 <li>Un miembro por modelo.</li>
@@ -773,6 +745,9 @@ border-radius:999px;padding:.35em .9em;font:inherit;font-size:.85rem;cursor:poin
 .texto ul,.texto ol{padding-left:1.2em;margin:.2em 0;} .texto li{margin-bottom:.45em;} .texto p{margin:.4em 0;}
 .texto li::marker{color:var(--accent2);}
 .texto table{font-size:.92em;}
+.pie{position:absolute;left:3.5vw;right:3.5vw;bottom:6.5vh;border-top:1px solid var(--border);padding-top:.5em;
+color:var(--muted);font-size:clamp(.8rem,min(1.15vw,2.05vh),1.4rem);line-height:1.4;} .pie b{color:var(--fg);}
+.con-pie{margin-bottom:12vh;}
 .eq.una{white-space:nowrap;font-size:.86em;}
 .dos-col{display:grid;grid-template-columns:1fr 1fr;gap:2rem;}
 .lista-portada{list-style:none;padding:0 !important;text-align:center;color:var(--muted);}
@@ -820,7 +795,7 @@ ir((parseInt(location.hash.slice(1))||1)-1);
 # Figuras cuya diapositiva lleva la figura a todo el ancho y el texto debajo,
 # en dos columnas: figuras apaisadas.
 TEXTO_ABAJO = {"e4_A01_series_modelos.png", "e4_02_pluma_incertidumbre.png", "e4_05_mapas_toe.png",
-               "e4_06_mapas_fracciones.png", "e4_A06_ruido_observado.png", "e4_11_dispersion_toe_tod.png"}
+               "e4_06_mapas_fracciones.png", "e4_A06_ruido_observado.png", "e4_09_histogramas_toe_tod.png"}
 
 
 def diapositiva(n, d, texto):

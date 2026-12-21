@@ -119,7 +119,7 @@ indicadas en el numeral 6 del TDR \par}
 
 Este informe documenta el Entregable~4 del servicio de asistencia en temas de investigación de SENAMHI sobre la influencia del cambio climático en los eventos de El Niño. Responde a la actividad~(d) de los Términos de Referencia: separa la incertidumbre de la temperatura superficial del mar (TSM) proyectada en las regiones Niño~3.4 y Niño~1+2 en sus tres fuentes (variabilidad interna, diferencias entre modelos y escenarios de emisiones), calcula la relación señal-ruido y estima el Tiempo de Emergencia (TOE), es decir, el año a partir del cual el calentamiento supera la variabilidad natural. Se usan los 15 modelos CMIP6 seleccionados en el Entregable~2, bajo SSP2-4.5, SSP3-7.0 y SSP5-8.5, y ERSSTv5 como referencia observada. El TOE se calcula con el método de \citet{szabo2016} y se contrasta con el Tiempo de Detección (ToD) de \citet{gopika2024}, los dos métodos elegidos en el Entregable~1. La actividad~(e), el estudio técnico final, se entrega como dos documentos aparte (Sección~\ref{sec:alcance}).
 
-Respecto de 1985--2014, la mediana de los modelos proyecta en 2098 un calentamiento de $+2.1$, $+3.1$ y $+4.0$\,°C en Niño~3.4 y de $+2.3$, $+3.5$ y $+4.4$\,°C en Niño~1+2 (SSP2-4.5, SSP3-7.0 y SSP5-8.5). Hasta mediados de siglo los tres escenarios casi no se distinguen. En 1951--2025, ERSSTv5 se calentó menos que los modelos, sobre todo en Niño~3.4.
+Respecto de 1985--2014, la media de los modelos proyecta para 2036--2065 un calentamiento de $+1.2$, $+1.3$ y $+1.5$\,°C en Niño~3.4 y de $+1.4$, $+1.5$ y $+1.8$\,°C en Niño~1+2 (SSP2-4.5, SSP3-7.0 y SSP5-8.5), y para 2070--2098, de $+1.9$, $+2.5$ y $+3.2$\,°C en Niño~3.4 y de $+2.1$, $+2.8$ y $+3.6$\,°C en Niño~1+2. Hasta mediados de siglo los tres escenarios casi no se distinguen. En 1951--2025, ERSSTv5 se calentó menos que los modelos, sobre todo en Niño~3.4.
 
 La variabilidad interna (los Niños y las Niñas de cada año) es la fuente dominante de incertidumbre de la TSM anual hasta mediados de siglo: en 2050 explica el 84\,\% de la varianza total en Niño~3.4 y el 68\,\% en Niño~1+2. La incertidumbre de modelo crece hasta fin de siglo y la de escenario solo pesa después de 2070; en Niño~1+2 la de modelo supera a la variabilidad interna hacia 2078 con el ruido de los modelos, pero con el ruido observado la variabilidad interna sigue siendo la mayor fuente hasta 2098.
 
@@ -167,7 +167,7 @@ Los Términos de Referencia del servicio (en adelante, \textsc{TdR}) definen el 
 
 Este informe responde a la actividad~(d). La actividad~(e) se entrega como el estudio técnico final, en la carpeta \archivo{eF_informe/}, dividido en dos documentos: el \emph{Estudio final}, que responde a cada punto del TdR con los resultados de los cuatro entregables, y el \emph{Documento técnico}, que describe el código, los datos procesados y la lógica del \emph{pipeline} para reproducirlos.
 
-El insumo son los productos de los entregables anteriores: la TSM de los modelos y de ERSSTv5 en la grilla común del Entregable~1 (\archivo{data/processed/masked/}), la selección de 15 modelos del Entregable~2 y las series de las cajas del Entregable~3. La partición se aplica a la TSM de Niño~3.4 y de Niño~1+2, al promedio anual y a cada trimestre (DJF, MAM, JJA y SON), y se repite en cada punto de grilla de la franja tropical 30°S--30°N, en todas las longitudes, como \citet{gopika2024}. Como complemento se analiza la TSM relativa (caja menos el trópico), la variable que \citet{gopika2024} usan para separar el patrón del calentamiento de su promedio (Anexo).
+El insumo son los productos de los entregables anteriores: la TSM de los modelos y de ERSSTv5 en la grilla común del Entregable~1 (\archivo{data/processed/masked/}), la selección de 15 modelos del Entregable~2 y las series de las cajas del Entregable~3. La partición se aplica a la TSM de Niño~3.4 y de Niño~1+2, al promedio anual y a cada trimestre (DJF, MAM, JJA y SON), y se repite en cada punto de grilla de la franja tropical 30°S--30°N, en todas las longitudes, como \citet{gopika2024}. Como complemento se analiza la TSM relativa (caja menos el trópico), la variable que \citet{gopika2024} usan para separar el patrón del calentamiento de su promedio. Es un indicador de la estabilidad atmosférica, porque la convección tropical depende de si una región está más caliente o más fría que el resto del trópico \citep{xie2010}. Sus resultados están en el Anexo (Sección~\ref{sec:a_relativa}).
 
 Este entregable \emph{no} vuelve a calcular los cambios de variabilidad ni de eventos del Entregable~3; solo estima qué parte de la dispersión entre modelos de esos cambios puede deberse a la variabilidad interna, como se comprometió en ese informe (Anexo, Sección~\ref{sec:a_eventos}).
 
@@ -278,7 +278,7 @@ El TOE oficial es el del \emph{conjunto}: $G$ y $V$ juntan los 15 modelos y los 
 
 $V$ sale de los modelos. Si los modelos varían más o menos que la realidad, el TOE se adelanta o se atrasa. El Entregable~2 mostró que los modelos subestiman la variabilidad de Niño~1+2. \citet{hawkins2012} plantean la misma pregunta (``what estimate for the variability should be used to estimate ToE?'') y muestran que donde los modelos tienen demasiada variabilidad el TOE sale más tarde de lo que saldría con una estimación observada. Por eso el TOE se repite con el nivel de ruido de ERSSTv5; es la única prueba de sensibilidad del entregable.
 
-Para ello se ajusta el mismo polinomio a ERSSTv5 y a cada modelo en 1951--2025 (el mismo periodo, porque con 75 años el polinomio absorbe más variabilidad que con 148) y se calcula la varianza de los residuos, $V_{\mathrm{obs}}$ y $V_{\mathrm{mod}}$ (todos los modelos y escenarios juntos). Entonces
+Para ello se ajusta el mismo polinomio a ERSSTv5 y a cada modelo en 1951--2025 (el mismo periodo, porque con 75 años el polinomio absorbe más variabilidad que con 148) y se calcula la varianza de los residuos, $V_{\mathrm{obs}}$ y $V_{\mathrm{mod}}$ (todos los modelos y escenarios juntos). En los modelos, 2015--2025 corresponde a los primeros años de cada escenario, que hasta entonces casi no difieren entre sí; así ERSSTv5 y los modelos se comparan en los mismos 75 años. Entonces
 \begin{equation}
 \label{eq:vcorr}
 V_{\mathrm{corr}}(t) = V(t)\,\frac{V_{\mathrm{obs}}}{V_{\mathrm{mod}}},
@@ -297,12 +297,13 @@ El cálculo sigue a \citet{gopika2024}. Para cada serie $Y$, en anomalía respec
 \item Para cada año final $T$, regresión $Y(t) = a_T W(t) + b_T + e(t)$ en $[1921, T]$ y prueba $t$ de la pendiente $a_T$ con grados de libertad efectivos $n_{\mathrm{ef}} = n / \sum_j r_e(j)\, r_W(j)$, donde $r_e$ y $r_W$ son las autocorrelaciones del residuo y de $W$.
 \item ToD = año desde el cual $p < 0.05$ se mantiene hasta el final de la serie (2098 en los modelos, 2025 en ERSSTv5).
 \end{enumerate}
-Hay tres diferencias con el artículo, todas medidas con series sintéticas (paso \texttt{r00}):
-\begin{itemize}[nosep]
-\item $n_{\mathrm{ef}}$ usa el producto de autocorrelaciones de \citet{bretherton1999} en vez de $r_e^2$. Con ruido AR(1) la fórmula literal da 9--13\,\% de falsas detecciones en lugar del 5\,\% nominal; la adoptada, 7\,\%.
-\item La dirección de la prueba se fija de antemano: una cola (calentamiento) para la TSM, dos colas para la TSM relativa. Elegirla por el signo observado duplica las falsas detecciones.
-\item La base es 1901--1950 en lugar de 1891--1950, porque antes de 1901 no hay datos de todos los modelos; la base solo cambia la constante de la regresión, no la pendiente.
-\end{itemize}
+El cálculo se aparta de \citet{gopika2024} en tres puntos. Los dos primeros buscan que la prueba no detecte tendencias que no existen. Para comprobarlo, la prueba se aplicó a series sintéticas de puro ruido autocorrelacionado (AR(1)), sin ninguna tendencia: con un nivel de 5\,\%, debería encontrar una tendencia falsa en alrededor del 5\,\% de esas series (paso \texttt{r00}, Cuadro~\ref{tab:scripts}).
+
+El primer cambio está en los grados de libertad efectivos. El artículo los calcula solo con la autocorrelación del residuo elevada al cuadrado, $r_e(j)^2$, una fórmula pensada para dos series igual de autocorrelacionadas. Aquí una de ellas es el índice $W$, que es suave y casi perfectamente autocorrelacionado, por lo que esa fórmula subestima la autocorrelación, cuenta más años independientes de los que hay y declara significativas tendencias que no lo son: en las series sintéticas detectó tendencias falsas en el 9--13\,\% de los casos. La fórmula de \citet{bretherton1999}, que multiplica la autocorrelación del residuo por la de $W$, bajó esa proporción al 7\,\%.
+
+El segundo cambio es que el sentido de la tendencia que se busca se decide antes de mirar los datos. Para la TSM se espera calentamiento, así que la prueba solo cuenta como detección una pendiente positiva (una cola). La TSM relativa puede subir o bajar, según la caja se caliente más o menos que el trópico, así que la prueba cuenta como detección una pendiente significativa en cualquiera de los dos sentidos (dos colas). Si el sentido se eligiera según el signo de la tendencia observada, la proporción de detecciones falsas se duplicaría.
+
+El tercero es solo de periodo: las anomalías se calculan respecto de 1901--1950 y no de 1891--1950, porque no todos los modelos tienen datos antes de 1901. Esto desplaza la serie entera en una constante, que absorbe el término $b_T$ de la regresión, y no cambia la pendiente $a_T$ ni el ToD.
 En ERSSTv5 el ToD se repite con la regresión desde 1960, para ver cuánto depende la detección de los datos más antiguos, que tienen menos cobertura. Es una decisión de este estudio: \citet{gopika2024} empiezan en 1921 por los vacíos de datos de la Primera Guerra Mundial y solo restringen el periodo a después de 1960 en el Índico occidental.
 
 % ------------------------------------------------------------
@@ -324,14 +325,14 @@ Esta sección se centra en la TSM media anual, medida respecto del clima de 1985
 \subsection{Señal del calentamiento}
 \label{sec:res_senal}
 
-La Figura~\ref{fig:senal} muestra la señal $\Delta T$ de los tres escenarios. Hasta 2050 los escenarios casi no se separan: en 2050 la mediana es $+1.2$ a $+1.5$\,°C en Niño~3.4 y $+1.4$ a $+1.7$\,°C en Niño~1+2. En 2098 llega a $+2.1$, $+3.1$ y $+4.0$\,°C en Niño~3.4 y a $+2.3$, $+3.5$ y $+4.4$\,°C en Niño~1+2 (SSP2-4.5, SSP3-7.0 y SSP5-8.5), con un rango p10--p90 de unos $\pm 0.6$--$1.0$\,°C. Niño~1+2 se calienta más que Niño~3.4, como encontró el Entregable~3.
+La Figura~\ref{fig:senal} muestra la señal $\Delta T$ de los tres escenarios. Hasta mediados de siglo los escenarios casi no se separan: en promedio de 2036--2065 (centrado en 2050), la media de los modelos es de $+1.2$, $+1.3$ y $+1.5$\,°C en Niño~3.4 y de $+1.4$, $+1.5$ y $+1.8$\,°C en Niño~1+2 (SSP2-4.5, SSP3-7.0 y SSP5-8.5). En promedio de 2070--2098 es de $+1.9$, $+2.5$ y $+3.2$\,°C en Niño~3.4 y de $+2.1$, $+2.8$ y $+3.6$\,°C en Niño~1+2, con un rango p10--p90 de unos $\pm 0.5$--$0.9$\,°C. El segundo periodo termina en 2098 porque es el último año común a los 15 modelos. Niño~1+2 se calienta más que Niño~3.4, como encontró el Entregable~3.
 
 El polinomio de ERSSTv5 (línea negra discontinua) crece menos que los modelos. En 2025, respecto de 1985--2014, los modelos ya tienen $+0.5$ a $+0.6$\,°C en Niño~3.4 y $+0.6$ a $+0.7$\,°C en Niño~1+2; ERSSTv5, $+0.06$ y $+0.24$\,°C. Es la discrepancia conocida entre los modelos CMIP y las observaciones en el Pacífico ecuatorial, donde los modelos se calientan más que lo observado \citep{gopika2024}. Por eso el TOE de este informe indica cuándo emergería el calentamiento que proyectan los modelos; si la diferencia con la observación continúa, la emergencia real llegará más tarde.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{e4_01_senal_cajas.png}
-\caption[Señal del calentamiento de la TSM anual.]{Señal $\Delta T$ de la TSM anual (polinomio de 4.º grado): mediana (línea) y p10--p90 (sombra) de los 15 modelos por escenario, con referencia 1985--2014 (a, c) y 1951--1980 (b, d); sombra gris: periodo de referencia. ERSSTv5: anomalía anual (gris) y su polinomio en 1951--2025 (negro discontinuo).}
+\caption[Señal del calentamiento de la TSM anual.]{Señal $\Delta T$ de la TSM anual (polinomio de 4.º grado): media (línea) y p10--p90 (sombra) de los 15 modelos por escenario, con referencia 1985--2014 (a, c) y 1951--1980 (b, d); sombra gris: periodo de referencia. ERSSTv5: anomalía anual (gris) y su polinomio en 1951--2025 (negro discontinuo).}
 \label{fig:senal}
 \end{figure}
 
@@ -447,63 +448,70 @@ La Figura~\ref{fig:mapas_fraccion} explica ese patrón: en 2050 la variabilidad 
 \subsection{Tiempo de detección}
 \label{sec:res_tod}
 
-La Figura~\ref{fig:tod} muestra el ToD con todos los modelos y escenarios, como el TOE: el ToD es propio de cada serie, así que se calcula en cada uno de los 45 pares y se resume en una sola distribución por estación. La mediana es 2009 en Niño~3.4 (p10--p90: 1991--2027) y 2004 en Niño~1+2 (1987--2023). Juntar los escenarios no esconde diferencias: la mediana anual es la misma en los tres y la estacional cambia a lo sumo 4 años, porque la detección ocurre cuando los escenarios aún no se separan. En 2025, el 89\,\% de los pares ya detecta la tendencia en Niño~3.4 y el 93\,\% en Niño~1+2.
+El Cuadro~\ref{tab:tod} resume el ToD con todos los modelos y escenarios, como el TOE: el ToD es propio de cada serie, así que se calcula en cada uno de los 45 pares y se resume en una sola distribución por estación (el Anexo, Figura~\ref{fig:a_tod_trimestres}, muestra las distribuciones completas). La mediana es 2009 en Niño~3.4 (p10--p90: 1991--2027) y 2004 en Niño~1+2 (1987--2023), unos 20 años antes que el TOE del conjunto. Juntar los escenarios no esconde diferencias: la mediana anual es la misma en los tres y la estacional cambia a lo sumo 4 años, porque la detección ocurre cuando los escenarios aún no se separan. En 2025, el 89\,\% de los pares ya detecta la tendencia en Niño~3.4 y el 93\,\% en Niño~1+2. Por trimestre, DJF y SON de Niño~3.4 son los más tardíos y los más dispersos, como en el TOE.
 
-En ERSSTv5, con la regresión desde 1921, la tendencia se detecta desde 1986 en Niño~3.4 y desde 1983 en Niño~1+2 (estrellas). Con la regresión desde 1960 (rombos) ya no se detecta en Niño~3.4 ($p = 0.13$ en 2025) y en Niño~1+2 apenas desde 2023. La detección observada depende entonces del tramo 1921--1960, cuando la TSM del Pacífico oriental era más fría pero también menos medida. El Anexo (Figura~\ref{fig:a_tod_inicio}) repite el cálculo con años de inicio de 1890 a 1980: Niño~3.4 se detecta (en 1982--1991) solo si la regresión empieza antes de 1940.
+En ERSSTv5, con la regresión desde 1921, la tendencia se detecta desde 1986 en Niño~3.4 y desde 1983 en Niño~1+2. Con la regresión desde 1960 ya no se detecta en Niño~3.4 en ninguna estación (anual: $p = 0.13$ en 2025), y en Niño~1+2 apenas desde 2023. La detección observada depende entonces del tramo 1921--1960, cuando la TSM del Pacífico oriental era más fría pero también menos medida. El Anexo (Figura~\ref{fig:a_tod_inicio}) repite el cálculo con años de inicio de 1890 a 1980: Niño~3.4 se detecta (en 1982--1991) solo si la regresión empieza antes de 1940.
 
-\begin{figure}[htbp]
+\begin{table}[htbp]
+\caption[Tiempo de detección por caja y estación.]{ToD de la TSM por caja y estación. Modelos: mediana y rango p10--p90 de los 45 pares modelo-escenario, y porcentaje de pares que ya detectan la tendencia en 2025. ERSSTv5: ToD con datos hasta 2025 y regresión desde 1921 o desde 1960; ``no'': sin detección. Última columna: TOE del conjunto ($\kappa = 1$, referencia 1985--2014) como par ``ruido de los modelos / ruido observado'', para comparar (Cuadro~\ref{tab:toe}).}
+\label{tab:tod}
 \centering
-\includegraphics[width=\textwidth]{e4_07_tod.png}
-\caption[Tiempo de detección por caja y estación.]{ToD de la TSM con todos los modelos y escenarios: una caja por estación con los 45 pares (p25--p75; bigotes: p10--p90; número: mediana), para Niño~3.4 (a) y Niño~1+2 (b). Estrella: ERSSTv5 con regresión desde 1921; rombo: desde 1960. Símbolo hueco en la franja gris: sin detección con datos hasta 2025. Líneas horizontales: TOE del conjunto ($\kappa = 1$) con el ruido de los modelos (discontinua) y con el ruido observado (punteada).}
-\label{fig:tod}
-\end{figure}
+\footnotesize
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+ & & \multicolumn{2}{c}{\textbf{Modelos}} & \multicolumn{2}{c}{\textbf{ERSSTv5}} & \textbf{TOE} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-7}
+\textbf{Caja} & \textbf{Estación} & Mediana (p10--p90) & \% en 2025 & Desde 1921 & Desde 1960 & conjunto \\
+\midrule
+Niño~3.4 & Anual & 2009 (1991--2027) & 89 & 1986 & no & 2033 / 2028 \\
+ & DJF & 2012 (1997--2046) & 73 & no & no & 2048 / 2044 \\
+ & MAM & 2010 (1991--2021) & 93 & 1992 & no & 2034 / 2024 \\
+ & JJA & 2010 (1992--2021) & 91 & 1982 & no & 2035 / 2028 \\
+ & SON & 2010 (2001--2047) & 73 & 1986 & no & 2051 / 2047 \\
+\midrule
+Niño~1+2 & Anual & 2004 (1987--2023) & 93 & 1983 & 2023 & 2022 / 2030 \\
+ & DJF & 2002 (1993--2030) & 87 & 1987 & no & 2028 / 2032 \\
+ & MAM & 2008 (1990--2023) & 91 & 1997 & 2023 & 2026 / 2038 \\
+ & JJA & 2018 (1997--2029) & 82 & 1997 & 2025 & 2030 / 2037 \\
+ & SON & 2009 (1996--2025) & 91 & 1986 & no & 2028 / 2035 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 % ------------------------------------------------------------
 \subsection{Detección frente a emergencia}
 \label{sec:res_tod_toe}
 
-Para comparar en igualdad de condiciones, esta sección usa el TOE \emph{de cada modelo} (su señal frente a su propio ruido), como \citet{gopika2024}. La Figura~\ref{fig:mapas_tod} reproduce su Figura~4. En los modelos (a) la detección ocurre entre 1990 y 2010 en casi todo el dominio, y en 2025 ya había ocurrido en al menos el 75\,\% de los pares en casi todos los puntos. La emergencia (c) llega más tarde, entre 2015 y 2030, y hacia 2040--2045 en la franja ecuatorial y en el Pacífico sudeste; ahí, en 2025, todavía no había emergido en el 75\,\% de los pares. En ERSSTv5 con la regresión desde 1921 (e) la tendencia se detecta en casi todo el dominio, frente a la costa del Perú hacia 1970--1990. Con la regresión desde 1960 (g) aparece una gran zona sin detección en el Pacífico ecuatorial central y oriental y frente a Perú y Chile, lo que es coherente con \citet{gopika2024}: el calentamiento del Pacífico ecuatorial se detecta en cerca del 90\,\% de sus modelos CMIP5 y CMIP6, pero solo en uno de cuatro productos observacionales, porque los modelos se calientan más.
+Esta sección compara la detección con la emergencia \emph{de cada modelo} (su señal frente a su propio ruido), porque el ToD se calcula en cada par modelo-escenario: así los dos se resumen con la misma mediana de los 45 pares. La Figura~\ref{fig:mapas_tod} sigue la disposición de \citet[Fig.~4]{gopika2024}, pero su año de emergencia no es el ToE de ese artículo. \citet{gopika2024} miden la señal con la misma regresión sobre $W$ del ToD y usan un umbral de 1.6, aproximadamente equivalente a la significancia del 95\,\% del ToD; aquí se usa la definición de este informe, con la señal medida desde 1985--2014 y $\kappa = 1$. Con $\kappa = 1$ la emergencia llega antes que con 1.6, así que la distancia entre detección y emergencia que muestra la figura es, si acaso, menor que con umbrales equivalentes; y como la señal se mide desde 1985--2014, ningún punto puede emerger antes de 2000. En los modelos (a) la detección ocurre entre 1990 y 2010 en casi todo el dominio, y en 2025 ya había ocurrido en al menos el 75\,\% de los pares en casi todos los puntos. La emergencia (c) llega más tarde, entre 2015 y 2030, y hacia 2040--2045 en la franja ecuatorial y en el Pacífico sudeste; ahí, en 2025, todavía no había emergido en el 75\,\% de los pares. En ERSSTv5 con la regresión desde 1921 (e) la tendencia se detecta en casi todo el dominio, frente a la costa del Perú hacia 1970--1990. Esta detección observada depende de los datos anteriores a 1960: con la regresión desde 1960 ya no se detecta en Niño~3.4 (Cuadro~\ref{tab:tod} y Anexo, Figura~\ref{fig:a_tod_inicio}). Es coherente con \citet{gopika2024}: el calentamiento del Pacífico ecuatorial se detecta en cerca del 90\,\% de sus modelos CMIP5 y CMIP6, pero solo en uno de cuatro productos observacionales, porque los modelos se calientan más.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\textwidth]{e4_08_mapas_tod.png}
-\caption[Mapas del ToD y del año de emergencia por modelo.]{Como \citet[Fig.~4]{gopika2024}. (a) Mediana de los 45 pares del ToD de la TSM anual; (c) mediana del año de emergencia de cada modelo ($\kappa = 1$); (e, g) ToD de ERSSTv5 con regresión desde 1921 y desde 1960. Puntos negros: al menos el 75\,\% de los pares ya detectó (a) o emergió (c) en 2025. Columna derecha: costa del Perú. Gris: tierra o punto sin dato en alguno de los modelos.}
+\includegraphics[width=\textwidth]{e4_07_mapas_tod.png}
+\caption[Mapas del ToD y del año de emergencia por modelo.]{Con la disposición de \citet[Fig.~4]{gopika2024}. (a) Mediana de los 45 pares del ToD de la TSM anual; (c) mediana del año de emergencia de cada modelo ($\kappa = 1$, ruido de los modelos, referencia 1985--2014; no es el ToE de \citet{gopika2024}, que usa S/N $> 1.6$ sobre la regresión del ToD); (e) ToD de ERSSTv5 con regresión desde 1921. Achurado diagonal: al menos el 75\,\% de los pares ya detectó (a) o emergió (c) en 2025. Columna derecha (b, d, f): costa del Perú. Gris: tierra o punto sin dato en alguno de los modelos.}
 \label{fig:mapas_tod}
 \end{figure}
 
-La Figura~\ref{fig:ilustracion} muestra por qué la detección llega antes, con la misma disposición que \citet[Fig.~2]{gopika2024}. A la izquierda (a, c), la emergencia con todos los modelos, como se calcula en este informe: la señal del conjunto debe superar la banda de $\pm\sqrt{V}$ del conjunto, unos $\pm 0.7$\,°C en Niño~3.4, lo que ocurre en 2033 / 2028 en Niño~3.4 y en 2022 / 2030 en Niño~1+2 (ruido de los modelos / ruido observado). A la derecha (b, d), la detección también con todos los modelos: el ToD es propio de cada serie, así que se calcula en cada uno de los 45 pares y se resume con la mediana, como en la Figura~\ref{fig:tod}. Con pocos años en $[1921, T]$ la significancia $1-p$ sube y baja con cada Niño y cada Niña; a medida que se acumulan años la tendencia se vuelve clara frente al ruido, $1-p$ supera 0.95 y ya no baja, aunque la tendencia todavía sea menor que la variación de un año. La mediana del ToD es 2009 en Niño~3.4 (p10--p90: 1991--2027) y 2004 en Niño~1+2 (1987--2023), unos 20 años antes que el TOE. Los mapas (e, f), con la misma escala de años, muestran que el desfase se repite en toda la franja tropical: la detección ocurre entre 1990 y 2010 y la emergencia entre 2010 y 2045.
+La Figura~\ref{fig:ilustracion} muestra por qué la detección llega antes, con la misma disposición que \citet[Fig.~2]{gopika2024}. A la izquierda (a, c), la emergencia con todos los modelos, como se calcula en este informe: la señal del conjunto debe superar la banda de $\pm\sqrt{V}$ del conjunto, unos $\pm 0.7$\,°C en Niño~3.4, lo que ocurre en 2033 / 2028 en Niño~3.4 y en 2022 / 2030 en Niño~1+2 (ruido de los modelos / ruido observado). A la derecha (b, d), la detección también con todos los modelos: el ToD es propio de cada serie, así que se calcula en cada uno de los 45 pares y se resume con la mediana, como en el Cuadro~\ref{tab:tod}. Para cada año final $T$ se ajusta la regresión sobre $W$ solo con los datos de $[1921, T]$; su señal evaluada en $T$ (curva azul) se acerca a la señal ajustada con todo el periodo (discontinua) a medida que se acumulan años. Con pocos años en $[1921, T]$ la significancia $1-p$ sube y baja con cada Niño y cada Niña; a medida que se acumulan años la tendencia se vuelve clara frente al ruido, $1-p$ supera 0.95 y ya no baja, aunque la tendencia todavía sea menor que la variación de un año. La mediana del ToD es 2009 en Niño~3.4 (p10--p90: 1991--2027) y 2004 en Niño~1+2 (1987--2023), unos 20 años antes que el TOE. Los mapas (e, f), con la misma escala de años, muestran que el desfase se repite en toda la franja tropical: la detección ocurre entre 1990 y 2010 y la emergencia entre 2010 y 2045.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\textwidth]{e4_09_ilustracion_toe_tod.png}
-\caption[Ilustración de la emergencia y la detección.]{Como \citet[Fig.~2]{gopika2024}. (a, c) Emergencia con los 15 modelos y los 3 escenarios: anomalía anual respecto de 1985--2014 (gris: p5--p95 de los 45 pares), señal $G$ del conjunto, banda del ruido de los modelos, $\pm\sqrt{V}$ (celeste), y del ruido observado, $\pm\sqrt{V_{\mathrm{corr}}}$ (punteado), y TOE del conjunto con cada ruido ($\kappa = 1$). (b, d) Detección con los mismos 45 pares: anomalía respecto de 1901--1950 (gris: p5--p95), mediana de la señal de la regresión en todo el periodo (discontinua) y en $[1921, T]$ evaluada en $T$ (azul; celeste: p10--p90), mediana de la significancia $1-p$ (eje derecho, sombra p25--p75; punteado: 0.95) y mediana del ToD (sombra gris: p10--p90). (e) TOE del conjunto ($\kappa = 1$, ruido de los modelos) y (f) mediana del ToD de los 45 pares, con la misma escala.}
+\includegraphics[width=\textwidth]{e4_08_ilustracion_toe_tod.png}
+\caption[Ilustración de la emergencia y la detección.]{Como \citet[Fig.~2]{gopika2024}, TSM anual. (a, c) Emergencia: anomalía respecto de 1985--2014 (gris: p5--p95 de los 45 pares), señal $G$ del conjunto, ruido de los modelos $\pm\sqrt{V}$ (celeste) y ruido observado $\pm\sqrt{V_{\mathrm{corr}}}$ (punteado); líneas verticales: TOE del conjunto con cada ruido ($\kappa = 1$). (b, d) Detección: anomalía respecto de 1901--1950 (gris: p5--p95), señal de la regresión con todo el periodo (discontinua) y con $[1921, T]$ evaluada en $T$ (azul, mediana; celeste: p10--p90), significancia $1-p$ (naranja, eje derecho; sombra p25--p75; punteado: 0.95); línea vertical: mediana del ToD (sombra gris: p10--p90). Los números junto a las líneas verticales son sus años. (e) TOE del conjunto ($\kappa = 1$, ruido de los modelos) y (f) mediana del ToD de los 45 pares, con la misma escala.}
 \label{fig:ilustracion}
 \end{figure}
 
-Las Figuras~\ref{fig:histogramas}, \ref{fig:dispersion} y~\ref{fig:area} resumen la comparación. En las cajas (Figura~\ref{fig:histogramas}) la distribución del ToD está unos 20 años antes que la de la emergencia. En el Pacífico tropical (Figura~\ref{fig:dispersion}a), el ToD precede a la emergencia en el 96\,\% de los casos (punto de grilla por par), como también encuentran \citet{gopika2024} en la mayoría de los casos. En Niño~3.4 la detección precede a la emergencia en los 45 pares, con una ventaja mediana de 22 años ($\kappa = 1$) y 49 años ($\kappa = 2$); en Niño~1+2, en 42 de 45 pares, con 15 y 37 años.
+La Figura~\ref{fig:histogramas} resume la comparación en las cajas: la distribución del ToD está unos 20 años antes que la de la emergencia. Par por par, en Niño~3.4 la detección precede a la emergencia en los 45 pares, con una ventaja mediana de 22 años ($\kappa = 1$) y 49 años ($\kappa = 2$); en Niño~1+2, en 42 de 45 pares, con 15 y 37 años. Lo mismo ocurre en todo el océano tropical entre 30°S y 30°N: el ToD precede a la emergencia en el 96\,\% de los casos (punto de grilla por par), como también encuentran \citet{gopika2024}, y en 2025 la tendencia ya se detecta en el 97\,\% del área y ha emergido en el 82\,\% ($\kappa = 1$). El Anexo (Sección~\ref{sec:a_tod_toe_tropico}) muestra estas comparaciones par por par y por área.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\textwidth]{e4_10_histogramas_toe_tod.png}
-\caption[Histogramas del ToD y de la emergencia por modelo.]{Como \citet[Figs.~5c--d y 8b]{gopika2024}: número de pares (de 45) cuyo ToD (azul) o año de emergencia por modelo (naranja, $\kappa = 1$) cae en cada quinquenio, con el porcentaje acumulado. Líneas verticales: ToD de ERSSTv5 (1921 y 1960) y TOE del conjunto.}
+\includegraphics[width=\textwidth]{e4_09_histogramas_toe_tod.png}
+\caption[Histogramas del ToD y de la emergencia por modelo.]{Como \citet[Figs.~5c--d y 8b]{gopika2024}: número de pares (de 45) cuyo ToD (naranja; a, c) o año de emergencia por modelo (azul, $\kappa = 1$; b, d) cae en cada quinquenio, con el porcentaje acumulado. Líneas verticales: ToD de ERSSTv5 (1921 y 1960) y TOE del conjunto.}
 \label{fig:histogramas}
 \end{figure}
 
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{e4_11_dispersion_toe_tod.png}
-\caption[ToD frente a emergencia.]{Como \citet[Fig.~3a]{gopika2024}. (a) Densidad de los casos (punto de grilla por par) según el año de emergencia por modelo ($\kappa = 1$, eje x) y el ToD (eje y); bajo la diagonal la tendencia se detecta antes de emerger. (b) Los 45 pares de cada caja, para $\kappa = 1$ y 2.}
-\label{fig:dispersion}
-\end{figure}
 
-La Figura~\ref{fig:area} lo lleva al área: en 2000 el calentamiento ya se detectaba en el 54\,\% del océano entre 30°S y 30°N y no había emergido en ningún punto; en 2025 se detecta en el 97\,\% y ha emergido en el 82\,\% con $\kappa = 1$ y en el 29\,\% con $\kappa = 2$; en 2050, en el 99\,\%, 98\,\% y 87\,\%. En ERSSTv5 se detecta en 2025 en el 99\,\% del área con la regresión desde 1921 y en el 88\,\% desde 1960. Antes de 2000 no hay emergencia por construcción: el primer $V$ es de 1990 y la señal se mide desde 1985--2014.
 
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{e4_12_area_detectada.png}
-\caption[Área del Pacífico tropical con detección o emergencia.]{Como \citet[Figs.~3c--d]{gopika2024}: porcentaje del área oceánica entre 30°S y 30°N (pesada por el coseno de la latitud) donde la mediana de los pares ya detectó la tendencia o ya emergió ($\kappa = 1$ y 2), según el año, y ToD de ERSSTv5.}
-\label{fig:area}
-\end{figure}
+
 
 % ============================================================
 \section{Limitaciones}
@@ -652,6 +660,7 @@ La Figura~\ref{fig:a_ruido_obs} compara la variabilidad de ERSSTv5 con la de los
 \end{figure}
 
 \subsection{TSM relativa}
+\label{sec:a_relativa}
 
 La TSM relativa (caja menos 30°S--30°N) quita el calentamiento medio del trópico y deja el patrón. Su señal es pequeña (Entregable~3: $+0.2$ a $+0.4$\,°C en Niño~3.4 y $+0.4$ a $+0.7$\,°C en Niño~1+2 a fin de siglo) frente a su variabilidad: Niño~3.4 relativa no emerge antes de 2098 y Niño~1+2 relativa emerge recién en 2067 con el ruido de los modelos (Figura~\ref{fig:a_relativa}). El ToD de Niño~1+2 relativa tiene mediana 2053; en ERSSTv5 no se detecta.
 
@@ -725,10 +734,43 @@ La Figura~\ref{fig:a_como_gopika} reúne los mapas con la disposición de \citet
 \label{fig:a_como_gopika}
 \end{figure}
 
+\subsection{Tiempo de detección por trimestre}
+\label{sec:a_tod_trimestres}
+
+La Figura~\ref{fig:a_tod_trimestres} muestra las distribuciones que resume el Cuadro~\ref{tab:tod}: el ToD de los 45 pares en cada caja y estación, junto con el ToD de ERSSTv5 (desde 1921 y desde 1960) y el TOE del conjunto con los dos ruidos.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{e4_A14_tod_trimestres.png}
+\caption[Tiempo de detección por caja y estación (distribuciones).]{Distribuciones del Cuadro~\ref{tab:tod}: ToD de la TSM con todos los modelos y escenarios: una caja por estación con los 45 pares (p25--p75; bigotes: p10--p90; número: mediana), para Niño~3.4 (a) y Niño~1+2 (b). Estrella: ERSSTv5 con regresión desde 1921; rombo: desde 1960. Símbolo hueco en la franja gris: sin detección con datos hasta 2025. Líneas horizontales: TOE del conjunto ($\kappa = 1$) con el ruido de los modelos (discontinua) y con el ruido observado (punteada).}
+\label{fig:a_tod_trimestres}
+\end{figure}
+
+\subsection{Detección frente a emergencia en el trópico}
+\label{sec:a_tod_toe_tropico}
+
+Estas figuras extienden la comparación de la Sección~\ref{sec:res_tod_toe} a todo el océano tropical entre 30°S y 30°N, como \citet{gopika2024}. En la Figura~\ref{fig:dispersion}a cada caso es un punto de grilla en uno de los 45 pares (3759 puntos con mar en los 15 modelos), sin ponderar por área; el ToD precede a la emergencia en el 96\,\% de los casos. La Figura~\ref{fig:dispersion}b muestra los 45 pares de cada caja: en Niño~3.4 todos quedan bajo la diagonal, y en Niño~1+2, 42 de 45.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{e4_A15_dispersion_toe_tod.png}
+\caption[ToD frente a emergencia.]{Como \citet[Fig.~3a]{gopika2024}. (a) Densidad de los casos (punto de grilla por par) según el año de emergencia por modelo ($\kappa = 1$, eje x) y el ToD (eje y); bajo la diagonal la tendencia se detecta antes de emerger. (b) Los 45 pares de cada caja, para $\kappa = 1$ y 2.}
+\label{fig:dispersion}
+\end{figure}
+
+La Figura~\ref{fig:area} lo lleva al área, como \citet[Figs.~3c--d]{gopika2024}: en 2000 el calentamiento ya se detectaba en el 54\,\% del océano entre 30°S y 30°N y no había emergido en ningún punto; en 2025 se detecta en el 97\,\% y ha emergido en el 82\,\% con $\kappa = 1$ y en el 29\,\% con $\kappa = 2$; en 2050, en el 99\,\%, 98\,\% y 87\,\%. En ERSSTv5 se detecta en 2025 en el 99\,\% del área con la regresión desde 1921 y en el 88\,\% desde 1960. Antes de 2000 no hay emergencia por construcción: el primer $V$ es de 1990 y la señal se mide desde 1985--2014.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{e4_A16_area_detectada.png}
+\caption[Área del océano tropical con detección o emergencia.]{Como \citet[Figs.~3c--d]{gopika2024}: porcentaje del área oceánica entre 30°S y 30°N (pesada por el coseno de la latitud) donde la mediana de los pares ya detectó la tendencia o ya emergió ($\kappa = 1$ y 2), según el año, y ToD de ERSSTv5.}
+\label{fig:area}
+\end{figure}
+
 \subsection{\emph{Pipeline} del Entregable~4}
 \label{sec:scripts}
 
-El código está en \archivo{scripts_e4/} del repositorio \archivo{smn_toe}. El cálculo se ejecuta con \archivo{./rune4.sh [desde] [hasta]} (pasos \texttt{r00}--\texttt{r10}, Cuadro~\ref{tab:scripts}) y deja sus salidas en \archivo{data/processed/e4/}. Cada figura sale de su propio script, \archivo{scripts_e4/plot<codigo>_<nombre>.py}, que solo lee esas salidas y guarda \archivo{figures/e4/e4_<codigo>_<nombre>.png}; \archivo{bash rune4plot.sh} las genera todas y las copia a la carpeta de este informe. El código es el número de la figura: \archivo{01}--\archivo{12} para el cuerpo y \archivo{A01}--\archivo{A13} para el Anexo. Las constantes del método (periodos, umbrales, ventanas) están en \archivo{common_e4.py}.
+El código está en \archivo{scripts_e4/} del repositorio \archivo{smn_toe}. El cálculo se ejecuta con \archivo{./rune4.sh [desde] [hasta]} (pasos \texttt{r00}--\texttt{r10}, Cuadro~\ref{tab:scripts}) y deja sus salidas en \archivo{data/processed/e4/}. Cada figura sale de su propio script, \archivo{scripts_e4/plot<codigo>_<nombre>.py}, que solo lee esas salidas y guarda \archivo{figures/e4/e4_<codigo>_<nombre>.png}; \archivo{bash rune4plot.sh} las genera todas y las copia a la carpeta de este informe. El código es el número de la figura: \archivo{01}--\archivo{09} para el cuerpo y \archivo{A01}--\archivo{A16} para el Anexo. Las constantes del método (periodos, umbrales, ventanas) están en \archivo{common_e4.py}.
 
 \begin{table}[htbp]
 \caption{Pasos del cálculo del Entregable~4.}

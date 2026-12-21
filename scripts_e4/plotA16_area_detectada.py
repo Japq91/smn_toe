@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""plot12 -- Figura 12 del informe E4: figures/e4/e4_12_area_detectada.png
+"""plotA16 -- Figura A16 del informe E4: figures/e4/e4_A16_area_detectada.png
 
 Porcentaje del area oceanica del dominio (30S-30N, ponderada por cos(lat),
 solo puntos con mar en los 15 modelos) donde la senal de la TSM anual ya
@@ -10,7 +10,7 @@ al. (2024): todos los puntos y los 45 pares juntos. Emergencia con kappa
 ERSSTv5 (hasta 2025; regresion desde 1921 y desde 1960).
 
 Entrada: mapas_toe_tod.nc (r08)
-Uso: python3 scripts_e4/plot12_area_detectada.py   (o bash rune4plot.sh 12)
+Uso: python3 scripts_e4/plotA16_area_detectada.py   (o bash rune4plot.sh A16)
 """
 import sys
 from pathlib import Path
@@ -53,7 +53,7 @@ def main():
     ax.grid(lw=0.4, alpha=0.4)
     ax.legend(fontsize=8, frameon=False, loc="lower right")
     fig.suptitle("Área donde el calentamiento de la TSM anual ya se detectó o ya emergió")
-    guardar(fig, "12_area_detectada")
+    guardar(fig, "A16_area_detectada")
 
 
 if __name__ == "__main__":

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""plot09 -- Figura 9 del informe E4: figures/e4/e4_09_ilustracion_toe_tod.png
+"""plot08 -- Figura 8 del informe E4: figures/e4/e4_08_ilustracion_toe_tod.png
 
 Comparacion de las series del TOE y del ToD, como la Fig. 2 de Gopika
 et al. (2024).
@@ -15,9 +15,11 @@ et al. (2024).
     resume con la mediana (como en el informe). Anomalia respecto de
     1901-1950 (gris, 5-95 %), mediana de la senal de la regresion sobre W
     en todo el periodo (negro punteado) y de la senal estimada solo con
-    [1921, T] evaluada en T (azul; sombra 10-90 %); en rojo (eje derecho)
+    [1921, T] evaluada en T (azul; sombra 10-90 %); en naranja (eje derecho)
     la mediana de la significancia 1 - p de la pendiente (sombra 25-75 %).
-    Linea vertical roja: mediana del ToD de los 45 pares (sombra: 10-90 %).
+    Linea vertical naranja: mediana del ToD de los 45 pares (sombra: 10-90 %).
+  Una leyenda por columna, debajo de las series (los paneles de cada columna
+  son iguales); el anio de cada linea vertical va escrito junto a ella.
   Fila 3 (como los paneles c y d de Gopika): mapas del TOE del conjunto
     (kappa = 1, ruido de los modelos, ref. 1985-2014) y de la mediana del
     ToD de los 45 pares, con las cajas y la misma escala de anios.
@@ -27,7 +29,7 @@ common_e4 (lo mismo que r05; el p-valor se lee de tod_pvalores.nc).
 Entrada: series_estacionales_*.nc (r01), particion.csv (r03),
          toe_conjunto.csv (r04),
          tod.csv y tod_pvalores.nc (r05), mapas_toe_tod.nc (r08)
-Uso: python3 scripts_e4/plot09_ilustracion_toe_tod.py   (o bash rune4plot.sh 09)
+Uso: python3 scripts_e4/plot08_ilustracion_toe_tod.py   (o bash rune4plot.sh 08)
 """
 import sys
 from pathlib import Path
@@ -36,6 +38,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from plot00_comun_e4 import *  # noqa: F401,F403  (config, cargas y funciones de dibujo comunes)
 
 KAPPA = 1
+
+
+def anotar_anio(ax, x, color, derecha, y=0.97):
+    """Anio de una linea vertical, escrito junto a ella (arriba del panel o en y)."""
+    ax.annotate(f"{x:.0f}", xy=(x, y), xycoords=("data", "axes fraction"), color=color, fontsize=8,
+                ha="left" if derecha else "right", va="top" if y > 0.5 else "bottom", xytext=(3 if derecha else -3, 0),
+                textcoords="offset points", fontweight="bold")
 
 
 def main():
@@ -57,19 +66,20 @@ def main():
         toe_m = toe_valor(REF, var, "anual", "modelos", KAPPA)
         toe_o = toe_valor(REF, var, "anual", "obs", KAPPA)
         ax.fill_between(x.anio, np.nanpercentile(an, 5, axis=1), np.nanpercentile(an, 95, axis=1),
-                        color="0.82", lw=0, label=f"anomalía (5-95 %; ref. {REF})")
+                        color="0.82", lw=0, label="anomalía anual, 45 pares (5–95 %)")
         ax.fill_between(p.anio, -ruido, ruido, color="#9ecae1", alpha=0.8, lw=0,
-                        label=f"±{KAPPA}·√V(t), ruido de los modelos")
+                        label="±√V, ruido de los modelos")
         for sg in (1, -1):
             ax.plot(p.anio, sg * ruido_o, color="#CC79A7", ls=":", lw=1.3,
-                    label=f"±{KAPPA}·√V$_{{corr}}$(t), ruido observado" if sg == 1 else None)
-        ax.plot(p.anio, p.G, color="k", lw=1.8, label="señal G(t) del conjunto")
-        ax.axvline(toe_m, color="#0072B2", lw=1.5, label=f"TOE, ruido de los modelos: {toe_m:.0f}")
-        ax.axvline(toe_o, color="#CC79A7", lw=1.5, ls="--", label=f"TOE, ruido observado: {toe_o:.0f}")
+                    label="±√V$_{corr}$, ruido observado" if sg == 1 else None)
+        ax.plot(p.anio, p.G, color="k", lw=1.8, label="señal G del conjunto")
+        ax.axvline(toe_m, color="#0072B2", lw=1.5, label="TOE, ruido de los modelos")
+        ax.axvline(toe_o, color="#CC79A7", lw=1.5, ls="--", label="TOE, ruido observado")
+        anotar_anio(ax, toe_m, "#0072B2", toe_m >= toe_o)
+        anotar_anio(ax, toe_o, "#CC79A7", toe_o > toe_m)
         ax.axhline(0, color="0.6", lw=0.5)
         ax.set_ylabel(f"ΔTSM {NOM_VAR[var]} [°C]")
-        ax.legend(loc="upper left", fontsize=7, frameon=False)
-        p0.titulo_panel(ax, LETRAS[2 * i], f"TOE: {NOM_VAR[var]}, {len(SEL)} modelos × 3 escenarios", fontsize=9)
+        p0.titulo_panel(ax, LETRAS[2 * i], f"Emergencia (TOE), {NOM_VAR[var]}", fontsize=9)
         # --- ToD con todos los modelos (45 pares): cada serie tiene su ToD; se muestra la mediana
         ax = axs[i, 1]
         anios = s.anio.values
@@ -93,12 +103,12 @@ def main():
         t_med = float(np.median(censurar(t_pares)))
         t10, t90 = np.percentile(censurar(t_pares), [10, 90], method="nearest")  # como r07
         ax.fill_between(anios[k], np.nanpercentile(Y, 5, axis=0), np.nanpercentile(Y, 95, axis=0),
-                        color="0.82", lw=0, label="anomalía anual, 45 pares (5-95 %; ref. 1901-1950)")
+                        color="0.82", lw=0, label="anomalía anual, 45 pares (5–95 %)")
         ax.fill_between(ts, np.nanpercentile(S_T, 10, axis=0), np.nanpercentile(S_T, 90, axis=0),
-                        color="#9ecae1", alpha=0.8, lw=0, label="señal con [1921, T], en T (10-90 %)")
+                        color="#9ecae1", alpha=0.8, lw=0)
         ax.plot(anios[k], np.median(S_ALL, axis=0), color="k", ls="--", lw=1.4,
-                label="señal con todo el período (mediana)")
-        ax.plot(ts, np.nanmedian(S_T, axis=0), color="#0072B2", lw=1.8, label="señal con [1921, T], en T (mediana)")
+                label="señal con todo el período")
+        ax.plot(ts, np.nanmedian(S_T, axis=0), color="#0072B2", lw=1.8)
         ax.set_xlim(c4.TOD_INICIO, FIN)
         ax2 = ax.twinx()
         sig = 1 - pv.p.sel(number=SEL, variable=var, estacion="anual").stack(par=("number", "escenario"))
@@ -112,16 +122,23 @@ def main():
         ax2.spines["right"].set_visible(True)
         ax.axvspan(t10, t90, color="0.5", alpha=0.08, lw=0)
         ax.axvline(t_med, color="#D55E00", lw=1.4)
-        h, l = ax.get_legend_handles_labels()
-        h += [Line2D([], [], color="#D55E00", lw=1.2),
-              Line2D([], [], color="#D55E00", lw=1.4)]
-        l += ["significancia, mediana y 25-75 % (eje derecho)",
-              f"ToD, mediana de 45 pares: {t_med:.0f} (10-90 %, sombra gris: {t10:.0f}-{t90:.0f})"]
-        ax2.legend(h, l, loc="lower right", fontsize=7, frameon=True, framealpha=0.9, edgecolor="none")
-        p0.titulo_panel(ax, LETRAS[2 * i + 1], f"ToD: {NOM_VAR[var]}, {len(SEL)} modelos × 3 escenarios",
-                        fontsize=9)
+        anotar_anio(ax, t_med, "#D55E00", True, y=0.03)
+        p0.titulo_panel(ax, LETRAS[2 * i + 1], f"Detección (ToD), {NOM_VAR[var]}", fontsize=9)
     for ax in axs[1]:
         ax.set_xlabel("Año")
+    # una leyenda por columna, debajo de las series (los dos paneles de cada columna son iguales)
+    from matplotlib.patches import Patch as _P
+    h_toe, l_toe = axs[0, 0].get_legend_handles_labels()
+    h_tod = [_P(color="0.82"), Line2D([], [], color="k", ls="--", lw=1.4),
+             (_P(color="#9ecae1", alpha=0.8), Line2D([], [], color="#0072B2", lw=1.8)),
+             (_P(color="#D55E00", alpha=0.15), Line2D([], [], color="#D55E00", lw=1.2)),
+             (_P(color="0.5", alpha=0.15), Line2D([], [], color="#D55E00", lw=1.4))]
+    l_tod = ["anomalía anual, 45 pares (5–95 %)", "señal con todo el período",
+             "señal con [1921, T], en T (mediana; 10–90 %)", "significancia 1 − p (mediana; 25–75 %)",
+             "ToD (mediana; sombra 10–90 %)"]
+    kw = dict(fontsize=8, frameon=False, ncol=2, columnspacing=1.2, handlelength=2.2)
+    axs[1, 0].legend(h_toe, l_toe, loc="upper center", bbox_to_anchor=(0.5, -0.17), **kw)
+    axs[1, 1].legend(h_tod, l_tod, loc="upper center", bbox_to_anchor=(0.5, -0.17), **kw)
     # --- mapas (Gopika, Fig. 2c-d): TOE del conjunto y ToD del modelo
     m = mapas()
     am = sf[1].subplots(1, 2, sharex=True, sharey=True)
@@ -132,9 +149,8 @@ def main():
               f"TOE del conjunto (κ = {KAPPA}, ruido de los modelos)", letra=LETRAS[4])
     im = mapa_anio(am[1], rellenar_no_emerge(tdd), NIV_TOD, "ToD, mediana de 45 pares", letra=LETRAS[5])
     barra_anio(sf[1], im, am, NIV_TOD, label="Año", cada=2, orientation="horizontal", shrink=0.6, aspect=50)
-    fig.suptitle("Cómo se obtienen el tiempo de emergencia y el tiempo de detección "
-                 "con todos los modelos, como Gopika et al. (2024, Fig. 2)")
-    guardar(fig, "09_ilustracion_toe_tod")
+    fig.suptitle("Emergencia y detección con los 15 modelos y 3 escenarios (como Gopika et al. 2024, Fig. 2)")
+    guardar(fig, "08_ilustracion_toe_tod")
 
 
 if __name__ == "__main__":
