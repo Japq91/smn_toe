@@ -12,7 +12,7 @@ Código del servicio de asistencia en investigación para SENAMHI sobre la influ
 | E4 | Partición de la incertidumbre (V, M, S), relación señal-ruido, TOE (Szabó) y ToD (Gopika) en Niño 3.4 y Niño 1+2, anual y por trimestre; inventario de productos del estudio final | `rune4.sh`, `rune4plot.sh`, `scripts_e4/` | `e4_informe/` | Completo |
 | Estudio final | Actividad e) del TdR: integra E1–E4 en dos documentos, `estudio_final.tex` (respuesta al TdR) y `documento_tecnico.tex` (código, datos y lógica del *pipeline*) | todos los anteriores | `eF_informe/` | Completo |
 
-El E2 solo lee lo que deja el E1 (`data/processed/masked/`): hay que correr primero `./run.sh`. Las secciones de Instalación a "Informe" describen el E1; el E2 está en la sección [Entregable 2](#entregable-2--evaluación-histórica-y-selección-de-modelos).
+El E2 solo lee lo que deja el E1 (`data/processed/masked/`): hay que correr primero `./run.sh`. Las secciones de Instalación a "Informe" describen el E1; los demás entregables tienen su propia sección: [Entregable 2](#entregable-2--evaluación-histórica-y-selección-de-modelos), [Entregable 3](#entregable-3--proyecciones-futuras-de-la-tsm-y-del-enos) y [Entregable 4 y estudio final](#entregable-4--incertidumbre-señal-ruido-y-tiempo-de-emergencia).
 
 Con los datos ya generados, `bash prueba_rapida.sh` comprueba en unos 10 minutos que todo corre: revisa la sintaxis de los scripts, repite pasos cortos de cada entregable verificando que los resultados no cambien, dibuja algunas figuras y compila los informes.
 
@@ -101,7 +101,7 @@ figures/e2/                                         # E2: rune2plot.sh (scripts_
 data/processed/e3/                                  # E3: rune3.sh (q01-q11)
 figures/e3/                                         # E3: rune3plot.sh (scripts_e3/plot*.py)
 figures/e4/                                         # E4: rune4plot.sh (scripts_e4/plot*.py)
-data/processed/e4/                                  # E4: rune4.sh (r00-r08)
+data/processed/e4/                                  # E4: rune4.sh (r00-r10)
 ```
 
 `data/interim/processed/` es un paso intermedio (regrillado, todavía sin máscara); `data/processed/masked/` es el dato final. `run.sh` genera los PNG de `figures/e1/` el mismo (`scripts/plot_*.py`, al final de cada corrida).
@@ -285,6 +285,47 @@ e3_informe/informe_e3.tex          # informe (pdflatex + bibtex); figuras en e3_
 e3_informe/info/e3_ppt.html        # presentación (HTML autocontenido)
 e3_informe/info/gen_e3_ppt.py      # la regenera desde figures/e3/ y resumen_multimodelo
 ```
+
+## Entregable 4 — Incertidumbre, señal-ruido y tiempo de emergencia
+
+Actividades d) y e) del TdR. Con los 15 modelos del E2 y los tres escenarios (45 pares modelo-escenario) se separa la incertidumbre de la TSM proyectada en Niño 3.4 y Niño 1+2 en variabilidad interna, modelo y escenario, y se calculan la relación señal-ruido y el tiempo de emergencia (TOE) según Szabó y Szépszó (2016), con κ = 1 y 2 y referencias 1985–2014 (principal) y 1951–1980. Como complemento se calcula el tiempo de detección (ToD) de Gopika et al. (2024). Todo se hace para la TSM anual y por trimestre, en las dos cajas y en cada punto de grilla de 30°S–30°N. El TOE se da siempre como par "ruido de los modelos / ruido observado": el ruido observado reescala la varianza interna de los modelos al nivel de ERSSTv5, porque los modelos sobrestiman la variabilidad de Niño 3.4 y subestiman la de Niño 1+2.
+
+### Ejecución
+
+```
+./rune4.sh [desde] [hasta]          # cálculo: pasos r00..r10 (ej. ./rune4.sh r03 r07); r08 tarda ~55 min
+bash rune4plot.sh [desde] [hasta]   # figuras: scripts_e4/plot<código>_<nombre>.py (ej. bash rune4plot.sh 07, o A)
+```
+
+| Paso | Calcula | Salida en `data/processed/e4/` |
+|---|---|---|
+| r00 | Prueba las funciones con series sintéticas de respuesta conocida; si falla, se detiene | (registro) |
+| r01 | Series anuales y trimestrales de modelos y ERSSTv5 (cajas, 30°S–30°N y TSM relativa) | `series_estacionales_1850-2100.nc` |
+| r02 | Polinomio de 4.º grado (señal), residuo y ΔT por referencia | `senal_residuo_1951-2098.nc` |
+| r03 | V, M, S, T, G, fracciones, STN y ruido observado | `particion.csv`, `ruido_obs.csv` |
+| r04 | TOE del conjunto, por escenario y por modelo | `toe_conjunto.csv`, `toe_por_modelo.csv` |
+| r05 | ToD de modelos y ERSSTv5, y variantes del ToD observado | `tod.csv`, `tod_pvalores.nc`, `tod_obs_*.csv` |
+| r06 | Variabilidad interna frente a la dispersión entre modelos del E3 | `ruido_enso.csv` |
+| r07 | Tablas resumen, contraste TOE–ToD, hipótesis Niño 1+2 frente a Niño 3.4 | `resumen_*.csv`, `hipotesis_nino12_nino34.csv` |
+| r08, r08b | Mapas del TOE, del ToD, de la señal y del ruido por punto de grilla | `mapas_toe_tod.nc`, `mapas_senal_ruido.nc` |
+| r09 | Exporta la TSM al formato de `uncert_cmip` (verificación cruzada) | `uncert_cmip/` |
+| r10 | Inventario con SHA-256 de los productos de E1–E4 | `inventario_productos.csv` |
+
+Cada figura sale de su propio script, `scripts_e4/plot<código>_<nombre>.py`, que solo lee `data/processed/e4/` y guarda `figures/e4/e4_<código>_<nombre>.png`. Como en el E3, el código es el **número de la figura en el informe**: `01`–`09` las del cuerpo y `A01`–`A16` las del anexo. `rune4plot.sh` las corre en orden y las copia a `e4_informe/figuras/`. Si se agrega, quita o reordena una figura, se renombran script y PNG para que el código siga siendo el número de la figura. Detalle de métodos y decisiones en `scripts_e4/README.md` y `data/processed/e4/README.md`.
+
+### Informe, presentación y estudio final
+
+```
+e4_informe/informe_e4.tex               # informe del E4 (actividad d); figuras en e4_informe/figuras/
+e4_informe/construir_presentacion_e4.py # genera la presentación y las cartillas desde e4_informe/figuras/
+e4_informe/presentacion_e4.html         # presentación (HTML autocontenido, se abre en el navegador)
+e4_informe/cartillas_e4.html            # cartilla del expositor por diapositiva
+eF_informe/estudio_final.tex            # estudio técnico final (actividad e): respuesta a cada punto del TdR
+eF_informe/documento_tecnico.tex        # código, datos procesados y cómo reproducir los resultados
+```
+
+- Compilar: `cd e4_informe && latexmk -pdf informe_e4.tex` y, en `eF_informe/`, `latexmk -pdf estudio_final.tex documento_tecnico.tex`. El estudio final toma las figuras de `e2_informe/`, `e3_informe/` y `e4_informe/`, así que antes deben estar generadas. Como en los otros entregables, los PDF y los auxiliares no se versionan.
+- La presentación solo usa figuras y cuadros del cuerpo del informe. Al regenerar una figura o cambiar un texto: `python3 e4_informe/construir_presentacion_e4.py`.
 
 ## Convenciones
 
