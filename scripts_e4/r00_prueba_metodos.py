@@ -145,8 +145,8 @@ def prueba_tod():
     fin = 2099
     trop = 1.5 * np.clip((anios - 1950) / 150.0, 0, None) ** 2 + ar1(anios.size, 0.3, 0.1)
     w = c4.indice_calentamiento(anios, trop, fin)
-    chequear("W(t) ~ 0 en el periodo de padding",
-             np.nanmax(np.abs(w[(anios >= 1861) & (anios <= 1920)])) < 0.1)
+    chequear("W(t) solo desde TOD_INICIO (NaN antes) y suave",
+             np.all(np.isnan(w[anios < c4.TOD_INICIO])) and np.all(np.isfinite(w[(anios >= c4.TOD_INICIO) & (anios <= fin)])))
     y = 1.0 * np.nan_to_num(w) + ar1(anios.size, 0.5, 0.3)
     td, ts, pv, _ = c4.tod(anios, y, w, fin)
     chequear("detecta una senal real", np.isfinite(td), f"ToD={td}")

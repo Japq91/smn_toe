@@ -68,10 +68,12 @@ Todas son constantes de `common_e4.py`:
   los 15 modelos y ERSSTv5 tienen mar. Es lo mismo que hace `uncert_cmip`.
 - **Ajuste en 1951–2098**: el período de Szabó (1951–2100) recortado al
   común. "No emerge" significa "no emerge antes de 2098".
-- **Base del ToD 1901–1950** (Gopika et al. usan 1891–1950): antes de 1901
-  no hay datos de todos los modelos. La base solo cambia la constante de
-  la regresión, no la pendiente ni su prueba; el relleno con ceros de W
-  (1861–1920) no usa datos.
+- **ToD solo con datos desde 1951** (decisión del usuario, 23-12-2026):
+  anomalías respecto de 1951–1980 (Gopika et al. usan 1891–1950; la base
+  solo cambia la constante de la regresión) y el índice W ajustado con un
+  polinomio de 4.º grado desde 1951, sin el "zero padding" 1861–1920 del
+  artículo. W es suave a propósito: deja fuera los Niños del promedio
+  tropical y conserva el calentamiento forzado.
 - **Estaciones**: promedio anual y los trimestres DJF, MAM, JJA y SON. DJF
   se asigna al año de enero, y un trimestre con un mes faltante queda NaN.
 - **Variables**: TSM de Niño 3.4 y Niño 1+2, y TSM relativa (caja menos
@@ -96,7 +98,7 @@ Todas son constantes de `common_e4.py`:
   1. n_eff con el producto de autocorrelaciones residuo × W (Bretherton
      et al. 1999) en vez de r², porque W es suave. Con ruido AR(1), la
      fórmula literal da 6–12 % de falsas detecciones frente al 5 %
-     nominal; la adoptada, 4–7 %.
+     nominal; la adoptada, 4–8 %.
   2. Dirección de la prueba fija de antemano: una cola (calentamiento)
      para la TSM y dos colas para la TSM relativa. Elegirla por el signo
      observado duplica las falsas detecciones.

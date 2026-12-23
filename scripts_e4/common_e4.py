@@ -83,8 +83,8 @@ GRADO = 4
 # 2026-08, pero el promedio anual de 2026 no esta completo.
 OBS_FIN = 2025
 
-# Series guardadas por r01: todo el rango disponible (el ToD usa desde
-# 1861 para el indice de calentamiento).
+# Series guardadas por r01: todo el rango disponible (el analisis usa
+# desde 1951).
 SERIE = (1850, 2100)
 
 # --- Variables y trimestres ---------------------------------------------
@@ -141,12 +141,12 @@ DDOF_V = 0
 
 # --- Metodo M2, ToD (Gopika et al. 2024) --------------------------------
 
-# Gopika et al. usan 1891-1950; aca 1901-1950 porque antes de 1901 no
-# hay datos de todos los modelos (periodo COMUN). La base solo desplaza la
-# constante de la regresion: la pendiente y su prueba no dependen de ella
-# (el "zero padding" de W no usa datos).
-TOD_BASE = (COMUN[0], 1950)  # anomalias respecto de esta climatologia
-TOD_PAD = (1861, 1920)       # "zero padding" del indice tropical
+# Todo el ToD parte de 1951 (decision del usuario, 2026-12-23): las
+# anomalias se calculan respecto de 1951-1980 (Gopika et al. usan
+# 1891-1950; la base solo desplaza la constante b de la regresion y no
+# cambia la pendiente ni su prueba) y el indice W se ajusta con datos
+# desde 1951, sin el "zero padding" 1861-1920 de Gopika.
+TOD_BASE = (1951, 1980)      # anomalias respecto de esta climatologia
 # Inicio de la regresion [1951, T], el unico (decision del usuario,
 # 2026-12-22): el mismo inicio que el ajuste polinomial y la referencia
 # del TOE, para comparar ToD y TOE sobre el mismo periodo, y sin los
@@ -385,17 +385,18 @@ def verificar_comun(tos, numeros, anios=COMUN):
                          f"{falta.to_series()[falta.to_series() > 0]}")
 
 
-def indice_calentamiento(anios, trop_anual, fin, pad=TOD_PAD, grado=GRADO):
-    """W(t) de Gopika et al.: anomalia anual de la TSM 30S-30N (respecto
-    de TOD_BASE) puesta en cero en 'pad' (1861-1920, "zero padding",
-    para quitar derivas de los primeros decenios) y ajustada con un
-    polinomio de 4.o orden sobre [pad[0], fin]. Devuelve W en 'anios'
-    (NaN fuera de [pad[0], fin]). trop_anual: (..., anio)."""
+def indice_calentamiento(anios, trop_anual, fin, inicio=None, grado=GRADO):
+    """W(t) de Gopika et al., desde 1951: anomalia anual de la TSM 30S-30N
+    (respecto de TOD_BASE) ajustada con un polinomio de 4.o orden sobre
+    [inicio, fin] (inicio = TOD_INICIO, 1951). Es una curva suave: el
+    polinomio deja fuera las subidas y bajadas de cada anio (los Ninos en el
+    promedio tropical) y queda el calentamiento forzado. Sin el "zero
+    padding" 1861-1920 del articulo: no usa datos anteriores a 1951.
+    Devuelve W en 'anios' (NaN fuera de [inicio, fin]). trop_anual: (..., anio)."""
+    inicio = TOD_INICIO if inicio is None else inicio
     anios = np.asarray(anios)
-    y = anomalia_base(anios, np.asarray(trop_anual, dtype=float)).copy()
-    en_pad = (anios >= pad[0]) & (anios <= pad[1])
-    y[..., en_pad] = 0.0
-    rango = (anios >= pad[0]) & (anios <= fin)
+    y = anomalia_base(anios, np.asarray(trop_anual, dtype=float))
+    rango = (anios >= inicio) & (anios <= fin)
     w = np.full(y.shape, np.nan)
     aj, _ = ajuste_polinomial(anios[rango], y[..., rango], grado)
     w[..., rango] = aj

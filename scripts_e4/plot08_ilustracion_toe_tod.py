@@ -13,7 +13,7 @@ et al. (2024).
   Columna derecha (ToD, tambien con TODOS los modelos): el ToD es propio
     de cada serie, asi que se calcula en cada uno de los 45 pares y se
     resume con la mediana (como en el informe). Anomalia respecto de
-    1901-1950 (gris, 5-95 %), mediana de la senal de la regresion sobre W
+    1951-1980 (gris, 5-95 %), mediana de la senal de la regresion sobre W
     en todo el periodo (negro punteado) y de la senal estimada solo con
     [1951, T] evaluada en T (azul; sombra 10-90 %); en naranja (eje derecho)
     la mediana de la significancia 1 - p de la pendiente (sombra 25-75 %).

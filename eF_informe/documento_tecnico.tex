@@ -385,8 +385,8 @@ Ventana de $V$ & $[t-30, t-1]$ + media móvil de 10 años hacia atrás & \citet{
 Varianzas & Poblacionales (ddof~$=0$) & Como \citet{hawkins2009} \\
 TOE & Primer año con $|G|/\sqrt{V} > \kappa$; $\kappa = 1, 2$ & \citet[Ec.~12.9]{szabo2016}; $\kappa = 2$ de \citet{hawkins2012} \\
 Variabilidad natural observada & $\sqrt{V_{\mathrm{corr}}}$, con $V_{\mathrm{corr}} = V \cdot V_{\mathrm{obs}}/V_{\mathrm{mod}}$; residuos 1951--2025 & Única sensibilidad; motivación de \citet{hawkins2012} \\
-ToD: regresión & $[1951, T]$ en modelos y ERSSTv5; $W$ = TSM 30°S--30°N, base 1901--1950 & \citet{gopika2024} usan $[1921, T]$; aquí el mismo periodo del TOE; base acortada al periodo común \\
-ToD: $n_{\mathrm{ef}}$ & Producto de autocorrelaciones residuo $\times$ $W$ & \citet{bretherton1999}; r00: 4--7\,\% de falsas detecciones frente a 6--12\,\% \\
+ToD: regresión & $[1951, T]$ en modelos y ERSSTv5; $W$ = TSM 30°S--30°N, polinomio desde 1951; base 1951--1980 & \citet{gopika2024} usan $[1921, T]$, base 1891--1950 y ceros en 1861--1920; aquí ningún dato anterior a 1951 \\
+ToD: $n_{\mathrm{ef}}$ & Producto de autocorrelaciones residuo $\times$ $W$ & \citet{bretherton1999}; r00: 4--8\,\% de falsas detecciones frente a 6--12\,\% \\
 ToD: dirección & Una cola (TSM), dos colas (TSM relativa) & Fijada de antemano \\
 Mapas E4 & Solo puntos con océano en los 15 modelos & r08; 3759 de 4231 puntos \\
 \bottomrule
@@ -399,7 +399,7 @@ Mapas E4 & Solo puntos con océano en los 15 modelos & r08; 3759 de 4231 puntos 
 
 \begin{itemize}
 \item \textbf{Control de calidad de los datos} (E1, paso~06): rango físico y cobertura temporal de cada archivo; \archivo{qc_report.csv}.
-\item \textbf{Pruebas de los métodos con series sintéticas} (E4, r00): series con señal y variabilidad natural conocidas comprueban que la partición recupera las varianzas, que el TOE cae en el año calculado analíticamente, que los trimestres y el ajuste son exactos, y que la tasa de falsas detecciones del ToD con series aleatorias sin tendencia no supera el doble del 5\,\% nominal (4--7\,\% con el $n_{\mathrm{ef}}$ adoptado). Si alguna falla, \archivo{rune4.sh} se detiene.
+\item \textbf{Pruebas de los métodos con series sintéticas} (E4, r00): series con señal y variabilidad natural conocidas comprueban que la partición recupera las varianzas, que el TOE cae en el año calculado analíticamente, que los trimestres y el ajuste son exactos, y que la tasa de falsas detecciones del ToD con series aleatorias sin tendencia no supera el doble del 5\,\% nominal (4--8\,\% con el $n_{\mathrm{ef}}$ adoptado). Si alguna falla, \archivo{rune4.sh} se detiene.
 \item \textbf{Verificación contra \archivo{uncert_cmip}} (E4, r09): con los mismos datos, la implementación de referencia del equipo y \archivo{common_e4} dan los mismos $V$, $M$, $S$ y $G/\sqrt{V}$ (diferencias relativas de $10^{-5}$) y el mismo año del TOE en 4229 de 4231 puntos; los dos restantes son empates en el umbral.
 \item \textbf{Comprobación con la cronología oficial} (E2): el ICEN calculado desde la grilla reproduce las fechas de 20 de los 21 Niños costeros de 1950--2014 del ENFEN.
 \item \textbf{Periodo común} (E4): \archivo{common_e4.verificar_comun} detiene r02 y r05 si algún modelo no tiene todos los años de 1901--2098.

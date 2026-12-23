@@ -4,13 +4,13 @@ al. (2024), metodo M2, para los 15 modelos (tres escenarios) y para
 ERSSTv5.
 
 Para cada serie Y (TSM o TSM relativa de una caja, anual o trimestral,
-como anomalia respecto de common_e4.TOD_BASE, 1901-1950):
+como anomalia respecto de common_e4.TOD_BASE, 1951-1980):
 
   1. Indice de calentamiento W(t): TSM anual 30S-30N del MISMO modelo y
-     escenario (o de ERSSTv5), anomalia respecto de 1901-1950 (TOD_BASE), puesta en
-     cero en 1861-1920 ("zero padding") y ajustada con un polinomio de
-     4.o orden en 1861-fin. En los trimestres se usa el mismo W anual:
-     W representa el forzamiento, no la estacion.
+     escenario (o de ERSSTv5), anomalia respecto de 1951-1980, ajustada
+     con un polinomio de 4.o orden en 1951-fin (sin datos anteriores a
+     1951). En los trimestres se usa el mismo W anual: W representa el
+     forzamiento, no la estacion.
   2. Para cada T de 1960 a fin, regresion Y = a W + b en [1951, T] y
      prueba t de la pendiente con grados de libertad efectivos
      (common_e4.pvalor_pendiente). Direccion fijada a priori: una cola
