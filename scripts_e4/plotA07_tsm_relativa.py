@@ -32,10 +32,10 @@ def main():
         ax.set_ylim(0, None)
         ax.set_xlabel("Año")
         p0.titulo_panel(ax, LETRAS[j], f"{NOM_VAR[var]}, {NOM_REF[REF]}")
-    axs[0].set_ylabel("Señal / ruido")
+    axs[0].set_ylabel("Señal / variabilidad natural")
     h, l = axs[0].get_legend_handles_labels()
     fig.legend(h, l, loc="outside lower center", ncol=3, frameon=False, fontsize=8)
-    fig.suptitle("Cociente señal/ruido de la TSM relativa anual (líneas: κ = 1 y 2)")
+    fig.suptitle("Cociente señal/variabilidad natural de la TSM relativa anual (líneas: κ = 1 y 2)")
     guardar(fig, "A07_tsm_relativa")
 
 

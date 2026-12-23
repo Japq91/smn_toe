@@ -77,7 +77,8 @@ NOM_ESC = {"historical": "Histórico", "ssp245": "SSP2-4.5", "ssp370": "SSP3-7.0
 NOM_VAR = {"nino34": "Niño 3.4", "nino12": "Niño 1+2", "rel34": "Niño 3.4 relativa",
            "rel12": "Niño 1+2 relativa", "sst": "TSM", "rsst": "TSM relativa"}
 NOM_EST = {"anual": "anual", "DJF": "DJF", "MAM": "MAM", "JJA": "JJA", "SON": "SON"}
-NOM_RUIDO = {"modelos": "ruido de los modelos", "obs": "ruido observado"}
+NOM_RUIDO = {"modelos": "variabilidad natural de los modelos", "obs": "variabilidad natural observada"}
+NOM_RUIDO_CORTO = {"modelos": "variabilidad de los modelos", "obs": "variabilidad observada"}
 NOM_REF = {REF: f"ref. {REF}"}
 
 # Colores: escenarios como E3 (Okabe-Ito); fuentes de incertidumbre como uncert_cmip
@@ -378,7 +379,7 @@ def fraccion_apilada(ax, d, x0=None, x1=FIN, leyenda=False, linea_obs=True):
     if linea_obs:
         t_corr = d.V_corr + d.M + d.S
         ax.plot(d.anio, 100 * (1 - d.V_corr / t_corr), color="k", ls=":", lw=1.2,
-                label="Borde de la variabilidad interna con ruido observado")
+                label="Borde de la variabilidad interna al nivel observado")
     ax.set_xlim(x0, x1)
     ax.set_ylim(0, 100)
     ax.margins(0, 0)
@@ -389,7 +390,7 @@ def fraccion_apilada(ax, d, x0=None, x1=FIN, leyenda=False, linea_obs=True):
 
 def leyenda_fraccion(fig, ncol=4, **kw):
     h = [Patch(color=COL_FUENTE[k], label=NOM_FUENTE[k]) for k in "MSV"]
-    h.append(Line2D([], [], color="k", ls=":", lw=1.2, label="borde de la variabilidad interna con ruido observado"))
+    h.append(Line2D([], [], color="k", ls=":", lw=1.2, label="borde de la variabilidad interna al nivel observado"))
     fig.legend(handles=h, loc="outside lower center", ncol=ncol, frameon=False, fontsize=8, **kw)
 
 

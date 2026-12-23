@@ -33,11 +33,11 @@ FIG = AQUI / "figuras"
 DIAPOS = [
     dict(
         kicker="Entregable 4 · actividades d) y e) del TdR",
-        titulo="Incertidumbre, relación señal-ruido y tiempo de emergencia de la TSM en Niño 3.4 y Niño 1+2",
+        titulo="Fuentes de incertidumbre, señal y tiempo de emergencia de la TSM en Niño 3.4 y Niño 1+2",
         fig=None, portada=True,
         formal="""<ul>
 <li>Partición de la incertidumbre de la TSM proyectada en variabilidad interna (V), modelo (M) y escenario (S), según Szabó y Szépszó (2016).</li>
-<li>Relación señal-ruido STN = G/√T y tiempo de emergencia (TOE): primer año con |G|/√V &gt; κ, con κ = 1 y 2.</li>
+<li>Relación señal/incertidumbre total STN = G/√T y tiempo de emergencia (TOE): primer año con |G|/√V &gt; κ, con κ = 1 y 2.</li>
 <li>Contraste con el tiempo de detección (ToD) de Gopika et al. (2024).</li>
 <li>15 modelos CMIP6 (selección del E2) × SSP2-4.5, SSP3-7.0 y SSP5-8.5; ERSSTv5 como observación.</li>
 </ul>""",
@@ -56,7 +56,7 @@ DIAPOS = [
     dict(
         kicker="Alcance", titulo="TdR", fig=None,
         formal="""<ul>
-<li><b>Actividad d)</b>: estimar las fuentes de incertidumbre (variabilidad interna, modelos, escenarios) de la TSM en Niño 3.4 y Niño 1+2, y calcular la relación señal-ruido y el TOE con metodologías revisadas.</li>
+<li><b>Actividad d)</b>: estimar las fuentes de incertidumbre (variabilidad interna, modelos, escenarios) de la TSM en Niño 3.4 y Niño 1+2, y calcular la relación señal/incertidumbre total y el TOE con metodologías revisadas.</li>
 <li><b>Actividad e)</b>: estudio técnico final, entregado aparte en <code>eF_informe/</code> (Estudio final + Documento técnico).</li>
 <li>TSM anual y trimestral (DJF, MAM, JJA, SON); mapas por punto de grilla en 30°S–30°N.</li>
 <li>Métodos elegidos en el E1: M1 (Szabó y Szépszó 2016) y ToD (Gopika et al. 2024).</li>
@@ -92,7 +92,7 @@ DIAPOS = [
                       ("Periodo común", "Los años que tienen los 15 modelos: 1901–2098.")]),
     ),
     dict(
-        kicker="Método · paso 1", titulo="Señal y ruido: el ajuste polinomial", fig=None,
+        kicker="Método · paso 1", titulo="Señal y variabilidad natural: el ajuste polinomial", fig=None,
         formal="""<p>Para cada modelo m, escenario s y año t (Szabó y Szépszó 2016, Ec. 12.1):</p>
 <p class="eq">X<sub>m,s</sub>(t) = T̄<sub>m,s</sub> + ΔT<sub>m,s</sub>(t) + ε<sub>m,s</sub>(t)</p>
 <ul><li>T̄ + ΔT: polinomio de 4.º grado ajustado en 1951–2098; T̄ es su media en la referencia.</li>
@@ -100,19 +100,19 @@ DIAPOS = [
 <li>Se aplica a la TSM anual y a cada trimestre, en las cajas y en cada punto de grilla.</li></ul>""",
         basico="""<p>A la serie de temperatura, que sube y baja cada año, se le dibuja encima una <b>curva suave</b>.</p>
 <ul><li>La curva es la <b>señal</b>: el calentamiento de fondo.</li>
-<li>Lo que queda arriba y abajo de la curva es el <b>residuo</b>: los Niños y las Niñas. Su tamaño típico es el <b>ruido</b>.</li></ul>
+<li>Lo que queda arriba y abajo de la curva es el <b>residuo</b>: los Niños y las Niñas. Su tamaño típico es la <b>variabilidad natural</b>.</li></ul>
 <p>La curva es flexible para seguir un calentamiento que se acelera, pero no tanto como para seguir cada Niño.</p>""",
         cart=dict(
             muestra="Cómo se separa el calentamiento de fondo de las subidas y bajadas de cada año.",
             leer=["Se ajusta una curva suave (polinomio de 4.º grado) a la temperatura de cada modelo y escenario.",
-                  "Señal = la curva. Residuo = la diferencia entre la temperatura de cada año y la curva. Ruido = el tamaño típico de los residuos."],
-            aprendemos="Separar señal y ruido es el primer paso: todo lo demás (incertidumbre, emergencia) se calcula con estas dos cantidades.",
+                  "Señal = la curva. Residuo = la diferencia entre la temperatura de cada año y la curva. Variabilidad natural = el tamaño típico de los residuos."],
+            aprendemos="Separar señal y variabilidad natural es el primer paso: todo lo demás (incertidumbre, emergencia) se calcula con estas dos cantidades.",
             palabras=[("X(t)", "Temperatura del mar en el año t, tal como la da el modelo."),
                       ("T̄", "Promedio de la curva suave en 1951–1980: el punto de partida para medir el cambio."),
                       ("Polinomio de 4.º grado", "Curva suave que puede doblarse unas pocas veces; sigue el calentamiento, no cada Niño."),
                       ("Señal (ΔT)", "Calentamiento de fondo respecto del periodo de referencia."),
                       ("Residuo (ε)", "Temperatura de un año menos la curva suave."),
-                      ("Ruido", "Tamaño típico de los residuos: cuánto varía la temperatura de un año a otro sin cambio climático."),
+                      ("Variabilidad natural", "Tamaño típico de los residuos: cuánto varía la temperatura de un año a otro sin cambio climático. En la literatura se le llama ruido."),
                       ("Referencia", "Periodo cuyo promedio es el 'cero': 1951–1980.")]),
     ),
     dict(
@@ -135,52 +135,52 @@ DIAPOS = [
                   "κ = 1: el calentamiento iguala la variación típica de un año. κ = 2: la duplica."],
             aprendemos="Saber qué parte de la duda viene de cada fuente dice qué se puede mejorar: la de los modelos se reduce investigando; la natural, no.",
             palabras=[("Varianza", "Medida de cuánto se dispersan los valores alrededor de su promedio."),
-                      ("STN", "Relación señal-ruido: calentamiento dividido entre toda la incertidumbre."),
+                      ("STN", "Relación señal/incertidumbre total: calentamiento dividido entre toda la incertidumbre."),
                       ("κ (kappa)", "Umbral del TOE: 1 o 2 veces la variación natural.")]),
     ),
     dict(
-        kicker="Método · paso 3", titulo="¿Por qué un ruido observado?", fig=None,
+        kicker="Método · paso 3", titulo="¿Por qué una variabilidad natural observada?", fig=None,
         formal="""<ul>
-<li>El TOE compara la señal con el ruido √V de los modelos: si los modelos varían más o menos que la realidad, el TOE se atrasa o se adelanta.</li>
+<li>El TOE compara la señal con la variabilidad natural √V de los modelos: si los modelos varían más o menos que la realidad, el TOE se atrasa o se adelanta.</li>
 <li>El E2 mostró que los modelos sobrestiman la variabilidad de Niño 3.4 y subestiman la de Niño 1+2 (menos de la mitad de la observada).</li>
 <li>Hawkins y Sutton (2012) plantean la misma pregunta (qué variabilidad usar para el ToE) y muestran que, donde los modelos varían de más, el ToE sale más tarde que con una estimación observada.</li>
-<li>Por eso el TOE se repite con el nivel de ruido de ERSSTv5. Es la única prueba de sensibilidad del entregable; el reescalado es una decisión de este estudio, con la motivación de Hawkins y Sutton.</li>
+<li>Por eso el TOE se repite con el nivel de variabilidad natural de ERSSTv5. Es la única prueba de sensibilidad del entregable; el reescalado es una decisión de este estudio, con la motivación de Hawkins y Sutton.</li>
 </ul>""",
         basico="""<p>La emergencia ocurre cuando el calentamiento es más grande que la variación natural de un año a otro.</p>
 <p>Si los modelos tienen <b>menos</b> variación natural que el mar real, el calentamiento parece sobresalir <b>antes</b> de lo que lo hará en la realidad; si tienen <b>más</b>, parece sobresalir <b>después</b>.</p>
 <p>Frente al Perú los modelos varían menos de la mitad que el mar real. Por eso también calculamos la emergencia con una variación del tamaño de la observada.</p>""",
         cart=dict(
-            muestra="Por qué el tiempo de emergencia se calcula también con un ruido del tamaño del observado.",
-            leer=["Ruido = variación natural de un año a otro (El Niño, La Niña).",
-                  "Emergencia = el calentamiento supera ese ruido.",
-                  "Si el ruido de los modelos no es el real, el año de emergencia tampoco lo es."],
-            aprendemos="El año de emergencia depende tanto del calentamiento como del ruido; por eso se da en par: con el ruido de los modelos y con el observado.",
-            palabras=[("Ruido", "Variación natural de la temperatura de un año a otro."),
+            muestra="Por qué el tiempo de emergencia se calcula también con una variabilidad natural del tamaño de la observada.",
+            leer=["Variabilidad natural = variación de un año a otro sin cambio climático (El Niño, La Niña).",
+                  "Emergencia = el calentamiento supera esa variabilidad natural.",
+                  "Si la variabilidad natural de los modelos no es el real, el año de emergencia tampoco lo es."],
+            aprendemos="El año de emergencia depende tanto del calentamiento como de la variabilidad natural; por eso se da en par: con la variabilidad natural de los modelos y con la observada.",
+            palabras=[("Variabilidad natural", "Variación de la temperatura de un año a otro sin cambio climático (en la literatura, ruido)."),
                       ("Sensibilidad", "Repetir un cálculo cambiando un supuesto para ver cuánto cambia el resultado.")]),
     ),
     dict(
-        kicker="Método · paso 4", titulo="Ruido observado: V de los modelos reescalada con ERSSTv5", fig=None,
-        formal="""<ul><li><b>Ruido de los modelos</b>, √V(t): residuos del polinomio de los 15 modelos y 3 escenarios, en los 30 años previos a t.</li>
-<li><b>Ruido observado</b>, √V<sub>corr</sub>(t): el mismo V(t), reescalado al nivel de ERSSTv5:</li></ul>
+        kicker="Método · paso 4", titulo="Variabilidad natural observada: V de los modelos reescalada con ERSSTv5", fig=None,
+        formal="""<ul><li><b>Variabilidad natural de los modelos</b>, √V(t): residuos del polinomio de los 15 modelos y 3 escenarios, en los 30 años previos a t.</li>
+<li><b>Variabilidad natural observada</b>, √V<sub>corr</sub>(t): el mismo V(t), reescalado al nivel de ERSSTv5:</li></ul>
 <p class="eq">V<sub>corr</sub>(t) = V(t) · Factor, &nbsp; Factor = V<sub>obs</sub>/V<sub>mod</sub></p>
 <ul><li>V<sub>obs</sub> y V<sub>mod</sub>: varianza de los residuos del mismo polinomio ajustado en 1951–2025 a ERSSTv5 y a los modelos. Mismo periodo en los dos, porque con 75 años el polinomio absorbe más variabilidad que con 148.</li>
 <li>Se reescala, en vez de usar V<sub>obs</sub> directamente, para conservar la evolución de V(t) en el futuro, que las observaciones no tienen. Supone que el error de los modelos es constante en el tiempo.</li>
 <li>Factor = 0.377/0.549 = 0.69 (Niño 3.4) y 0.652/0.315 = 2.07 (Niño 1+2), en °C², TSM anual.</li>
-<li>La señal G no cambia: es la de los modelos en los dos casos. Solo cambia el ruido que debe superar.</li></ul>""",
-        basico="""<p>El <b>ruido</b> es cuánto sube y baja la temperatura de un año a otro por causas naturales. Se puede medir en dos lugares:</p>
+<li>La señal G no cambia: es la de los modelos en los dos casos. Solo cambia la variabilidad natural que debe superar.</li></ul>""",
+        basico="""<p>La <b>variabilidad natural</b> es cuánto sube y baja la temperatura de un año a otro por causas naturales. Se puede medir en dos lugares:</p>
 <ul><li>En los <b>modelos</b>: cuánto varía el mar simulado.</li>
 <li>En las <b>observaciones</b> (ERSSTv5): cuánto varió el mar real desde 1951.</li></ul>
 <p>No coinciden. En el Pacífico central los modelos varían más que el mar real; frente al Perú, menos. Como del futuro no hay observaciones, se toma la variación de los modelos y se <b>multiplica por un factor</b> para que tenga el tamaño de la real: 0.69 en el Pacífico central (la achica) y 2.07 frente al Perú (la agranda).</p>
-<p>Con más ruido, el calentamiento tarda más en sobresalir, y por eso damos dos años.</p>""",
+<p>Con más variabilidad natural, el calentamiento tarda más en sobresalir, y por eso damos dos años.</p>""",
         cart=dict(
-            muestra="De dónde sale cada uno de los dos ruidos y por qué el tiempo de emergencia se da como un par de años.",
-            leer=["En '2021 / 2015', el primer año usa el ruido de los modelos y el segundo, el ruido observado.",
+            muestra="De dónde sale cada uno de las dos estimaciones de la variabilidad natural y por qué el tiempo de emergencia se da como un par de años.",
+            leer=["En '2021 / 2015', el primer año usa la variabilidad natural de los modelos y el segundo, la variabilidad natural observada.",
                   "V_obs y V_mod miden lo mismo (varianza alrededor de la curva suave, 1951–2025), una en ERSSTv5 y otra en los modelos.",
                   "Factor menor que 1 (Niño 3.4): el mar real varía menos que los modelos y la emergencia se adelanta.",
                   "Factor mayor que 1 (Niño 1+2): el mar real varía más y la emergencia se atrasa."],
             aprendemos="La diferencia entre los dos años indica cuánto depende el resultado de que los modelos reproduzcan bien la variación natural.",
-            palabras=[("Ruido de los modelos", "Variación típica de un año a otro en las simulaciones (√V)."),
-                      ("Ruido observado", "Ruido de los modelos ajustado al nivel de ERSSTv5 (√V_corr)."),
+            palabras=[("Variabilidad natural de los modelos", "Variación típica de un año a otro en las simulaciones (√V)."),
+                      ("Variabilidad natural observada", "Variabilidad natural de los modelos ajustado al nivel de ERSSTv5 (√V_corr)."),
                       ("V(t)", "Tamaño de la variación natural de los modelos alrededor del año t (varianza, en °C²)."),
                       ("Factor", "V_obs dividida entre V_mod: 0.69 en Niño 3.4 y 2.07 en Niño 1+2."),
                       ("V_corr (V reescalada)", "V(t) multiplicada por el factor."),
@@ -241,7 +241,7 @@ DIAPOS = [
 <li>Banda del 90 % alrededor de G(t), al estilo de Hawkins y Sutton (2011, Fig. 2).</li>
 <li>Bordes en G ± 1.645·√V/F, G ± 1.645·(√V+√M)/F y G ± 1.645·√T, con F = (√V+√M+√S)/√T (su apéndice).</li>
 <li>V es interanual (como Szabó y Szépszó: "yearly annual and seasonal means"), por eso la banda interna es ancha.</li>
-<li>Punteado: borde de V con ruido observado.</li>
+<li>Punteado: borde de V con variabilidad natural observada.</li>
 </ul>""",
         basico="""<p>La línea blanca es el calentamiento promedio. Las bandas son la duda:</p>
 <ul><li><b>Amarillo</b>: un año puede ser Niño o Niña. Es la banda más grande hasta 2050.</li>
@@ -261,9 +261,9 @@ DIAPOS = [
 <li>Niño 3.4: fV = 91 % (2030), 83 % (2050), 46 % (2090); M nunca supera a V; S supera a M hacia 2092.</li>
 <li>Niño 1+2: fV = 81 %, 65 %, 27 %; M supera a V hacia 2077; S supera a M hacia 2090.</li>
 <li>Primer año: 1990 (V necesita 30 + 10 años desde 1951). Con la ref. 1951–1980, M no parte de cero: los modelos ya difieren en cuánto se calentaron.</li>
-<li>Con el ruido observado cambian los tres porcentajes; M y S conservan su valor en °C². En Niño 1+2, V sigue siendo la mayor fuente hasta 2098.</li>
+<li>Con la variabilidad natural observada cambian los tres porcentajes; M y S conservan su valor en °C². En Niño 1+2, V sigue siendo la mayor fuente hasta 2098.</li>
 </ul>
-<p>Porcentaje con ruido de los modelos / ruido observado:</p>
+<p>Porcentaje con variabilidad natural de los modelos / variabilidad natural observada:</p>
 <table><tr><th></th><th>V</th><th>M</th><th>S</th></tr>
 <tr><td>Niño 3.4, 2030</td><td>91 / 88</td><td>9 / 12</td><td>0.2 / 0.3</td></tr>
 <tr><td>Niño 3.4, 2050</td><td>83 / 77</td><td>15 / 21</td><td>2 / 3</td></tr>
@@ -273,20 +273,20 @@ DIAPOS = [
 <tr><td>Niño 1+2, 2090</td><td>27 / 44</td><td>36 / 27</td><td>37 / 28</td></tr></table>""",
         basico="""<p>Es la misma información que la figura anterior, pero en <b>porcentajes</b> (la altura total siempre es 100 %).</p>
 <p>El amarillo (Niños y Niñas) domina casi todo el siglo en el Pacífico central.</p>
-<p>Frente al Perú, a fin de siglo pesa más la duda de los modelos (azul) y de las emisiones (rojo). Pero con el ruido observado, que es mayor, el amarillo sigue siendo el más grande: 44 % en 2090, en vez de 27 %.</p>""",
+<p>Frente al Perú, a fin de siglo pesa más la duda de los modelos (azul) y de las emisiones (rojo). Pero con la variabilidad natural observada, que es mayor, el amarillo sigue siendo el más grande: 44 % en 2090, en vez de 27 %.</p>""",
         cart=dict(
             muestra="Qué porcentaje de la duda total se debe a cada fuente, año por año.",
             leer=["El eje vertical va de 0 a 100 %. Cada color ocupa su porcentaje.",
                   "Izquierda: Niño 3.4. Derecha: Niño 1+2. Referencia 1951–1980.",
-                  "Línea punteada: dónde estaría el borde del amarillo con el ruido observado."],
+                  "Línea punteada: dónde estaría el borde del amarillo con la variabilidad natural observada."],
             aprendemos="En 2050 los Niños y las Niñas explican el 83 % de la duda en el Pacífico central y el 65 % frente al Perú.",
             palabras=[("Fracción", "Parte del total, en porcentaje.")]),
     ),
     dict(
-        kicker="Resultados · Figura 4", titulo="Relación señal-ruido y tiempo de emergencia", fig="e4_04_cociente_senal_ruido.png",
+        kicker="Resultados · Figura 4", titulo="Relación señal/incertidumbre y tiempo de emergencia", fig="e4_04_cociente_senal_ruido.png",
         formal="""<ul>
 <li>Factor V<sub>obs</sub>/V<sub>mod</sub> = 0.69 en Niño 3.4 y 2.07 en Niño 1+2 (residuos 1951–2025).</li>
-<li>TOE (κ = 1), ref. 1951–1980: Niño 3.4 2021 / 2015; Niño 1+2 2012 / 2021 (ruido de los modelos / ruido observado).</li>
+<li>TOE (κ = 1), ref. 1951–1980: Niño 3.4 2021 / 2015; Niño 1+2 2012 / 2021 (variabilidad natural de los modelos / variabilidad natural observada).</li>
 <li>κ = 2: 2051 / 2041 y 2031 / 2047.</li>
 <li>STN = G/√T supera 1 en 2022 (Niño 3.4) y 2013 (Niño 1+2); se estabiliza en 2.5–3.0.</li>
 </ul>""",
@@ -296,13 +296,13 @@ DIAPOS = [
 <p>Es decir, respecto del clima de 1951–1980 la emergencia ya ocurrió según los modelos. Hay dos años porque los modelos no varían igual que el mar real.</p>""",
         cart=dict(
             muestra="Cuántas veces el calentamiento supera a la variación natural, año por año, y el año en que cruza los umbrales 1 y 2.",
-            leer=["Línea azul: con el ruido de los modelos. Rosa discontinua: con el ruido observado.",
+            leer=["Línea azul: con la variabilidad natural de los modelos. Rosa discontinua: con la variabilidad natural observada.",
                   "Línea gris: usando toda la incertidumbre (también modelos y escenarios).",
-                  "Líneas horizontales: κ = 1 (el calentamiento iguala al ruido) y κ = 2 (lo duplica).",
+                  "Líneas horizontales: κ = 1 (el calentamiento iguala a la variabilidad natural) y κ = 2 (lo duplica).",
                   "Puntos con año: el primer año en que cada línea cruza 1 o 2."],
-            aprendemos="El año de emergencia depende de qué ruido se use. Frente al Perú, los modelos varían menos que el mar real, así que con el ruido observado la emergencia llega más tarde (2021 en vez de 2012).",
+            aprendemos="El año de emergencia depende de qué variabilidad natural se use. Frente al Perú, los modelos varían menos que el mar real, así que con la variabilidad natural observada la emergencia llega más tarde (2021 en vez de 2012).",
             palabras=[("Emergencia", "Cuando el calentamiento supera la variación natural típica de un año."),
-                      ("Ruido observado", "Ruido de los modelos ajustado al nivel de ERSSTv5 (√V_corr).")]),
+                      ("Variabilidad natural observada", "Variabilidad natural de los modelos ajustado al nivel de ERSSTv5 (√V_corr).")]),
     ),
     dict(
         kicker="Resultados · Cuadro 4", titulo="TOE por estación del año", fig=None,
@@ -312,13 +312,13 @@ DIAPOS = [
 <tr><td>MAM</td><td>2021 / 2010</td><td>2015 / 2027</td></tr>
 <tr><td>JJA</td><td>2021 / 2015</td><td>2021 / 2029</td></tr>
 <tr><td>SON</td><td>2041 / 2036</td><td>2019 / 2026</td></tr></table>
-<p class="nota">Ruido de los modelos / ruido observado, ref. 1951–1980. Con κ = 1 los escenarios cambian el TOE en uno o dos años.</p>""",
+<p class="nota">Variabilidad natural de los modelos / variabilidad natural observada, ref. 1951–1980. Con κ = 1 los escenarios cambian el TOE en uno o dos años.</p>""",
         basico="""<p>No todas las estaciones emergen a la vez.</p>
 <p>En el Pacífico central, el <b>verano (DJF)</b> y la <b>primavera (SON)</b> emergen unos 20 años después. El calentamiento es el mismo que en el resto del año, pero en esas estaciones los Niños llegan a su pico y la temperatura varía más.</p>
 <p>Frente al Perú, todas las estaciones emergen entre 2015 y 2029.</p>""",
         cart=dict(
-            muestra="El año de emergencia del promedio anual y de cada estación (trimestre), con los dos tipos de ruido.",
-            leer=["Cada fila es una estación; cada celda da dos años: con el ruido de los modelos y con el ruido observado.",
+            muestra="El año de emergencia del promedio anual y de cada estación (trimestre), con las dos estimaciones de la variabilidad natural.",
+            leer=["Cada fila es una estación; cada celda da dos años: con la variabilidad natural de los modelos y con la variabilidad natural observada.",
                   "Los mismos valores están en el Cuadro de TOE del informe."],
             aprendemos="El verano austral, la estación de los eventos El Niño, es la que más tarda en emerger en el Pacífico central.",
             palabras=[("DJF, MAM, JJA, SON", "Diciembre–febrero (verano), marzo–mayo (otoño), junio–agosto (invierno), septiembre–noviembre (primavera).")]),
@@ -326,10 +326,10 @@ DIAPOS = [
     dict(
         kicker="Resultados · Figura 5", titulo="Mapa del tiempo de emergencia", fig="e4_05_mapas_toe.png",
         formal="""<ul>
-<li>TOE del conjunto (κ = 1, ref. 1951–1980) en cada punto de grilla, con los dos ruidos.</li>
+<li>TOE del conjunto (κ = 1, ref. 1951–1980) en cada punto de grilla, con las dos estimaciones de la variabilidad natural.</li>
 <li>La mitad del océano tropical emerge antes de 2001; en algunos puntos el TOE es 1990, el primer año con V (= 1990 o antes).</li>
 <li>Más tardío en la franja ecuatorial de Niño 3.4 (2013–2029) y frente al norte de Chile (2030–2040): mayor variabilidad interna.</li>
-<li>Costa del Perú: 2011–2016 (modelos) y 2016–2024 (ruido observado).</li>
+<li>Costa del Perú: 2011–2016 (modelos) y 2016–2024 (variabilidad natural observada).</li>
 </ul>""",
         basico="""<p>Cada cuadradito del mapa tiene el color del año en que ese lugar del mar "emerge".</p>
 <p>Los colores <b>azules</b> emergen antes; los <b>rojos</b>, después. Medido desde 1951–1980, casi todo el océano tropical ya emergió.</p>
@@ -338,7 +338,7 @@ DIAPOS = [
             muestra="El año de emergencia en cada punto del océano tropical (30°S–30°N), con un acercamiento a la costa del Perú.",
             leer=["El color indica el año (ver la barra de la derecha): azul, antes; rojo, después. La barra solo abarca los años que aparecen en el mapa.",
                   "Rectángulo negro: Niño 3.4. Rectángulo magenta: Niño 1+2.",
-                  "Arriba: ruido de los modelos. Abajo: ruido observado. Derecha: zoom de la costa del Perú.",
+                  "Arriba: variabilidad natural de los modelos. Abajo: variabilidad natural observada. Derecha: zoom de la costa del Perú.",
                   "Gris: tierra o lugares sin datos en alguno de los modelos."],
             aprendemos="Donde los Niños y las Niñas son más fuertes, el calentamiento tarda más en distinguirse.",
             palabras=[("Punto de grilla", "Cada cuadradito de 2° × 2° en que se divide el mapa.")]),
@@ -377,7 +377,7 @@ DIAPOS = [
             leer=["Modelos: año mediano de detección de los 45 pares (15 modelos × 3 escenarios) y entre paréntesis el rango del 10 al 90 %.",
                   "% en 2025: cuántos de los 45 pares ya detectan la tendencia con los datos hasta hoy.",
                   "ERSSTv5: detección en el mar real con datos de 1951 a 2025; 'no' = todavía no se detecta. p: valor p en 2025 (bajo 0.05 = significativo).",
-                  "TOE: año de emergencia de todos los modelos (ruido de los modelos / ruido observado), para comparar."],
+                  "TOE: año de emergencia de todos los modelos (variabilidad natural de los modelos / variabilidad natural observada), para comparar."],
             aprendemos="Con la referencia 1951–1980 y κ = 1, detectar y emerger ocurren casi a la vez en los modelos. En el mar real, con datos desde 1951, la tendencia del Pacífico central todavía no se distingue de la variación natural; Gopika et al. (2024, Fig. 9a) también encuentran que en ERSST deja de detectarse si la regresión empieza después de 1950.",
             palabras=[("Significativo", "Que no se explica por azar (probabilidad menor al 5 %)."),
                       ("Regresión", "Ajuste de una recta para medir cómo cambia una variable con otra.")]),
@@ -408,16 +408,16 @@ DIAPOS = [
     dict(
         kicker="Resultados · Figura 8", titulo="Cómo se calculan emergencia y detección (como Gopika Fig. 2)", fig="e4_08_ilustracion_toe_tod.png",
         formal="""<ul>
-<li>(a, c) Emergencia con los 15 modelos × 3 escenarios: G(t) del conjunto frente a ±√V(t) del conjunto → TOE 2021 / 2015 (Niño 3.4) y 2012 / 2021 (Niño 1+2), ruido de los modelos / ruido observado. Gris: p5–p95 de los 45 pares.</li>
+<li>(a, c) Emergencia con los 15 modelos × 3 escenarios: G(t) del conjunto frente a ±√V(t) del conjunto → TOE 2021 / 2015 (Niño 3.4) y 2012 / 2021 (Niño 1+2), variabilidad natural de los modelos / variabilidad natural observada. Gris: p5–p95 de los 45 pares.</li>
 <li>(b, d) Detección también con los 45 pares: el ToD es propio de cada serie, se calcula en cada par (regresión en [1951, T], significancia 1 − p) y se resume con la mediana → ToD 2012 (p10–p90: 2001–2027) y 2010 (2002–2022).</li>
 <li>(e) TOE del conjunto y (f) mediana del ToD de los 45 pares, misma escala.</li>
 </ul>""",
-        basico="""<p><b>Izquierda</b>, con todos los modelos: la curva negra (calentamiento promedio) tiene que salir de la banda celeste (ruido de los modelos). Pasa en 2021 en el Pacífico central y en 2012 frente al Perú; con el ruido observado (punteado), en 2015 y 2021.</p>
+        basico="""<p><b>Izquierda</b>, con todos los modelos: la curva negra (calentamiento promedio) tiene que salir de la banda celeste (variabilidad natural de los modelos). Pasa en 2021 en el Pacífico central y en 2012 frente al Perú; con la variabilidad natural observada (punteado), en 2015 y 2021.</p>
 <p><b>Derecha</b>: la línea naranja es la "seguridad estadística". Al principio sube y baja con cada Niño; cuando pasa el 95 % y ya no baja, la tendencia está <b>detectada</b>. Se hace en cada uno de los 45 pares y se toma el año del medio: 2012 en el Pacífico central y 2010 frente al Perú.</p>
 <p>Abajo: lo mismo en mapas. Con κ = 1 y la referencia 1951–1980, detectar y emerger ocurren en la misma época.</p>""",
         cart=dict(
             muestra="Paso a paso, cómo se obtienen el año de emergencia y el año de detección, los dos con todos los modelos.",
-            leer=["Paneles a y c: rango de las temperaturas de los 45 pares (gris), calentamiento promedio (negro), ruido de los modelos (celeste) y ruido observado (punteado). Líneas verticales: emergencia con cada ruido.",
+            leer=["Paneles a y c: rango de las temperaturas de los 45 pares (gris), calentamiento promedio (negro), variabilidad natural de los modelos (celeste) y variabilidad natural observada (punteado). Líneas verticales: emergencia con cada estimación de la variabilidad natural.",
                   "Paneles b y d: curva azul = calentamiento estimado con los datos hasta cada año (mediana de los 45 pares; celeste, su rango); naranja = seguridad estadística (eje derecho, de 0 a 1; mediana y sombra). Línea vertical naranja: detección mediana; sombra gris: rango de los pares (10–90 %).",
                   "Panel e: emergencia de todos los modelos; panel f: detección mediana de los 45 pares. Misma escala de colores.",
                   "El año de cada línea vertical está escrito junto a ella; las leyendas van debajo, una por columna."],
@@ -439,7 +439,7 @@ DIAPOS = [
             muestra="Cuándo se detecta y cuándo emerge el calentamiento en cada uno de los 45 modelos-escenario, en las dos cajas.",
             leer=["Izquierda (naranja): año de detección. Derecha (azul): año de emergencia. Arriba Niño 3.4, abajo Niño 1+2.",
                   "Cada barra = número de modelos-escenario en ese quinquenio; la línea gris es el porcentaje acumulado (eje derecho).",
-                  "Líneas verticales: a la izquierda, la detección en el mar real (datos desde 1951); a la derecha, la emergencia con todos los modelos juntos (con el ruido de los modelos y con el observado)."],
+                  "Líneas verticales: a la izquierda, la detección en el mar real (datos desde 1951); a la derecha, la emergencia con todos los modelos juntos (con la variabilidad natural de los modelos y con la observada)."],
             aprendemos="Cuánto se adelanta la detección depende del umbral de emergencia: con κ = 1 casi nada, con κ = 2 dos o tres décadas.",
             palabras=[("Quinquenio", "Periodo de cinco años."),
                       ("Porcentaje acumulado", "Qué parte de los 45 modelos-escenario ya detectó o ya emergió hasta ese año.")]),
@@ -447,7 +447,7 @@ DIAPOS = [
     dict(
         kicker="Cierre", titulo="Conclusiones", fig=None,
         formal="""<ol>
-<li><b>Fuentes</b>: V domina hasta mediados de siglo (83 % / 65 % en 2050); M crece y supera a V en Niño 1+2 desde 2077 con el ruido de los modelos (con el ruido observado, V sigue siendo la mayor hasta 2098); S pesa después de 2070.</li>
+<li><b>Fuentes</b>: V domina hasta mediados de siglo (83 % / 65 % en 2050); M crece y supera a V en Niño 1+2 desde 2077 con la variabilidad natural de los modelos (con la variabilidad natural observada, V sigue siendo la mayor hasta 2098); S pesa después de 2070.</li>
 <li><b>STN</b>: &gt; 1 en 2022 (Niño 3.4) y 2013 (Niño 1+2); 2.5–3.0 a fin de siglo.</li>
 <li><b>TOE (κ = 1, ref. 1951–1980)</b>: 2021 / 2015 (Niño 3.4) y 2012 / 2021 (Niño 1+2); κ = 2: 2051 / 2041 y 2031 / 2047. DJF y SON emergen unos 20 años después en Niño 3.4.</li>
 <li><b>ToD</b> (desde 1951): 2010–2012 en los modelos, casi a la vez que la emergencia con κ = 1; en ERSSTv5, 2023 en Niño 1+2 y todavía no en Niño 3.4 (p = 0.09).</li>
@@ -471,18 +471,18 @@ DIAPOS = [
         formal="""<p><b>Limitaciones</b></p>
 <ul><li>Un miembro por modelo: V estimada con residuos del polinomio.</li>
 <li>Referencia 1951–1980: el TOE sale antes que con una referencia reciente. ToD desde 1951: menos años que Gopika (1921), detección más tardía.</li>
-<li>Ruido de Niño 1+2 subestimado por los modelos; reescalado constante en el tiempo.</li>
+<li>Variabilidad natural de Niño 1+2 subestimada por los modelos; reescalado constante en el tiempo.</li>
 <li>Calentamiento observado menor que el simulado en el Pacífico oriental.</li>
 <li>Sin prueba de significancia en el TOE (como Szabó y Szépszó); solo TSM.</li></ul>
 <p><b>Recomendaciones</b></p>
-<ul><li>Reportar el TOE como rango entre el ruido de los modelos y el ruido observado, para cada umbral (κ = 1 y κ = 2); en Niño 1+2, dar prioridad al año con ruido observado (2021 con κ = 1), porque los modelos tienen menos de la mitad de la varianza de ERSSTv5 y su TOE (2012) sale demasiado temprano. Indicar siempre la referencia (1951–1980).</li>
+<ul><li>Reportar el TOE como rango entre la variabilidad natural de los modelos y la variabilidad natural observada, para cada umbral (κ = 1 y κ = 2); en Niño 1+2, dar prioridad al año con variabilidad natural observada (2021 con κ = 1), porque los modelos tienen menos de la mitad de la varianza de ERSSTv5 y su TOE (2012) sale demasiado temprano. Indicar siempre la referencia (1951–1980).</li>
 <li>Distinguir detección y emergencia; repetir con grandes conjuntos de miembros.</li></ul>""",
         basico="""<p><b>Qué hay que tener en cuenta</b></p>
 <ul><li>Los modelos no son perfectos frente al Perú: varían menos que el mar real.</li>
 <li>El mar real se calentó menos de lo que dicen los modelos; si sigue así, la emergencia llegaría más tarde.</li></ul>
 <p><b>Qué recomendamos</b></p>
 <ul><li>Comunicar un <b>rango de años</b>, no un año único.</li>
-<li>Frente al Perú, confiar más en el año calculado con el ruido observado (2021) que en el de los modelos (2012), porque los modelos varían muy poco ahí.</li>
+<li>Frente al Perú, confiar más en el año calculado con la variabilidad natural observada (2021) que en el de los modelos (2012), porque los modelos varían muy poco ahí.</li>
 <li>Explicar la diferencia entre "ya se detecta" y "ya emergió".</li></ul>""",
         cart=dict(
             muestra="Qué limita los resultados y qué se recomienda para usarlos.",
@@ -523,12 +523,12 @@ CONTENIDO = [
     # 1 portada
     """<ul class="lista-portada">
 <li>Partición de la incertidumbre: variabilidad interna, modelo y escenario</li>
-<li>Relación señal-ruido y tiempo de emergencia (TOE)</li>
+<li>Relación señal/incertidumbre y tiempo de emergencia (TOE)</li>
 <li>Tiempo de detección (ToD)</li>
 <li>15 modelos CMIP6 · SSP2-4.5, SSP3-7.0, SSP5-8.5 · ERSSTv5</li></ul>""",
     # 2 alcance
     """<ul>
-<li><b>Actividad d)</b>: fuentes de incertidumbre, relación señal-ruido y TOE de la TSM en Niño 3.4 y Niño 1+2.</li>
+<li><b>Actividad d)</b>: fuentes de incertidumbre, relación señal/incertidumbre total y TOE de la TSM en Niño 3.4 y Niño 1+2.</li>
 <li><b>Actividad e)</b>: estudio técnico final (documento aparte).</li>
 <li>TSM anual y por trimestre (DJF, MAM, JJA, SON), en las dos cajas y en mapas de 30°S–30°N.</li>
 <li>Dos métodos elegidos en el E1:
@@ -546,7 +546,7 @@ CONTENIDO = [
 <li><b>X(t)</b>: TSM del año t (°C), de un modelo y un escenario.</li>
 <li><b>T̄</b>: promedio del polinomio en la referencia (1951–1980); es un valor fijo.</li>
 <li><b>ΔT(t)</b>, la <b>señal</b>: cuánto cambió el polinomio respecto de T̄.</li>
-<li><b>ε(t)</b>, el residuo: TSM menos polinomio; es la variabilidad interna (El Niño, La Niña). Su tamaño típico, √V, es el <b>ruido</b>.</li></ul>
+<li><b>ε(t)</b>, el residuo: TSM menos polinomio; es la variabilidad interna (El Niño, La Niña). Su tamaño típico, √V, es la <b>variabilidad natural</b> (en la literatura, ruido).</li></ul>
 <p class="nota">T̄ + ΔT(t) es el polinomio de 4.º grado ajustado a la TSM en 1951–2098. Se aplica a la TSM anual, a cada trimestre y a cada punto de grilla.</p>""",
     # 5 tres fuentes
     """<table><tr><th>Fuente</th><th>Qué mide</th></tr>
@@ -555,22 +555,22 @@ CONTENIDO = [
 <tr><td><b>S</b> · escenario</td><td>Diferencias entre escenarios del promedio de los modelos</td></tr></table>
 <p class="eq">T = V + M + S &nbsp;·&nbsp; STN = G/√T &nbsp;·&nbsp; TOE = primer año con |G|/√V &gt; κ</p>
 <ul><li>κ = 1 (Szabó y Szépszó) y κ = 2 (Hawkins y Sutton 2012).</li>
-<li>El TOE se da con el ruido de los modelos y con el ruido observado.</li></ul>""",
-    # 6a por que un ruido observado
+<li>El TOE se da con la variabilidad natural de los modelos y con la variabilidad natural observada.</li></ul>""",
+    # 6a por que una variabilidad natural observada
     """<ul>
-<li>El TOE compara la señal con el <b>ruido</b> √V de los modelos.</li>
+<li>El TOE compara la señal con la <b>variabilidad natural</b> √V de los modelos.</li>
 <li>El E2 mostró que los modelos no reproducen la variabilidad observada:
 <ul><li><b>Niño 3.4</b>: varían <b>más</b> que el mar real → el TOE se atrasa.</li>
 <li><b>Niño 1+2</b>: varían <b>menos de la mitad</b> → el TOE se adelanta.</li></ul></li>
 <li>Hawkins y Sutton (2012): ¿qué variabilidad usar para el ToE? Donde los modelos varían de más, sale más tarde que con la observada.</li>
-<li>Por eso el TOE se repite con el ruido al nivel de <b>ERSSTv5</b> (única prueba de sensibilidad).</li></ul>""",
-    # 6 ruido observado: V reescalada
+<li>Por eso el TOE se repite con la variabilidad natural al nivel de <b>ERSSTv5</b> (única prueba de sensibilidad).</li></ul>""",
+    # 6 variabilidad natural observada: V reescalada
     """<ul><li><b>V(t)</b>: variabilidad interna de los modelos en el año t; varianza de los residuos ε de los 30 años previos.</li>
 <li><b>V<sub>mod</sub></b> y <b>V<sub>obs</sub></b>: varianza de los residuos en 1951–2025, en los modelos y en ERSSTv5.</li>
 <li><b>Factor</b> = V<sub>obs</sub> / V<sub>mod</sub>: si es menor que 1, los modelos varían más que el mar real; si es mayor que 1, varían menos.</li></ul>
-<p class="eq">V<sub>corr</sub>(t) = V(t) · Factor &nbsp;&nbsp;→&nbsp;&nbsp; Ruido observado = √V<sub>corr</sub>(t)</p>
+<p class="eq">V<sub>corr</sub>(t) = V(t) · Factor &nbsp;&nbsp;→&nbsp;&nbsp; Variabilidad natural observada = √V<sub>corr</sub>(t)</p>
 <p class="nota">Se reescala V(t), en vez de usar V<sub>obs</sub> sola, porque las observaciones no tienen futuro: así se conserva la evolución de V(t). La señal G no cambia. En las figuras siguientes aparece como línea punteada.</p>
-<table><tr><th>TSM anual</th><th>V<sub>obs</sub> / V<sub>mod</sub> (°C²)</th><th>Factor</th><th>Ruido en 2025: √V → √V<sub>corr</sub></th></tr>
+<table><tr><th>TSM anual</th><th>V<sub>obs</sub> / V<sub>mod</sub> (°C²)</th><th>Factor</th><th>Variabilidad natural en 2025: √V → √V<sub>corr</sub></th></tr>
 <tr><td>Niño&nbsp;3.4</td><td>0.38 / 0.55</td><td><b>0.69</b></td><td>0.75 → 0.62 °C (baja)</td></tr>
 <tr><td>Niño&nbsp;1+2</td><td>0.65 / 0.31</td><td><b>2.07</b></td><td>0.55 → 0.79 °C (sube)</td></tr></table>""",
     # 7 definiciones de TOE y ToD
@@ -578,7 +578,7 @@ CONTENIDO = [
 <p class="eq una">TOE = min{t : |G(t)|/√V(t) &gt; κ}</p>
 <ul><li><b>G</b>: calentamiento medio de los 45 pares.</li>
 <li><b>√V</b>: desviación estándar de la variabilidad interna.</li>
-<li>Primer año en que la señal supera κ veces el ruido (κ = 1 o 2).</li></ul></div>
+<li>Primer año en que la señal supera κ veces la variabilidad natural (κ = 1 o 2).</li></ul></div>
 <div><p><b>Detección (ToD)</b></p>
 <p class="eq una">Y(t) = a·W(t) + b + e(t), t = 1951…T<br>ToD = min{T₀ : p(T) &lt; 0.05 ∀ T ≥ T₀}</p>
 <ul><li><b>Y</b>: anomalía de TSM; <b>W</b>: calentamiento tropical.</li>
@@ -606,7 +606,7 @@ CONTENIDO = [
 <li><b>Variabilidad interna</b> (amarillo): la mayor fuente hasta mediados de siglo.</li>
 <li><b>Modelo</b> (azul): crece con el tiempo.</li>
 <li><b>Escenario</b> (rojo): se abre después de 2060.</li>
-<li>Punteado: variabilidad interna con el ruido observado.</li></ul>""",
+<li>Punteado: variabilidad interna con la variabilidad natural observada.</li></ul>""",
     # 8 fig 3
     """<table><tr><th>Variabilidad interna</th><th>2030</th><th>2050</th><th>2090</th></tr>
 <tr><td>Niño 3.4</td><td>91 %</td><td>83 %</td><td>46 %</td></tr>
@@ -614,15 +614,15 @@ CONTENIDO = [
 <ul>
 <li>Niño 3.4: la variabilidad interna domina casi todo el siglo.</li>
 <li>Niño 1+2: el modelo la supera desde 2077 y el escenario supera al modelo desde 2090.</li>
-<li>Con el <b>ruido observado</b> (punteado), en Niño 1+2 la variabilidad interna sigue siendo la mayor fuente: 44 % en 2090, en vez de 27 %.</li></ul>""",
+<li>Con el <b>variabilidad natural observada</b> (punteado), en Niño 1+2 la variabilidad interna sigue siendo la mayor fuente: 44 % en 2090, en vez de 27 %.</li></ul>""",
     # 9 fig 4
     """<table><tr><th>TOE</th><th>Niño 3.4</th><th>Niño 1+2</th></tr>
 <tr><td>κ = 1</td><td><b>2021 / 2015</b></td><td><b>2012 / 2021</b></td></tr>
 <tr><td>κ = 2</td><td>2051 / 2041</td><td>2031 / 2047</td></tr></table>
-<p class="nota">Ruido de los modelos / ruido observado · ref. 1951–1980</p>
+<p class="nota">Variabilidad natural de los modelos / variabilidad natural observada · ref. 1951–1980</p>
 <ul>
-<li><b>Azul</b>: señal dividida por el ruido de los modelos.</li>
-<li><b>Rosa</b>: dividida por el ruido observado (√V<sub>corr</sub>), que es menor en Niño 3.4 y mayor en Niño 1+2.</li>
+<li><b>Azul</b>: señal dividida por la variabilidad natural de los modelos.</li>
+<li><b>Rosa</b>: dividida por la variabilidad natural observada (√V<sub>corr</sub>), que es menor en Niño 3.4 y mayor en Niño 1+2.</li>
 <li><b>Gris</b>: STN, dividida por la incertidumbre total; supera 1 en 2022 (Niño 3.4) y 2013 (Niño 1+2).</li>
 <li><b>Horizontales</b>: κ = 1 y 2; el cruce es el TOE.</li></ul>""",
     # 10 fig 5
@@ -638,8 +638,8 @@ CONTENIDO = [
     """<ul>
 <li>Medido desde 1951–1980, la mitad del océano tropical emerge <b>antes de 2001</b>.</li>
 <li>Más tarde en la franja ecuatorial (2013–2029) y frente al norte de Chile (2030–2040).</li>
-<li>Costa del Perú: <b>2011–2016</b> con el ruido de los modelos; 2016–2024 con el ruido observado.</li>
-<li><b>Ruido observado</b>: √V<sub>corr</sub>, con el factor calculado en cada punto del mapa.</li></ul>""",
+<li>Costa del Perú: <b>2011–2016</b> con la variabilidad natural de los modelos; 2016–2024 con la variabilidad natural observada.</li>
+<li><b>Variabilidad natural observada</b>: √V<sub>corr</sub>, con el factor calculado en cada punto del mapa.</li></ul>""",
     # 12 fig 7
     """<ul>
 <li><b>2050</b>: la variabilidad interna explica cerca del 80 % en la franja ecuatorial.</li>
@@ -688,8 +688,8 @@ CONTENIDO = [
 <li>El calentamiento observado es menor que el simulado.</li>
 <li>Solo TSM.</li></ul></div>
 <div><p><b>Recomendaciones</b></p><ul>
-<li>Dar el TOE como rango, no como un solo año: con los dos ruidos (modelos y observado), para cada umbral (κ = 1 y κ = 2).</li>
-<li>En Niño 1+2, dar prioridad al TOE con ruido observado (2021, no 2012): los modelos varían menos que el mar real.</li>
+<li>Dar el TOE como rango, no como un solo año: con las dos estimaciones de la variabilidad natural (modelos y observado), para cada umbral (κ = 1 y κ = 2).</li>
+<li>En Niño 1+2, dar prioridad al TOE con variabilidad natural observada (2021, no 2012): los modelos varían menos que el mar real.</li>
 <li>Distinguir detección de emergencia.</li>
 <li>Repetir el análisis con grandes conjuntos de miembros.</li></ul></div></div>""",
     # actividad e
@@ -820,7 +820,7 @@ def presentacion():
     cuerpo = "\n".join(diapositiva(n + 1, d, t) for n, (d, t) in enumerate(zip(DIAPOS, CONTENIDO)))
     return f"""<!doctype html>
 <html lang="es"><head><meta charset="utf-8">
-<title>Entregable 4 — Incertidumbre, señal-ruido y tiempo de emergencia</title>
+<title>Entregable 4 — Incertidumbre, señal y tiempo de emergencia</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>{CSS_DECK}</style></head>
 <body><div class="progress"></div>

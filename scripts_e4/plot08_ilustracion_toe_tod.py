@@ -68,13 +68,13 @@ def main():
         ax.fill_between(x.anio, np.nanpercentile(an, 5, axis=1), np.nanpercentile(an, 95, axis=1),
                         color="0.82", lw=0, label="anomalía anual, 45 pares (5–95 %)")
         ax.fill_between(p.anio, -ruido, ruido, color="#9ecae1", alpha=0.8, lw=0,
-                        label="±√V, ruido de los modelos")
+                        label="±√V, variabilidad natural de los modelos")
         for sg in (1, -1):
             ax.plot(p.anio, sg * ruido_o, color="#CC79A7", ls=":", lw=1.3,
-                    label="±√V$_{corr}$, ruido observado" if sg == 1 else None)
+                    label="±√V$_{corr}$, variabilidad natural observada" if sg == 1 else None)
         ax.plot(p.anio, p.G, color="k", lw=1.8, label="señal G del conjunto")
-        ax.axvline(toe_m, color="#0072B2", lw=1.5, label="TOE, ruido de los modelos")
-        ax.axvline(toe_o, color="#CC79A7", lw=1.5, ls="--", label="TOE, ruido observado")
+        ax.axvline(toe_m, color="#0072B2", lw=1.5, label="TOE, variabilidad natural de los modelos")
+        ax.axvline(toe_o, color="#CC79A7", lw=1.5, ls="--", label="TOE, variabilidad natural observada")
         anotar_anio(ax, toe_m, "#0072B2", toe_m >= toe_o)
         anotar_anio(ax, toe_o, "#CC79A7", toe_o > toe_m)
         ax.axhline(0, color="0.6", lw=0.5)
@@ -147,7 +147,7 @@ def main():
     # misma escala en los dos mapas, para compararlos directamente
     # escala ajustada a los anios presentes (robusta), comun a los dos mapas
     niv = niveles_robustos([toe, tdd])
-    for ax, da, tit, k in ((am[0], toe, f"TOE del conjunto (κ = {KAPPA}, ruido de los modelos)", 4),
+    for ax, da, tit, k in ((am[0], toe, f"TOE del conjunto (κ = {KAPPA})", 4),
                            (am[1], tdd, "ToD, mediana de 45 pares", 5)):
         da = da.where(oceano())
         im = mapa_anio(ax, da, niv, tit, letra=LETRAS[k])

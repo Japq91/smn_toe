@@ -129,7 +129,7 @@ def figura(decadal=False, nombre="02_pluma_incertidumbre"):
     hnd += [Patch(color=COL_HIST, label=f"Ajustes 1951-{INI_ESC} (5-95 %)"),
             Line2D([], [], color="w", lw=1.6, label="Media del conjunto",
                    path_effects=[pe.Stroke(linewidth=3, foreground="0.3"), pe.Normal()]),
-            Line2D([], [], color="k", ls=":", lw=1.1, label="Variabilidad interna con ruido observado"),
+            Line2D([], [], color="k", ls=":", lw=1.1, label="Variabilidad interna al nivel observado"),
             Line2D([], [], color="k", lw=1.0, label="ERSSTv5")]
     if decadal:
         hnd[-1] = Line2D([], [], color="k", lw=1.6, label="ERSSTv5, media de 10 años")

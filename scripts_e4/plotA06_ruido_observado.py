@@ -49,7 +49,7 @@ def main():
     sf[1].legend(handles=[Patch(color=COL_RUIDO["obs"], alpha=0.6, label="conjunto de 15 modelos"),
                           Line2D([], [], marker="o", ls="", color="k", ms=3, label="cada modelo")],
                  loc="outside lower center", ncol=2, frameon=False, fontsize=8)
-    fig.suptitle("Factor del ruido observado: varianza de ERSSTv5 / varianza de los modelos (residuos, 1951-2025)")
+    fig.suptitle("Factor de la variabilidad natural observada: varianza de ERSSTv5 / varianza de los modelos (residuos, 1951-2025)")
     guardar(fig, "A06_ruido_observado")
 
 

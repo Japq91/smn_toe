@@ -25,8 +25,8 @@ def main():
         if True:
             ax = axs[j]
             d = ens(particion(), referencia=ref, variable=var, estacion="anual").dropna(subset=["V"])
-            ax.plot(d.anio, d.GV, color=COL_RUIDO["modelos"], lw=1.6, label="|G|/√V, ruido de los modelos (residuos de los 15 modelos)")
-            ax.plot(d.anio, d.GV_corr, color=COL_RUIDO["obs"], lw=1.6, ls="--", label=r"|G|/√V$_{corr}$, ruido observado (V · V$_{obs}$/V$_{mod}$)")
+            ax.plot(d.anio, d.GV, color=COL_RUIDO["modelos"], lw=1.6, label="|G|/√V, variabilidad natural de los modelos (residuos de los 15 modelos)")
+            ax.plot(d.anio, d.GV_corr, color=COL_RUIDO["obs"], lw=1.6, ls="--", label=r"|G|/√V$_{corr}$, variabilidad natural observada (V · V$_{obs}$/V$_{mod}$)")
             ax.plot(d.anio, d.STN.abs(), color="0.5", lw=1.0, label="STN = |G|/√T, incertidumbre total (V + M + S)")
             for k, ls in zip(KAPPAS, (":", "-.")):
                 ax.axhline(k, color="k", lw=0.7, ls=ls)
@@ -36,18 +36,18 @@ def main():
                     marcar_toe(ax, t, k, COL_RUIDO[ruido], abajo=ruido == "modelos")
             ax.set_xlim(d.anio.min(), FIN)
             if j == 0:
-                ax.set_ylabel("Señal / ruido")
+                ax.set_ylabel("Señal / variabilidad natural")
             ax.set_xlabel("Año")
             p0.titulo_panel(ax, LETRAS[j], f"{NOM_VAR[var]}, {NOM_REF[ref]}")
     axs[0].set_ylim(0, None)   # al final: el maximo es el de los dos paneles
     h, l = axs[0].get_legend_handles_labels()
     h += [Line2D([], [], color="k", lw=0.7, ls=":"), Line2D([], [], color="k", lw=0.7, ls="-."),
           tuple(Line2D([], [], color=COL_RUIDO[r], marker="o", ms=6, mec="k", mew=0.5, ls="") for r in RUIDOS)]
-    l += ["κ = 1: la señal iguala al ruido", "κ = 2: la señal duplica al ruido",
+    l += ["κ = 1: la señal iguala a la variabilidad natural", "κ = 2: la señal la duplica",
           "TOE: primer año en que la línea de ese color supera κ"]
     fig.legend(h, l, loc="outside lower center", ncol=2, frameon=False, fontsize=8,
                handler_map={tuple: HandlerTuple(ndivide=None)})
-    fig.suptitle("Cociente señal/ruido de la TSM anual y TOE (punto: primer año sobre κ)")
+    fig.suptitle("Cociente señal/variabilidad natural de la TSM anual y TOE (punto: primer año sobre κ)")
     guardar(fig, "04_cociente_senal_ruido")
 
 

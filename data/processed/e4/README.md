@@ -45,7 +45,7 @@ hasta 1989 (30 años de ventana + 10 de media móvil, como uncert_cmip).
 - `fV`, `fM`, `fS`: fracciones de T.
 - `STN` = G/√T.
 - `GV` = |G|/√V.
-- `V_corr`, `GV_corr`: con el ruido reescalado a ERSSTv5.
+- `V_corr`, `GV_corr`: con la variabilidad natural reescalado a ERSSTv5.
 
 ## `senal_escenarios.csv` (r03)
 
@@ -103,8 +103,8 @@ Por métrica (`sigma3m_pct`, `n_eventos`, `n_fuerte_mas`), serie (caja o
 - `resumen_toe_modelos.csv` y `resumen_tod.csv`: mediana, p10 y p90
   entre modelos. "No emerge" cuenta como posterior a 2098; las columnas
   `*_txt` dicen ">2098". Incluyen `n_emerge` y `n_ya_2025`.
-- `contraste_metodos.csv`: TOE M1 (κ = 1, referencia principal, ruido de
-  los modelos) frente a ToD, por modelo y escenario.
+- `contraste_metodos.csv`: TOE M1 (κ = 1, referencia 1951-1980, variabilidad
+  natural de los modelos) frente a ToD, por modelo y escenario.
 - `hipotesis_nino12_nino34.csv`: diferencia pareada TOE(Niño 1+2) −
   TOE(Niño 3.4) por modelo y escenario, con conteo y Wilcoxon. Hipótesis
   de E1: Niño 1+2 emerge más tarde.

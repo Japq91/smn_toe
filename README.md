@@ -9,10 +9,10 @@ Código del servicio de asistencia en investigación para SENAMHI sobre la influ
 | E1 | Descarga, homogeneización (grilla, calendario, unidades, máscara) y control de calidad de los modelos CMIP6 y de ERSSTv5 | `run.sh`, `scripts/` | `e1_informe/` | Completo |
 | E2 | Evaluación histórica de los 40 modelos (estado medio, ciclo anual, variabilidad, índices ONI/RONI/ICEN, eventos cálidos) y selección de los que mejor representan el ENOS | `rune2.sh`, `rune2plot.sh`, `scripts_e2/` | `e2_informe/` | Completo |
 | E3 | Proyecciones de la TSM y del ENOS en Niño 3.4 y Niño 1+2 bajo SSP2-4.5, SSP3-7.0 y SSP5-8.5: estado medio, ciclo anual, variabilidad y eventos cálidos (ONI, RONI, ICEN) | `rune3.sh`, `scripts_e3/` | `e3_informe/` | Completo |
-| E4 | Partición de la incertidumbre (V, M, S), relación señal-ruido, TOE (Szabó) y ToD (Gopika) en Niño 3.4 y Niño 1+2, anual y por trimestre; inventario de productos del estudio final | `rune4.sh`, `rune4plot.sh`, `scripts_e4/` | `e4_informe/` | Completo |
+| E4 | Partición de la incertidumbre (V, M, S), relación señal/incertidumbre total, TOE (Szabó) y ToD (Gopika) en Niño 3.4 y Niño 1+2, anual y por trimestre; inventario de productos del estudio final | `rune4.sh`, `rune4plot.sh`, `scripts_e4/` | `e4_informe/` | Completo |
 | Estudio final | Actividad e) del TdR: integra E1–E4 en dos documentos, `estudio_final.tex` (respuesta al TdR) y `documento_tecnico.tex` (código, datos y lógica del *pipeline*) | todos los anteriores | `eF_informe/` | Completo |
 
-El E2 solo lee lo que deja el E1 (`data/processed/masked/`): hay que correr primero `./run.sh`. Las secciones de Instalación a "Informe" describen el E1; los demás entregables tienen su propia sección: [Entregable 2](#entregable-2--evaluación-histórica-y-selección-de-modelos), [Entregable 3](#entregable-3--proyecciones-futuras-de-la-tsm-y-del-enos) y [Entregable 4 y estudio final](#entregable-4--incertidumbre-señal-ruido-y-tiempo-de-emergencia).
+El E2 solo lee lo que deja el E1 (`data/processed/masked/`): hay que correr primero `./run.sh`. Las secciones de Instalación a "Informe" describen el E1; los demás entregables tienen su propia sección: [Entregable 2](#entregable-2--evaluación-histórica-y-selección-de-modelos), [Entregable 3](#entregable-3--proyecciones-futuras-de-la-tsm-y-del-enos) y [Entregable 4 y estudio final](#entregable-4--fuentes-de-incertidumbre-señal-y-tiempo-de-emergencia).
 
 Con los datos ya generados, `bash prueba_rapida.sh` comprueba en unos 10 minutos que todo corre: revisa la sintaxis de los scripts, repite pasos cortos de cada entregable verificando que los resultados no cambien, dibuja algunas figuras y compila los informes.
 
@@ -286,9 +286,9 @@ e3_informe/info/e3_ppt.html        # presentación (HTML autocontenido)
 e3_informe/info/gen_e3_ppt.py      # la regenera desde figures/e3/ y resumen_multimodelo
 ```
 
-## Entregable 4 — Incertidumbre, señal-ruido y tiempo de emergencia
+## Entregable 4 — Fuentes de incertidumbre, señal y tiempo de emergencia
 
-Actividades d) y e) del TdR. Con los 15 modelos del E2 y los tres escenarios (45 pares modelo-escenario) se separa la incertidumbre de la TSM proyectada en Niño 3.4 y Niño 1+2 en variabilidad interna, modelo y escenario, y se calculan la relación señal-ruido y el tiempo de emergencia (TOE) según Szabó y Szépszó (2016), con κ = 1 y 2 y referencia 1951–1980. Como complemento se calcula el tiempo de detección (ToD) de Gopika et al. (2024), con la regresión desde 1951. Todo se hace para la TSM anual y por trimestre, en las dos cajas y en cada punto de grilla de 30°S–30°N. El TOE se da siempre como par "ruido de los modelos / ruido observado": el ruido observado reescala la varianza interna de los modelos al nivel de ERSSTv5, porque los modelos sobrestiman la variabilidad de Niño 3.4 y subestiman la de Niño 1+2.
+Actividades d) y e) del TdR. Con los 15 modelos del E2 y los tres escenarios (45 pares modelo-escenario) se separa la incertidumbre de la TSM proyectada en Niño 3.4 y Niño 1+2 en variabilidad interna, modelo y escenario, y se calculan la relación señal/incertidumbre total y el tiempo de emergencia (TOE) según Szabó y Szépszó (2016), con κ = 1 y 2 y referencia 1951–1980. Como complemento se calcula el tiempo de detección (ToD) de Gopika et al. (2024), con la regresión desde 1951. Todo se hace para la TSM anual y por trimestre, en las dos cajas y en cada punto de grilla de 30°S–30°N. El TOE se da siempre como par "variabilidad natural de los modelos / variabilidad natural observada": la variabilidad natural observada reescala la varianza interna de los modelos al nivel de ERSSTv5, porque los modelos sobrestiman la variabilidad de Niño 3.4 y subestiman la de Niño 1+2.
 
 ### Ejecución
 
@@ -302,12 +302,12 @@ bash rune4plot.sh [desde] [hasta]   # figuras: scripts_e4/plot<código>_<nombre>
 | r00 | Prueba las funciones con series sintéticas de respuesta conocida; si falla, se detiene | (registro) |
 | r01 | Series anuales y trimestrales de modelos y ERSSTv5 (cajas, 30°S–30°N y TSM relativa) | `series_estacionales_1850-2100.nc` |
 | r02 | Polinomio de 4.º grado (señal), residuo y ΔT respecto de 1951–1980 | `senal_residuo_1951-2098.nc` |
-| r03 | V, M, S, T, G, fracciones, STN y ruido observado | `particion.csv`, `ruido_obs.csv` |
+| r03 | V, M, S, T, G, fracciones, STN y variabilidad natural observada | `particion.csv`, `ruido_obs.csv` |
 | r04 | TOE del conjunto, por escenario y por modelo | `toe_conjunto.csv`, `toe_por_modelo.csv` |
 | r05 | ToD de modelos y ERSSTv5 (regresión desde 1951) | `tod.csv`, `tod_pvalores.nc` |
 | r06 | Variabilidad interna frente a la dispersión entre modelos del E3 | `ruido_enso.csv` |
 | r07 | Tablas resumen, contraste TOE–ToD, hipótesis Niño 1+2 frente a Niño 3.4 | `resumen_*.csv`, `hipotesis_nino12_nino34.csv` |
-| r08, r08b | Mapas del TOE, del ToD, de la señal y del ruido por punto de grilla | `mapas_toe_tod.nc`, `mapas_senal_ruido.nc` |
+| r08, r08b | Mapas del TOE, del ToD, de la señal y de la variabilidad natural por punto de grilla | `mapas_toe_tod.nc`, `mapas_senal_ruido.nc` |
 | r09 | Exporta la TSM al formato de `uncert_cmip` (verificación cruzada) | `uncert_cmip/` |
 | r10 | Inventario con SHA-256 de los productos de E1–E4 | `inventario_productos.csv` |
 

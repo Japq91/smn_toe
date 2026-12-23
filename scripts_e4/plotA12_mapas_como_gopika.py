@@ -57,7 +57,7 @@ def main():
     achurar(a, td)
     barra(fig, im, a, niv, "Año")
     a = axs[0, 1]
-    im = mapa_anio(a, anios["toe"], niv, "Año de emergencia (κ = 1), ruido de los modelos, mediana", letra=LETRAS[1])
+    im = mapa_anio(a, anios["toe"], niv, "Año de emergencia (κ = 1), variabilidad de los modelos, mediana", letra=LETRAS[1])
     marcar_no(a, anios["toe"])
     achurar(a, te.sel(ruido="modelos"))
     barra(fig, im, a, niv, "Año")
@@ -65,7 +65,7 @@ def main():
     a = axs[1, 0]
     cm, norm = p0.discreta("turbo", NIV_RUIDO)
     im = p0.mapa(a, sr.ruido.sel(anio_ruido=c4.OBS_FIN).where(oceano()).sel(lon=slice(*LON)), cm, norm,
-                 f"Ruido √V del conjunto en {c4.OBS_FIN}", letra=LETRAS[2])
+                 f"Variabilidad natural √V del conjunto en {c4.OBS_FIN}", letra=LETRAS[2])
     ejes_geo(a)
     barra(fig, im, a, NIV_RUIDO, "°C", extend="max")
     a = axs[1, 1]
@@ -80,7 +80,7 @@ def main():
     marcar_no(a, anios["tod_obs"])
     barra(fig, im, a, niv, "Año")
     a = axs[2, 1]
-    im = mapa_anio(a, anios["toe_obs"], niv, "Año de emergencia (κ = 1), ruido observado, mediana", letra=LETRAS[5])
+    im = mapa_anio(a, anios["toe_obs"], niv, "Año de emergencia (κ = 1), variabilidad observada, mediana", letra=LETRAS[5])
     marcar_no(a, anios["toe_obs"])
     achurar(a, te.sel(ruido="obs"))
     barra(fig, im, a, niv, "Año")

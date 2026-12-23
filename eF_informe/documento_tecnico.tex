@@ -164,7 +164,7 @@ Cada carpeta de scripts tiene un \archivo{README.md} con sus decisiones y su lis
 \label{sec:cadena}
 % ============================================================
 
-El Cuadro~\ref{tab:cadena} resume cómo fluye la información. La TSM cruda de cada modelo entra una vez, en E1, y desde ahí cada entregable agrega una capa: E2 decide qué modelos usar, E3 qué cambia en el futuro y E4 cuánto de ese cambio es señal frente a ruido.
+El Cuadro~\ref{tab:cadena} resume cómo fluye la información. La TSM cruda de cada modelo entra una vez, en E1, y desde ahí cada entregable agrega una capa: E2 decide qué modelos usar, E3 qué cambia en el futuro y E4 cuánto de ese cambio es señal frente a la variabilidad natural.
 
 \begin{table}[htbp]
 \caption{Cadena de datos entre entregables.}
@@ -281,7 +281,7 @@ q11 & Curvas y mapas multimodelo para las figuras & \archivo{ens_*.csv}, \archiv
 \end{table}
 
 % ============================================================
-\section{Entregable~4: incertidumbre, señal-ruido y TOE}
+\section{Entregable~4: incertidumbre, señal y TOE}
 \label{sec:e4}
 % ============================================================
 
@@ -299,20 +299,20 @@ q11 & Curvas y mapas multimodelo para las figuras & \archivo{ens_*.csv}, \archiv
 r00 & Prueba las funciones con series sintéticas de respuesta conocida; si falla, corta & (registro) \\
 r01 & Series anuales y trimestrales de modelos y ERSSTv5, incluida la banda 30°S--30°N & \archivo{series_estacionales_1850-2100.nc} \\
 r02 & Polinomio de 4.º grado (señal), residuo y $\Delta T$ respecto de 1951--1980 & \archivo{senal_residuo_1951-2098.nc} \\
-r03 & $V$, $M$, $S$, $T$, $G$, fracciones, STN; ruido observado & \archivo{particion.csv}, \archivo{ruido_obs.csv}, \archivo{ruido_modelos.nc} \\
+r03 & $V$, $M$, $S$, $T$, $G$, fracciones, STN; variabilidad natural observada & \archivo{particion.csv}, \archivo{ruido_obs.csv}, \archivo{ruido_modelos.nc} \\
 r04 & TOE del conjunto, por escenario y por modelo & \archivo{toe_conjunto.csv}, \archivo{toe_por_modelo.csv} \\
 r05 & ToD de modelos y ERSSTv5, regresión desde 1951 & \archivo{tod.csv}, \archivo{tod_pvalores.nc} \\
 r06 & Variabilidad interna frente a dispersión entre modelos de los cambios de E3 & \archivo{ruido_enso.csv} \\
 r07 & Tablas resumen, contraste TOE--ToD, hipótesis Niño~1+2 frente a Niño~3.4 & \archivo{resumen_*.csv}, \archivo{hipotesis_nino12_nino34.csv} \\
 r08 & TOE y ToD por punto de grilla (unos 55 minutos) & \archivo{mapas_toe_tod.nc} \\
-r08b & Señal y ruido por punto de grilla (controles del TOE) & \archivo{mapas_senal_ruido.nc} \\
+r08b & Señal y variabilidad natural por punto de grilla (controles del TOE) & \archivo{mapas_senal_ruido.nc} \\
 r09 & Exporta la TSM al formato de entrada de \archivo{uncert_cmip} & \archivo{uncert_cmip/<tri>/*.nc} \\
 r10 & Inventario con SHA-256 de E1--E4; con \texttt{--paquete}, el \texttt{.tar.gz} & \archivo{inventario_productos.csv} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\noindent\textbf{Lógica del cálculo.} r02 ajusta a cada serie (modelo, escenario, caja, estación) un polinomio de 4.º grado en 1951--2098: el polinomio es la señal y los residuos dan el ruido ($\sqrt{V}$). r03 calcula $V(t)$ como la varianza de los residuos de los 45 pares modelo-escenario en $[t-30, t-1]$, suavizada con una media móvil de 10 años hacia atrás; $M(t)$ como la media sobre escenarios de la varianza entre modelos de $\Delta T$; $S(t)$ como la varianza entre escenarios de la media multimodelo; y reescala $V$ por el factor $V_{\mathrm{obs}}/V_{\mathrm{mod}}$ (residuos de ERSSTv5 y de los modelos en 1951--2025) para obtener $V_{\mathrm{corr}}$ y el ruido observado, $\sqrt{V_{\mathrm{corr}}}$. r04 busca el primer año con $|G|/\sqrt{V} > \kappa$. r05, independiente de r02--r04, regresa la TSM sobre el índice de calentamiento tropical en $[1951, T]$ y busca el año desde el cual la pendiente es significativa hasta el final. r08 repite r02--r05 en cada punto de grilla con versiones vectorizadas de las mismas funciones (\archivo{common_e4.varianza_interna_acumulada}, \archivo{common_e4.tod_campo}).
+\noindent\textbf{Lógica del cálculo.} r02 ajusta a cada serie (modelo, escenario, caja, estación) un polinomio de 4.º grado en 1951--2098: el polinomio es la señal y los residuos dan la variabilidad natural ($\sqrt{V}$). r03 calcula $V(t)$ como la varianza de los residuos de los 45 pares modelo-escenario en $[t-30, t-1]$, suavizada con una media móvil de 10 años hacia atrás; $M(t)$ como la media sobre escenarios de la varianza entre modelos de $\Delta T$; $S(t)$ como la varianza entre escenarios de la media multimodelo; y reescala $V$ por el factor $V_{\mathrm{obs}}/V_{\mathrm{mod}}$ (residuos de ERSSTv5 y de los modelos en 1951--2025) para obtener $V_{\mathrm{corr}}$ y la variabilidad natural observada, $\sqrt{V_{\mathrm{corr}}}$. r04 busca el primer año con $|G|/\sqrt{V} > \kappa$. r05, independiente de r02--r04, regresa la TSM sobre el índice de calentamiento tropical en $[1951, T]$ y busca el año desde el cual la pendiente es significativa hasta el final. r08 repite r02--r05 en cada punto de grilla con versiones vectorizadas de las mismas funciones (\archivo{common_e4.varianza_interna_acumulada}, \archivo{common_e4.tod_campo}).
 
 % ============================================================
 \section{Figuras}
@@ -349,8 +349,8 @@ E4 & \archivo{e4/} & 246 & 0.4\,GB & Señal y residuo, partición, TOE, ToD, map
 
 \noindent\textbf{Archivos principales del Entregable~4.}
 \begin{itemize}[nosep]
-\item \archivo{particion.csv}: por referencia, caja, estación y año, $G$, $V$, $M$, $S$, $T$, fracciones, STN, $|G|/\sqrt{V}$ y su versión con ruido observado.
-\item \archivo{toe_conjunto.csv} y \archivo{resumen_toe_rango.csv}: el TOE oficial, como par ruido de los modelos / ruido observado.
+\item \archivo{particion.csv}: por referencia, caja, estación y año, $G$, $V$, $M$, $S$, $T$, fracciones, STN, $|G|/\sqrt{V}$ y su versión con variabilidad natural observada.
+\item \archivo{toe_conjunto.csv} y \archivo{resumen_toe_rango.csv}: el TOE oficial, como par variabilidad natural de los modelos / variabilidad natural observada.
 \item \archivo{tod.csv}: ToD de cada par modelo-escenario y de ERSSTv5.
 \item \archivo{mapas_toe_tod.nc}: TOE, ToD y fracciones por punto de grilla, con \texttt{n\_modelos} (cuántos modelos tienen océano en cada punto).
 \end{itemize}
@@ -384,7 +384,7 @@ Señal & Polinomio de 4.º grado & \citet[Ec.~12.1]{szabo2016} \\
 Ventana de $V$ & $[t-30, t-1]$ + media móvil de 10 años hacia atrás & \citet{szabo2016}; convención de \archivo{uncert_cmip} \\
 Varianzas & Poblacionales (ddof~$=0$) & Como \citet{hawkins2009} \\
 TOE & Primer año con $|G|/\sqrt{V} > \kappa$; $\kappa = 1, 2$ & \citet[Ec.~12.9]{szabo2016}; $\kappa = 2$ de \citet{hawkins2012} \\
-Ruido observado & $\sqrt{V_{\mathrm{corr}}}$, con $V_{\mathrm{corr}} = V \cdot V_{\mathrm{obs}}/V_{\mathrm{mod}}$; residuos 1951--2025 & Única sensibilidad; motivación de \citet{hawkins2012} \\
+Variabilidad natural observada & $\sqrt{V_{\mathrm{corr}}}$, con $V_{\mathrm{corr}} = V \cdot V_{\mathrm{obs}}/V_{\mathrm{mod}}$; residuos 1951--2025 & Única sensibilidad; motivación de \citet{hawkins2012} \\
 ToD: regresión & $[1951, T]$ en modelos y ERSSTv5; $W$ = TSM 30°S--30°N, base 1901--1950 & \citet{gopika2024} usan $[1921, T]$; aquí el mismo periodo del TOE; base acortada al periodo común \\
 ToD: $n_{\mathrm{ef}}$ & Producto de autocorrelaciones residuo $\times$ $W$ & \citet{bretherton1999}; r00: 4--7\,\% de falsas detecciones frente a 6--12\,\% \\
 ToD: dirección & Una cola (TSM), dos colas (TSM relativa) & Fijada de antemano \\
@@ -399,7 +399,7 @@ Mapas E4 & Solo puntos con océano en los 15 modelos & r08; 3759 de 4231 puntos 
 
 \begin{itemize}
 \item \textbf{Control de calidad de los datos} (E1, paso~06): rango físico y cobertura temporal de cada archivo; \archivo{qc_report.csv}.
-\item \textbf{Pruebas de los métodos con series sintéticas} (E4, r00): series con señal y ruido conocidos comprueban que la partición recupera las varianzas, que el TOE cae en el año calculado analíticamente, que los trimestres y el ajuste son exactos, y que la tasa de falsas detecciones del ToD con ruido puro no supera el doble del 5\,\% nominal (7\,\% con el $n_{\mathrm{ef}}$ adoptado). Si alguna falla, \archivo{rune4.sh} se detiene.
+\item \textbf{Pruebas de los métodos con series sintéticas} (E4, r00): series con señal y variabilidad natural conocidas comprueban que la partición recupera las varianzas, que el TOE cae en el año calculado analíticamente, que los trimestres y el ajuste son exactos, y que la tasa de falsas detecciones del ToD con series aleatorias sin tendencia no supera el doble del 5\,\% nominal (4--7\,\% con el $n_{\mathrm{ef}}$ adoptado). Si alguna falla, \archivo{rune4.sh} se detiene.
 \item \textbf{Verificación contra \archivo{uncert_cmip}} (E4, r09): con los mismos datos, la implementación de referencia del equipo y \archivo{common_e4} dan los mismos $V$, $M$, $S$ y $G/\sqrt{V}$ (diferencias relativas de $10^{-5}$) y el mismo año del TOE en 4229 de 4231 puntos; los dos restantes son empates en el umbral.
 \item \textbf{Comprobación con la cronología oficial} (E2): el ICEN calculado desde la grilla reproduce las fechas de 20 de los 21 Niños costeros de 1950--2014 del ENFEN.
 \item \textbf{Periodo común} (E4): \archivo{common_e4.verificar_comun} detiene r02 y r05 si algún modelo no tiene todos los años de 1901--2098.

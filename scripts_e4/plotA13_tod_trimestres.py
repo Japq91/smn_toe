@@ -23,8 +23,8 @@ from plot00_comun_e4 import *  # noqa: F401,F403  (config, cargas y funciones de
 
 MARC_OBS = {"tod": ("*", "ERSSTv5")}
 COL_CAJA = "#56B4E9"
-TOE_ESTILO = {"modelos": dict(color="#0072B2", ls="--", label="TOE del conjunto, ruido de los modelos"),
-              "obs": dict(color="#CC79A7", ls=":", label="TOE del conjunto, ruido observado")}
+TOE_ESTILO = {"modelos": dict(color="#0072B2", ls="--", label="TOE del conjunto, variabilidad natural de los modelos"),
+              "obs": dict(color="#CC79A7", ls=":", label="TOE del conjunto, variabilidad natural observada")}
 
 
 def main():

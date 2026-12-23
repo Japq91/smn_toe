@@ -65,7 +65,7 @@ def main():
         histograma(ax, e, COL_TOE, izquierda=False)
         for r, ls in zip(RUIDOS, ("-", "--")):
             v = toe_valor(REF, var, "anual", r, 1)
-            ax.axvline(v, color="k", ls=ls, lw=1.4, label=f"TOE del conjunto, {NOM_RUIDO[r]}: {txt_anio(v)}")
+            ax.axvline(v, color="k", ls=ls, lw=1.4, label=f"TOE del conjunto, {NOM_RUIDO_CORTO[r]}: {txt_anio(v)}")
         ax.legend(loc="upper left", fontsize=7, framealpha=0.9, edgecolor="none")
         p0.titulo_panel(ax, LETRAS[2 * i + 1], f"Emergencia por modelo (κ = 1), {NOM_VAR[var]}")
     for ax in axs[1]:

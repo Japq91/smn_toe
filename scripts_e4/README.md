@@ -2,7 +2,7 @@
 
 Código del Entregable 4 (actividades d y e del TdR): partición de la
 incertidumbre de la TSM proyectada en Niño 3.4 y Niño 1+2 (variabilidad
-interna, modelos y escenarios), relación señal-ruido, tiempo de
+interna, modelos y escenarios), relación señal/incertidumbre total, tiempo de
 emergencia (TOE) y tiempo de detección (ToD), más el inventario de las
 bases de datos del estudio final. El cálculo está en `rXX_*.py`
 (`./rune4.sh`). Las figuras irán en scripts `plot<código>_<nombre>.py`
@@ -27,7 +27,7 @@ Salida: solo `data/processed/e4/` (ver su README).
   2012; mismo procedimiento que Bruno Ramírez 2023 en Sudamérica):
   polinomio de 4.º orden por modelo, escenario, variable y estación
   (1951–2098, el periodo de Szabó recortado al común de los 15 modelos). El ajuste es la señal y el residuo
-  es el ruido.
+  es la variabilidad natural.
   - V(t): varianza de los residuos de todos los modelos y escenarios en
     los 30 años anteriores a t ([t−30, t−1]), con media móvil de 10 años
     hacia atrás (convenciones de `uncert_cmip`, ver abajo).
@@ -55,7 +55,7 @@ Todas son constantes de `common_e4.py`:
   conjunto de modelos (decisión del proyecto).
 - **Referencia**: 1951–1980, la única (decisión del usuario,
   22-12-2026; antes 1985–2014 principal y 1951–1980 en paralelo). Son
-  los primeros 30 años del ajuste; con ella el TOE, el ruido observado y
+  los primeros 30 años del ajuste; con ella el TOE, la variabilidad natural observada y
   el ToD se miden desde 1951. No es la regla de Szabó y Szépszó (los 30
   años previos a los escenarios, que con CMIP6 darían 1985–2014): con
   1951–1980 la señal incluye el calentamiento ya ocurrido y el TOE sale
@@ -85,12 +85,12 @@ Todas son constantes de `common_e4.py`:
   conjunto (en todas las cajas salvo Niño 1+2 relativa con SSP2-4.5) y en
   el 98.9 % de los casos por modelo. Como el primer V es de 1990, un TOE
   de 1990 significa "1990 o antes".
-- **Ruido observado** (única sensibilidad): V(t) reescalado por
+- **Variabilidad natural observada** (única sensibilidad): V(t) reescalado por
   V_ERSSTv5 / V_modelos. Ambas varianzas son del residuo del polinomio
   ajustado en 1951–2025: con 75 años el polinomio absorbe más que con
   150, así que se comparan en el mismo periodo. Motivo: E2 mostró
   variabilidad débil de los modelos en Niño 1+2. El TOE se presenta
-  siempre como el par "ruido de los modelos / ruido observado", como un
+  siempre como el par "variabilidad natural de los modelos / variabilidad natural observada", como un
   rango de años (`resumen_toe_rango.csv`).
 - **ToD, desviaciones de la fórmula publicada** (r00 mide las dos primeras):
   1. n_eff con el producto de autocorrelaciones residuo × W (Bretherton
@@ -147,13 +147,13 @@ la TSM; las figuras del E4 salen de `plot*.py`.
 | r00 | `r00_prueba_metodos.py` | Prueba las funciones de `common_e4` con series sintéticas de respuesta conocida; si falla, `rune4.sh` corta |
 | r01 | `r01_series_anuales.py` | Series anuales y trimestrales (modelos y ERSSTv5) |
 | r02 | `r02_ajuste_polinomial.py` | Señal (polinomio), residuo y ΔT respecto de 1951–1980 |
-| r03 | `r03_particion.py` | V, M, S, T, G, fracciones, STN; ruido observado |
+| r03 | `r03_particion.py` | V, M, S, T, G, fracciones, STN; variabilidad natural observada |
 | r04 | `r04_stn_toe.py` | TOE del conjunto y por modelo |
 | r05 | `r05_tod.py` | ToD de los modelos y de ERSSTv5, regresión desde 1951 |
 | r06 | `r06_ruido_enso.py` | Variabilidad interna frente a dispersión entre modelos en Δσ y en eventos (compromiso de E3) |
 | r07 | `r07_resumen.py` | Tablas resumen, contraste M1–ToD, hipótesis Niño 1+2 frente a Niño 3.4 |
 | r08 | `r08_mapas.py` | Mapas del año de emergencia (M1) y de detección (ToD) por punto de grilla, como Gopika et al.; modelos y ERSSTv5; solo donde los 15 modelos tienen mar (~55 min) |
-| r08b | `r08b_mapas_senal_ruido.py` | Mapas de la señal G (2050, 2098) y del ruido √V (2025, 2098) del conjunto, los controles del TOE de la Fig. 4c-d de Gopika (~1 min) |
+| r08b | `r08b_mapas_senal_ruido.py` | Mapas de la señal G (2050, 2098) y de la variabilidad natural √V (2025, 2098) del conjunto, los controles del TOE de la Fig. 4c-d de Gopika (~1 min) |
 | r09 | `r09_exporta_uncert_cmip.py` | Exporta la TSM al formato de entrada de `uncert_cmip` |
 | r10 | `r10_inventario.py` | Inventario con SHA-256 de `data/processed/` (E1–E4); `--paquete` arma el .tar.gz |
 
@@ -176,12 +176,12 @@ Estilo tomado de `uncert_cmip` (`02_grafica.py`, `03_series_modelos.py`):
 |---|---|---|
 | 01 | `plot01_senal_cajas.py` | ΔT por escenario (media y p10–p90) y ERSSTv5, referencia 1951–1980 |
 | 02 | `plot02_pluma_incertidumbre.py` | Como Hawkins y Sutton (2011) Fig. 2: incertidumbre total (90 %) de ΔT alrededor de la media del conjunto, en bandas de variabilidad interna, modelo y escenario; histórico en gris y ERSSTv5 |
-| 03 | `plot03_fraccion_incertidumbre.py` | Fracción M, S, V (área apilada) y borde de V con ruido observado |
-| 04 | `plot04_cociente_senal_ruido.py` | \|G\|/√V con los dos ruidos, κ = 1 y 2, TOE |
-| 05 | `plot05_mapas_toe.py` | Mapa del TOE (conjunto), los dos ruidos, con recuadro del Perú |
+| 03 | `plot03_fraccion_incertidumbre.py` | Fracción M, S, V (área apilada) y borde de V con variabilidad natural observada |
+| 04 | `plot04_cociente_senal_ruido.py` | \|G\|/√V con las dos estimaciones de la variabilidad natural, κ = 1 y 2, TOE |
+| 05 | `plot05_mapas_toe.py` | Mapa del TOE (conjunto), las dos estimaciones de la variabilidad natural, con recuadro del Perú |
 | 06 | `plot06_mapas_fracciones.py` | Mapas de fV, fM, fS (filas) en 2050 y 2090 (columnas) |
 | 07 | `plot07_mapas_tod.py` | Como Gopika Fig. 4: mapas de la mediana del ToD y de la emergencia por modelo, ToD de ERSSTv5; achurado donde ≥ 80 % de los pares ya ocurrió en 2025 |
-| 08 | `plot08_ilustracion_toe_tod.py` | Como Gopika Fig. 2: emergencia con los 15 modelos (señal y ruido del conjunto, TOE con los dos ruidos) y detección con los 45 pares (mediana de la señal en [1951, T], de la significancia y del ToD); mapas del TOE del conjunto y de la mediana del ToD |
+| 08 | `plot08_ilustracion_toe_tod.py` | Como Gopika Fig. 2: emergencia con los 15 modelos (señal y variabilidad natural del conjunto, TOE con las dos estimaciones de la variabilidad natural) y detección con los 45 pares (mediana de la señal en [1951, T], de la significancia y del ToD); mapas del TOE del conjunto y de la mediana del ToD |
 | 09 | `plot09_histogramas_toe_tod.py` | Como Gopika Figs. 5c-d y 8b: histogramas del ToD y de la emergencia de los 45 pares con % acumulado |
 | A01 | `plotA01_series_modelos.py` | Series anuales de los 15 modelos (puntos por escenario) y su media; ERSSTv5 |
 | A02 | `plotA02_fraccion_trimestres.py` | Figura 3 por trimestre |
@@ -194,8 +194,8 @@ Estilo tomado de `uncert_cmip` (`02_grafica.py`, `03_series_modelos.py`):
 | A09 | `plotA09_pvalor_tod_obs.py` | Valor p de la regresión de ERSSTv5 según el año final |
 | A10 | `plotA10_indice_calentamiento.py` | Como Gopika Fig. 1a: calentamiento medio 30°S–30°N, modelos y ERSSTv5 |
 | A11 | `plotA11_pluma_decadal.py` | La Figura 2 con la variabilidad interna de medias de 10 años, como el original de Hawkins y Sutton (solo para comparar; el TOE usa la V anual) |
-| A12 | `plotA12_mapas_como_gopika.py` | Como Gopika Fig. 4: ToD y emergencia de los modelos, ruido (2025) y señal (2098) del conjunto, ToD de ERSSTv5 y emergencia con ruido observado |
-| A13 | `plotA13_tod_trimestres.py` | ToD por estación con los 45 pares juntos (una caja por estación, como el TOE del conjunto), ERSSTv5, contraste con el TOE del conjunto con los dos ruidos |
+| A12 | `plotA12_mapas_como_gopika.py` | Como Gopika Fig. 4: ToD y emergencia de los modelos, variabilidad natural (2025) y señal (2098) del conjunto, ToD de ERSSTv5 y emergencia con variabilidad natural observada |
+| A13 | `plotA13_tod_trimestres.py` | ToD por estación con los 45 pares juntos (una caja por estación, como el TOE del conjunto), ERSSTv5, contraste con el TOE del conjunto con las dos estimaciones de la variabilidad natural |
 | A14 | `plotA14_dispersion_toe_tod.py` | Como Gopika Fig. 3a: ToD frente a emergencia por punto de grilla y en las cajas |
 | A15 | `plotA15_area_detectada.py` | Como Gopika Fig. 3c-d: % del área 30°S–30°N ya detectada o emergida, según el año |
 
