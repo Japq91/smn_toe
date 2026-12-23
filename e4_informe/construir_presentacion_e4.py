@@ -385,14 +385,14 @@ DIAPOS = [
     dict(
         kicker="Resultados · Figura 7", titulo="Mapas de detección y emergencia (disposición de Gopika Fig. 4)", fig="e4_07_mapas_tod.png",
         formal="""<ul>
-<li>(a) Mediana del ToD de los 45 pares (regresión desde 1951): 1998–2012 en el 80 % del dominio.</li>
+<li>(a) Mediana del ToD de los 45 pares (regresión desde 1951): 1997–2012 en el 80 % del dominio.</li>
 <li>(c) Mediana de la emergencia por modelo (κ = 1): misma época (mediana 2000); 2011–2027 en la franja ecuatorial.</li>
 <li>Achurado: ≥ 80 % de los pares ya detectó/emergió en 2025 (casi todo el dominio).</li>
-<li>(e) ERSSTv5: detección en el 94 % del área, pero no en Niño 3.4 ni en el Pacífico sudeste; frente al Perú, solo en parte, hacia 2023.</li>
+<li>(e) ERSSTv5: detección en el 95 % del área, pero no en la mayor parte de Niño 3.4; en el Pacífico sudeste solo en parte (2020–2025); frente al Perú, en la mitad del área, hacia 2015–2025.</li>
 <li>La emergencia es la de este informe (señal desde 1951–1980, κ = 1), no el ToE de Gopika (S/N &gt; 1.6 sobre la regresión del ToD). ToD con regresión desde 1951.</li>
 </ul>""",
         basico="""<p>Tres mapas:</p>
-<ul><li>(a) Cuándo los modelos <b>detectan</b> el calentamiento: sobre todo entre 1998 y 2012.</li>
+<ul><li>(a) Cuándo los modelos <b>detectan</b> el calentamiento: sobre todo entre 1997 y 2012.</li>
 <li>(c) Cuándo <b>emerge</b>: en la misma época, sobre todo 1995–2015.</li>
 <li>(e) Lo observado, con datos desde 1951.</li></ul>
 <p>El achurado marca donde ya ocurrió en 2025 en la mayoría de los modelos.</p>""",
@@ -402,7 +402,7 @@ DIAPOS = [
                   "Achurado (rayas diagonales): al menos 8 de cada 10 modelos ya detectaron o emergieron en 2025.",
                   "Blanco (panel e): el mar real todavía no muestra una tendencia detectable con datos hasta 2025.",
                   "Columna derecha: acercamiento a la costa del Perú."],
-            aprendemos="En los modelos, con la referencia 1951–1980, el calentamiento se detecta y emerge casi al mismo tiempo en todo el trópico. En el mar real, con datos desde 1951, se detecta en casi todo el trópico, pero todavía no en el Pacífico central ecuatorial ni frente al sur del Perú y Chile.",
+            aprendemos="En los modelos, con la referencia 1951–1980, el calentamiento se detecta y emerge casi al mismo tiempo en todo el trópico. En el mar real, con datos desde 1951, se detecta en casi todo el trópico, pero todavía no en la mayor parte del Pacífico central ecuatorial, y frente al Perú y Chile solo en parte y en los últimos años.",
             palabras=[("Pares", "Combinación de un modelo con un escenario: 15 × 3 = 45.")]),
     ),
     dict(
@@ -657,9 +657,9 @@ CONTENIDO = [
 <li>Por trimestre, Niño 3.4 detecta entre 2011 y 2022 (medianas); DJF y SON son los más tardíos y dispersos.</li></ul>""",
     # 15 fig 9
     """<ul>
-<li>Detección en los modelos (desde 1951): 1998–2012 en casi todo el dominio.</li>
+<li>Detección en los modelos (desde 1951): 1997–2012 en casi todo el dominio.</li>
 <li>Emergencia (κ = 1): en la misma época; 2011–2027 en la franja ecuatorial.</li>
-<li>ERSSTv5: detectado en el 94 % del área, pero no en Niño 3.4.</li>
+<li>ERSSTv5: detectado en el 95 % del área, pero no en la mayor parte de Niño 3.4.</li>
 <li>Achurado: al menos el 80 % de los pares ya detectó o emergió en 2025.</li>
 <li>La emergencia es la de este informe (desde 1951–1980, κ = 1), no el ToE de Gopika.</li></ul>""",
     # 16 fig 10
