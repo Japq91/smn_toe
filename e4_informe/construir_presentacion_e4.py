@@ -332,11 +332,11 @@ DIAPOS = [
 <li>Costa del Perú: 2011–2016 (modelos) y 2016–2024 (ruido observado).</li>
 </ul>""",
         basico="""<p>Cada cuadradito del mapa tiene el color del año en que ese lugar del mar "emerge".</p>
-<p>Los colores <b>oscuros</b> emergen antes; los <b>verdes</b>, después. Medido desde 1951–1980, casi todo el océano tropical ya emergió.</p>
+<p>Los colores <b>azules</b> emergen antes; los <b>rojos</b>, después. Medido desde 1951–1980, casi todo el océano tropical ya emergió.</p>
 <p>La franja del ecuador, donde nacen los Niños, es la que más tarda. Frente al Perú, el calentamiento emerge entre <b>2011 y 2016</b> con la variación de los modelos, y entre 2016 y 2024 con la del mar real.</p>""",
         cart=dict(
             muestra="El año de emergencia en cada punto del océano tropical (30°S–30°N), con un acercamiento a la costa del Perú.",
-            leer=["El color indica el año (ver la barra de la derecha).",
+            leer=["El color indica el año (ver la barra de la derecha): azul, antes; rojo, después. La barra solo abarca los años que aparecen en el mapa.",
                   "Rectángulo negro: Niño 3.4. Rectángulo magenta: Niño 1+2.",
                   "Arriba: ruido de los modelos. Abajo: ruido observado. Derecha: zoom de la costa del Perú.",
                   "Gris: tierra o lugares sin datos en alguno de los modelos."],
@@ -392,14 +392,15 @@ DIAPOS = [
 <li>La emergencia es la de este informe (señal desde 1951–1980, κ = 1), no el ToE de Gopika (S/N &gt; 1.6 sobre la regresión del ToD). ToD con regresión desde 1951.</li>
 </ul>""",
         basico="""<p>Tres mapas:</p>
-<ul><li>(a) Cuándo los modelos <b>detectan</b> el calentamiento: casi todo antes de 2010.</li>
+<ul><li>(a) Cuándo los modelos <b>detectan</b> el calentamiento: sobre todo entre 1998 y 2012.</li>
 <li>(c) Cuándo <b>emerge</b>: en la misma época, sobre todo 1995–2015.</li>
 <li>(e) Lo observado, con datos desde 1951.</li></ul>
 <p>El achurado marca donde ya ocurrió en 2025 en la mayoría de los modelos.</p>""",
         cart=dict(
             muestra="En qué año se detecta (a) y en qué año emerge (c) el calentamiento en cada lugar, según los modelos, y la detección en el mar real (e).",
-            leer=["El color es el año (barra de la derecha).",
+            leer=["El color es el año (barra de la derecha): verde, antes; rojo, después.",
                   "Achurado (rayas diagonales): al menos 8 de cada 10 modelos ya detectaron o emergieron en 2025.",
+                  "Blanco (panel e): el mar real todavía no muestra una tendencia detectable con datos hasta 2025.",
                   "Columna derecha: acercamiento a la costa del Perú."],
             aprendemos="En los modelos, con la referencia 1951–1980, el calentamiento se detecta y emerge casi al mismo tiempo en todo el trópico. En el mar real, con datos desde 1951, se detecta en casi todo el trópico, pero todavía no en el Pacífico central ecuatorial ni frente al sur del Perú y Chile.",
             palabras=[("Pares", "Combinación de un modelo con un escenario: 15 × 3 = 45.")]),
