@@ -190,7 +190,7 @@ DIAPOS = [
         kicker="Método · paso 5", titulo="Emergencia y detección: definición", fig=None,
         formal="""<p class="eq">TOE = min{t : |G(t)|/√V(t) &gt; κ}</p>
 <ul><li>G(t): media de ΔT en los 45 pares modelo-escenario (ref. 1951–1980). √V(t): desviación estándar de la variabilidad interna; se repite con √V<sub>corr</sub>(t).</li></ul>
-<p class="eq">Y(t) = a·W(t) + b + e(t), t ∈ [1951, T]<br>ToD = min{T₀ : p(T) &lt; 0.05 ∀ T ≥ T₀}</p>
+<p class="eq">Y(t) = a·W(t) + b + e(t), t ∈ [1951, T], T ≥ 1980<br>ToD = min{T₀ : p(T) &lt; 0.05 ∀ T ≥ T₀}</p>
 <ul><li>Y: anomalía de la TSM (ref. 1951–1980). W: TSM de 30°S–30°N, suavizada con un polinomio de 4.º grado ajustado desde 1951 (sin Niños: solo el calentamiento forzado).</li>
 <li>p(T): prueba t de una cola (a &gt; 0) con tamaño efectivo de muestra, que descuenta la autocorrelación (Bretherton et al. 1999).</li>
 <li>T ≥ T₀ llega hasta el final de la serie: 2098 en los modelos y 2025 en ERSSTv5.</li>
@@ -330,15 +330,17 @@ DIAPOS = [
 <li>La mitad del océano tropical emerge antes de 2001; en algunos puntos el TOE es 1990, el primer año con V (= 1990 o antes).</li>
 <li>Más tardío en la franja ecuatorial de Niño 3.4 (2013–2029) y frente al norte de Chile (2030–2040): mayor variabilidad interna.</li>
 <li>Costa del Perú: 2011–2016 (modelos) y 2016–2024 (variabilidad natural observada).</li>
+<li>Diferencia (e, f): la variabilidad observada adelanta el TOE en el 65 % del océano (6 años en Niño 3.4) y lo atrasa en el Pacífico oriental (7 años en Niño 1+2, 5 frente al Perú).</li>
 </ul>""",
         basico="""<p>Cada cuadradito del mapa tiene el color del año en que ese lugar del mar "emerge".</p>
 <p>Los colores <b>azules</b> emergen antes; los <b>rojos</b>, después. Medido desde 1951–1980, casi todo el océano tropical ya emergió.</p>
-<p>La franja del ecuador, donde nacen los Niños, es la que más tarda. Frente al Perú, el calentamiento emerge entre <b>2011 y 2016</b> con la variación de los modelos, y entre 2016 y 2024 con la del mar real.</p>""",
+<p>La franja del ecuador, donde nacen los Niños, es la que más tarda. Frente al Perú, el calentamiento emerge entre <b>2011 y 2016</b> con la variación de los modelos, y entre 2016 y 2024 con la del mar real.</p>
+<p>El mapa de abajo resta los dos: en <b>azul</b>, donde la variación real hace que emerja antes; en <b>rojo</b>, después. Frente al Perú emerge unos 5 años más tarde.</p>""",
         cart=dict(
             muestra="El año de emergencia en cada punto del océano tropical (30°S–30°N), con un acercamiento a la costa del Perú.",
             leer=["El color indica el año (ver la barra de la derecha): azul, antes; rojo, después. La barra solo abarca los años que aparecen en el mapa.",
                   "Rectángulo negro: Niño 3.4. Rectángulo magenta: Niño 1+2.",
-                  "Arriba: variabilidad natural de los modelos. Abajo: variabilidad natural observada. Derecha: zoom de la costa del Perú.",
+                  "Arriba: variabilidad natural de los modelos. Al medio: variabilidad natural observada. Abajo: diferencia en años (azul: antes; rojo: después; blanco: igual). Derecha: zoom de la costa del Perú.",
                   "Gris: tierra o lugares sin datos en alguno de los modelos."],
             aprendemos="Donde los Niños y las Niñas son más fuertes, el calentamiento tarda más en distinguirse.",
             palabras=[("Punto de grilla", "Cada cuadradito de 2° × 2° en que se divide el mapa.")]),
@@ -364,7 +366,7 @@ DIAPOS = [
     dict(
         kicker="Resultados · Cuadro 5", titulo="Tiempo de detección (ToD)", fig=None,
         formal="""<ul>
-<li>Regresión Y = a·W + b en [1951, T]; W = TSM 30°S–30°N suavizada; n<sub>ef</sub> de Bretherton et al. (1999).</li>
+<li>Regresión Y = a·W + b en [1951, T], con T desde 1980 (al menos 30 años); W = TSM 30°S–30°N suavizada; n<sub>ef</sub> de Bretherton et al. (1999).</li>
 <li>Como el TOE, con todos los modelos y escenarios: el ToD se calcula en cada uno de los 45 pares y se resume con la mediana y el rango p10–p90.</li>
 <li>Mediana de los 45 pares: 2010 en las dos cajas; con datos hasta 2025 detecta el 93 % (Niño 3.4) y el 96 % (Niño 1+2).</li>
 <li>ERSSTv5: no detectado en Niño 3.4 (p = 0.09 en 2025); 2023 en Niño 1+2 (p = 0.02).</li>

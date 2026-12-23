@@ -11,7 +11,7 @@ como anomalia respecto de common_e4.TOD_BASE, 1951-1980):
      con un polinomio de 4.o orden en 1951-fin (sin datos anteriores a
      1951). En los trimestres se usa el mismo W anual: W representa el
      forzamiento, no la estacion.
-  2. Para cada T de 1960 a fin, regresion Y = a W + b en [1951, T] y
+  2. Para cada T de 1980 a fin (ventana minima de 30 anios), regresion Y = a W + b en [1951, T] y
      prueba t de la pendiente con grados de libertad efectivos
      (common_e4.pvalor_pendiente). Direccion fijada a priori: una cola
      (calentamiento) para nino34/nino12, dos colas para rel34/rel12.

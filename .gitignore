@@ -131,6 +131,13 @@ e4_informe/*.fdb_latexmk
 eF_informe/*.fdb_latexmk
 e4_informe/*.fls
 eF_informe/*.fls
+# Nota de una hoja del ToD: se versionan el .tex y el script de figuras; el PDF,
+# su figura y los auxiliares se regeneran.
+e4_informe/nota_tod/*.pdf
+e4_informe/nota_tod/*.aux
+e4_informe/nota_tod/*.log
+e4_informe/nota_tod/*.fdb_latexmk
+e4_informe/nota_tod/*.fls
 # Version Word de los informes (word/convertir.sh): el .docx y sus
 # carpetas de trabajo se regeneran, no se versionan. Las herramientas
 # de word/ si se versionan.

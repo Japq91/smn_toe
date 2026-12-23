@@ -1,0 +1,51 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,graphicx,booktabs,array}
+\usepackage[margin=1.6cm,top=1.3cm,bottom=1.3cm]{geometry}
+\usepackage{parskip}
+\pagestyle{empty}
+\setlength{\tabcolsep}{3.2pt}
+\begin{document}
+
+{\large\bfseries ¿Qué se prueba en el ToD? Un ejemplo con números simples}\\[2pt]
+{\small Entregable 4. Los datos de esta hoja son inventados; solo sirven para seguir la cuenta.}
+
+\vspace{4pt}
+El ToD compara dos series del mismo modelo: $Y$, la anomalía de la TSM de la caja (con sus Niños y Niñas), y $W$, el calentamiento forzado del trópico, una curva suave que crece con el tiempo. Con los años que van desde el primero hasta el año $T$ (la \emph{ventana}) se ajusta la recta
+\[
+Y(t) = a_T\,W(t) + b_T + e(t).
+\]
+Lo que se prueba es la \emph{pendiente} $a_T$, cuántos °C sube la caja por cada °C que sube el trópico. No se prueba el valor de $Y$ ni el año $T$: $T$ solo dice dónde termina la ventana. Es una tendencia medida contra $W$ y no contra el calendario. La pregunta es si $a_T > 0$ es demostrable o si podría ser cero y lo visto ser puro azar.
+
+\textit{Datos.} Catorce años; $W$ sube 0.1\,°C por año y $Y$ es $0.8\,W$ más variaciones de hasta $\pm 0.5$\,°C de un año a otro, como harían los Niños y las Niñas.
+
+\begin{center}\small
+\begin{tabular}{l*{14}{c}}
+\toprule
+Año & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 \\
+\midrule
+$W$ (°C) & 0.0 & 0.1 & 0.2 & 0.3 & 0.4 & 0.5 & 0.6 & 0.7 & 0.8 & 0.9 & 1.0 & 1.1 & 1.2 & 1.3 \\
+$Y$ (°C) & 0.30 & $-$0.32 & 0.66 & 0.04 & $-$0.18 & 0.80 & 0.58 & 0.26 & 1.24 & 0.32 & 1.00 & 0.78 & 0.66 & 1.34 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textit{La cuenta para la ventana de los años 1 a 12} ($n = 12$):
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item Medias: $\bar W = 0.55$, $\bar Y = 0.457$. Sumas: $S_{WW} = \sum (W-\bar W)^2 = 1.43$ y $S_{WY} = \sum (W-\bar W)(Y-\bar Y) = 1.094$.
+\item Pendiente: $a = S_{WY}/S_{WW} = 1.094/1.43 = 0.77$ (la caja sube 0.77\,°C por cada °C del trópico). Constante: $b = \bar Y - a\,\bar W = 0.04$.
+\item Dispersión alrededor de la recta: $\sum e^2 = 1.61$, $s^2 = 1.61/(n-2) = 0.161$. Error de la pendiente: $\mathrm{EE}(a) = \sqrt{s^2/S_{WW}} = \sqrt{0.161/1.43} = 0.34$.
+\item Prueba: $t = a/\mathrm{EE}(a) = 0.77/0.34 = 2.28$, con $n-2 = 10$ grados de libertad. De una cola (solo calentamiento), $p = 0.023 < 0.05$: la pendiente es significativa.
+\end{enumerate}
+
+\textit{Se repite para cada $T$.} Con los años 1 a 6 la pendiente sale parecida ($a = 0.66$), pero con tan pocos años su error es grande y $p = 0.30$: no se puede descartar que sea cero (figura a). Al agregar años el error baja y $p$ cae (figura b). En el año 9 casi llega ($p = 0.06$), pero en el 10 un año frío lo sube a 0.09. Desde el año 11 queda bajo 0.05 y ya no vuelve a subir: el \textbf{ToD es el año 11}, el primero desde el cual la pendiente es significativa en todas las ventanas siguientes.
+
+\begin{center}
+\includegraphics[width=0.96\linewidth]{fig_nota_tod.pdf}
+\end{center}
+
+\textit{Qué cambia en el cálculo real.} El año 1 es 1951. La primera recta se ajusta con 30 años, 1951--1980; la siguiente, con 1951--1981, y así, agregando un año cada vez (siempre desde 1951) hasta 1951--2098 en los modelos y 1951--2025 en ERSSTv5. $Y$ es la anomalía de la TSM de la caja respecto de 1951--1980. $W$ es la TSM media de 30°S--30°N, también como anomalía respecto de 1951--1980, suavizada con un polinomio de 4.º grado ajustado desde 1951; no crece 0.1\,°C por año sino cada vez más rápido. Como años vecinos se parecen, los grados de libertad se reducen con la autocorrelación de $e$ y de $W$ (Bretherton et~al., 1999), lo que hace la prueba más exigente que en este ejemplo. En el modelo AWI-CM-1-1-MR bajo SSP2-4.5, en Niño~3.4, la ventana 1951--2012 da $a = 0.81$ y $p = 0.031$, y el ToD es 2012.
+
+\end{document}

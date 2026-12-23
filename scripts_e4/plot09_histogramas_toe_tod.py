@@ -18,7 +18,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from plot00_comun_e4 import *  # noqa: F401,F403  (config, cargas y funciones de dibujo comunes)
 
-BINS = np.arange(1960, FIN + 6, 5)
+BINS = np.arange(1980, FIN + 6, 5)
 
 
 def histograma(ax, x, color, izquierda):

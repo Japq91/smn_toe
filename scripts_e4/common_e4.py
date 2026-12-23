@@ -153,7 +153,10 @@ TOD_BASE = (1951, 1980)      # anomalias respecto de esta climatologia
 # datos anteriores a 1950, de poca cobertura. Gopika et al. empiezan en
 # 1921. Modelos y ERSSTv5 usan el mismo inicio.
 TOD_INICIO = 1951
-TOD_N_MIN = 10               # T >= TOD_INICIO + N_MIN - 1 (evita n de 2-9)
+# Primera ventana: 30 anios, [1951, 1980] (decision del usuario,
+# 2026-12-23; antes 10). Con menos anios la pendiente depende de unos
+# pocos Ninos o Ninas; 30 anios es tambien el largo de la referencia.
+TOD_N_MIN = 30               # T >= TOD_INICIO + N_MIN - 1
 TOD_ALFA = 0.05              # nivel de la prueba t (95 %)
 # Direccion de la prueba, fijada a priori: calentamiento (+1, una cola)
 # para la TSM de las cajas; dos colas (0) para la TSM relativa, cuyo

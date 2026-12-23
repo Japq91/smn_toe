@@ -235,6 +235,12 @@ def mapa_anio(ax, da, niveles, titulo=None, letra=None, recuadro=False, cajas=Tr
     """Mapa de un anio (TOE o ToD) con la escala discreta de uncert_cmip."""
     cmap = plt.get_cmap("turbo", len(niveles) + 1)
     norm = mcolors.BoundaryNorm(niveles, cmap.N, extend="both")
+    return mapa_campo(ax, da, cmap, norm, titulo, letra, recuadro, cajas)
+
+
+def mapa_campo(ax, da, cmap, norm, titulo=None, letra=None, recuadro=False, cajas=True):
+    """Mapa de la franja tropical (o, con recuadro=True, de la costa del
+    Peru) con cualquier escala."""
     if recuadro:
         da = da.sel(lon=slice(*PERU["lon"]))
         da = da.sel(lat=slice(*PERU["lat"])) if da.lat[0] < da.lat[-1] else da.sel(lat=slice(*PERU["lat"][::-1]))

@@ -180,7 +180,7 @@ Estilo tomado de `uncert_cmip` (`02_grafica.py`, `03_series_modelos.py`):
 | 02 | `plot02_pluma_incertidumbre.py` | Como Hawkins y Sutton (2011) Fig. 2: incertidumbre total (90 %) de ΔT alrededor de la media del conjunto, en bandas de variabilidad interna, modelo y escenario; histórico en gris y ERSSTv5 |
 | 03 | `plot03_fraccion_incertidumbre.py` | Fracción M, S, V (área apilada) y borde de V con variabilidad natural observada |
 | 04 | `plot04_cociente_senal_ruido.py` | \|G\|/√V con las dos estimaciones de la variabilidad natural, κ = 1 y 2, TOE |
-| 05 | `plot05_mapas_toe.py` | Mapa del TOE (conjunto), las dos estimaciones de la variabilidad natural, con recuadro del Perú |
+| 05 | `plot05_mapas_toe.py` | Mapa del TOE (conjunto), las dos estimaciones de la variabilidad natural y su diferencia en años, con recuadro del Perú |
 | 06 | `plot06_mapas_fracciones.py` | Mapas de fV, fM, fS (filas) en 2050 y 2090 (columnas) |
 | 07 | `plot07_mapas_tod.py` | Como Gopika Fig. 4: mapas de la mediana del ToD y de la emergencia por modelo, ToD de ERSSTv5; achurado donde ≥ 80 % de los pares ya ocurrió en 2025 |
 | 08 | `plot08_ilustracion_toe_tod.py` | Como Gopika Fig. 2: emergencia con los 15 modelos (señal y variabilidad natural del conjunto, TOE con las dos estimaciones de la variabilidad natural) y detección con los 45 pares (mediana de la señal en [1951, T], de la significancia y del ToD); mapas del TOE del conjunto y de la mediana del ToD |

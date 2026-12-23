@@ -58,7 +58,7 @@ def main():
         ax.axhline(2025, color="0.6", lw=0.7, ls=":")
         ax.set_xticks([2 * e + 0.2 for e in range(len(ESTS))], [NOM_EST[s] for s in ESTS])
         ax.set_xlim(-1, 2 * len(ESTS) - 0.8)
-        ax.set_ylim(1960, 2105)
+        ax.set_ylim(1975, 2105)
         ax.set_ylabel("Año")
         ax.grid(axis="y", lw=0.4, alpha=0.4)
         p0.titulo_panel(ax, LETRAS[i], NOM_VAR[var])
