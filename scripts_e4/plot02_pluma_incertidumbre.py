@@ -4,7 +4,7 @@
 Como la Fig. 2 de Hawkins y Sutton (2011, Clim Dyn 37:407, "The potential
 to narrow uncertainty in projections of regional precipitation change";
 files_pdf/hawkins2010regional.pdf): la incertidumbre total de la TSM anual
-proyectada (Delta T respecto de 1985-2014) alrededor de la senal media del
+proyectada (Delta T respecto de 1951-1980) alrededor de la senal media del
 conjunto G(t), separada en sus tres fuentes, una banda dentro de otra:
 variabilidad interna (adentro), modelo y escenario (afuera). Colores de
 las fuentes como en la Figura 2 y en uncert_cmip.
@@ -27,7 +27,7 @@ Diferencias con el original:
     "historico" del original.
   - Linea negra punteada: borde de la banda interna si el ruido fuera el
     observado (V_corr, ERSSTv5), igual que la linea punteada de la Figura 3.
-  - Negro continuo: ERSSTv5 anual, anomalia respecto de 1985-2014.
+  - Negro continuo: ERSSTv5 anual, anomalia respecto de 1951-1980.
 
 Entrada: particion.csv (r03), senal_residuo_1951-2098.nc (r02),
          series_estacionales_*.nc (r01)

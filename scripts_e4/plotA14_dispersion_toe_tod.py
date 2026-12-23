@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""plotA15 -- Figura A15 del informe E4: figures/e4/e4_A15_dispersion_toe_tod.png
+"""plotA14 -- Figura A14 del informe E4: figures/e4/e4_A14_dispersion_toe_tod.png
 
 ToD frente a anio de emergencia, como la Fig. 3a de Gopika et al. (2024):
 (a) densidad de todos los puntos de grilla del dominio (30S-30N) y los 45
 pares modelo-escenario; (b) las dos cajas, un punto por par. Bajo la
 diagonal = se detecta antes de emerger (ToD en el eje y). TSM anual; anio de emergencia de
 cada modelo con kappa = 1 y kappa = 2 (Gopika usa 1.6, entre ambos),
-ruido de los modelos, referencia 1985-2014. Los pares que no detectan o
+ruido de los modelos, referencia 1951-1980. Los pares que no detectan o
 no emergen antes de 2098 no entran en (a) y en (b) van al borde.
 
 Entrada: mapas_toe_tod.nc (r08), tod.csv (r05), toe_por_modelo.csv (r04)
-Uso: python3 scripts_e4/plotA15_dispersion_toe_tod.py   (o bash rune4plot.sh A15)
+Uso: python3 scripts_e4/plotA14_dispersion_toe_tod.py   (o bash rune4plot.sh A14)
 """
 import sys
 from pathlib import Path
@@ -58,7 +58,7 @@ def main():
         ax.set_xlabel("Año de emergencia de cada modelo")
     axs[0].set_ylabel("Tiempo de detección")
     fig.suptitle("ToD frente a año de emergencia, TSM anual (bajo la diagonal: se detecta antes de emerger)")
-    guardar(fig, "A15_dispersion_toe_tod")
+    guardar(fig, "A14_dispersion_toe_tod")
 
 
 if __name__ == "__main__":

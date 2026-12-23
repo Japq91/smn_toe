@@ -7,7 +7,7 @@ En cada punto de grilla se aplican EXACTAMENTE los metodos de las cajas
 (funciones vectorizadas de common_e4, que r00 compara con las escalares):
 
   M1 (Szabo y Szepszo 2016), con los 15 modelos y los 3 escenarios:
-    polinomio de 4.o orden 1951-2098 -> Delta T (dos referencias) y
+    polinomio de 4.o orden 1951-2098 -> Delta T (referencia 1951-1980) y
     residuo; V(t) de los residuos de todos los modelos y escenarios del
     punto (30 anios previos, suavizado 10); M, S, G; TOE = primer anio
     con |G|/sqrt(V) > kappa. Ruido de los modelos y ruido observado (V
@@ -16,7 +16,7 @@ En cada punto de grilla se aplican EXACTAMENTE los metodos de las cajas
   M2 (ToD de Gopika et al.): TSM y TSM relativa (punto menos la media
     30S-30N del mismo modelo), regresion sobre el W(t) de cada modelo y
     escenario (el de r05); modelos hasta 2098 y ERSSTv5 hasta 2025
-    (regresion desde 1921 y desde 1960).
+    (regresion desde 1951).
 
 Promedio anual y trimestres DJF, MAM, JJA, SON.
 
@@ -31,7 +31,7 @@ Salida: data/processed/e4/mapas_toe_tod.nc
                                se calcula solo donde los 15 tienen mar
   tod_modelo(number, escenario, variable, estacion, lat, lon) variable = sst, rsst
   tod_modelo_mediana, tod_frac_detecta (variable, estacion, lat, lon)
-  tod_obs(inicio, variable, estacion, lat, lon)               inicio = 1921, 1960
+  tod_obs(variable, estacion, lat, lon)                       regresion desde 1951
   (NaN = no emerge / no detectado; tierra NaN en todas.)
 
 Tarda ~55 min (el ToD es lo caro: ~3.5 min por modelo).
@@ -115,15 +115,14 @@ def main():
     v_obs = np.nanvar(res_o, axis=-1, ddof=c4.DDOF_V)                 # (est, P)
     trop_o = r01.tos_obs.sel(variable="trop30")                       # (est, anio_obs)
     w_o = c4.indice_calentamiento(anios_o, trop_o.sel(estacion="anual", anio_obs=anios_o).values, c4.OBS_FIN)
-    tod_obs = np.full((2, len(VARS_TOD), ne, P), np.nan, dtype="float32")
+    tod_obs = np.full((len(VARS_TOD), ne, P), np.nan, dtype="float32")
     for ie, est in enumerate(ests):
         tr = trop_o.sel(estacion=est, anio_obs=anios_o).values
         for iv, vtod in enumerate(VARS_TOD):
             y = Xo[ie] - (tr if vtod == "rsst" else 0.0)
             y = c4.anomalia_base(anios_o, y)
             d = 1 if vtod == "sst" else 0
-            for ii, ini in enumerate((c4.TOD_INICIO, c4.TOD_INICIO_OBS_ALT)):
-                tod_obs[ii, iv, ie] = c4.tod_campo(anios_o, y, w_o, c4.OBS_FIN, direccion=d, inicio=ini)
+            tod_obs[iv, ie] = c4.tod_campo(anios_o, y, w_o, c4.OBS_FIN, direccion=d)
     print(f"  ERSSTv5 listo ({time.time() - t_ini:.0f} s)", file=sys.stderr)
 
     # --- modelos
@@ -227,10 +226,10 @@ def main():
          "razon_ruido_obs": (("estacion", "lat", "lon"), R(razon)),
          "n_modelos": (("lat", "lon"), n_modelos.reshape(shp).astype("float32")),
          "tod_modelo": (("number", "escenario", "variable", "estacion", "lat", "lon"), R(tod_mod)),
-         "tod_obs": (("inicio", "variable", "estacion", "lat", "lon"), R(tod_obs))},
+         "tod_obs": (("variable", "estacion", "lat", "lon"), R(tod_obs))},
         coords={"number": grupo, "escenario": escs, "referencia": refs, "ruido": ["modelos", "obs"],
                 "kappa": ks, "estacion": ests, "anio_clave": list(ANIOS_CLAVE), "variable": VARS_TOD,
-                "inicio": [c4.TOD_INICIO, c4.TOD_INICIO_OBS_ALT], "lat": lat, "lon": lon})
+                "lat": lat, "lon": lon})
     # medianas entre los pares modelo-escenario con mar (todos los modelos)
     mar_pares = np.repeat(mar_mod, ns, axis=0)                           # (nm*ns, P), orden de flat_mod
     n_min = N_MIN_MODELOS * ns

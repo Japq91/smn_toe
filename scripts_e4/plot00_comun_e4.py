@@ -56,9 +56,7 @@ OUT_FIG.mkdir(parents=True, exist_ok=True)
 
 GRUPO = c4.GRUPO
 SEL = c4.modelos_grupo()
-REF = c4.REF_PRINCIPAL                       # 1985-2014
-REF_ALT = [r for r in c4.REFERENCIAS if r != REF][0]   # 1951-1980
-REFS = [REF, REF_ALT]
+REF = c4.REF_PRINCIPAL                       # 1951-1980, la unica referencia
 ESCS = list(c4.ESCENARIOS)
 ESTS = list(c4.ESTACIONES)                    # anual, DJF, MAM, JJA, SON
 TRIM = ESTS[1:]
@@ -80,7 +78,7 @@ NOM_VAR = {"nino34": "Niño 3.4", "nino12": "Niño 1+2", "rel34": "Niño 3.4 rel
            "rel12": "Niño 1+2 relativa", "sst": "TSM", "rsst": "TSM relativa"}
 NOM_EST = {"anual": "anual", "DJF": "DJF", "MAM": "MAM", "JJA": "JJA", "SON": "SON"}
 NOM_RUIDO = {"modelos": "ruido de los modelos", "obs": "ruido observado"}
-NOM_REF = {r: f"ref. {r}" for r in REFS}
+NOM_REF = {REF: f"ref. {REF}"}
 
 # Colores: escenarios como E3 (Okabe-Ito); fuentes de incertidumbre como uncert_cmip
 COL_ESC = {"historical": "#4D4D4D", "ssp245": "#E69F00", "ssp370": "#D55E00", "ssp585": "#B2182B",
@@ -88,13 +86,12 @@ COL_ESC = {"historical": "#4D4D4D", "ssp245": "#E69F00", "ssp370": "#D55E00", "s
 COL_FUENTE = {"M": "#1a4a8c", "S": "#fb0b26", "V": "#fbd326"}
 NOM_FUENTE = {"M": "Incertidumbre de modelo", "S": "Incertidumbre de escenario", "V": "Variabilidad interna"}
 COL_RUIDO = {"modelos": "#0072B2", "obs": "#CC79A7"}
-LS_REF = {REF: "-", REF_ALT: "--"}
 COL_OBS = "k"
 
 # Escala del anio de emergencia (como uncert_cmip: discreta, turbo, abierta en los dos extremos)
 FIN = c4.AJUSTE[1]                            # ultimo anio del periodo comun (2098)
-NIV_TOE = np.arange(2000, 2101, 5)
-NIV_TOD = np.arange(1940, 2101, 10)
+NIV_TOE = np.arange(1995, 2101, 5)   # inferior: antes de 1995 (el primer V es de 1990: 1990 = '1990 o antes')
+NIV_TOD = np.arange(1940, 2101, 5)
 NO_EMERGE = 2200.0                             # valor que va al triangulo superior (no emerge)
 
 plt.rcParams.update({"axes.spines.top": False, "axes.spines.right": False, "hatch.linewidth": 0.4})
@@ -251,15 +248,68 @@ def mapa_anio(ax, da, niveles, titulo=None, letra=None, recuadro=False, cajas=Tr
     return im
 
 
-def barra_anio(fig, im, axs, niveles, label="Año", cada=2, **kw):
+COL_NO = "white"              # mapas con escala robusta: sin deteccion / sin emergencia
+
+
+N_MIN_NIVELES = 11
+PASOS_ROBUSTOS = (5, 4, 2, 1)   # anios por clase, en orden de preferencia
+
+
+def niveles_robustos(campos, q=(2, 98)):
+    """Escala ajustada a los anios presentes, como robust=True de xarray:
+    del percentil 2 al 98 de todos los paneles (solo mar, sin los NaN de
+    'no emerge / no detectado'), con bordes en anios enteros multiplos del
+    paso. El paso es el mayor de 5, 4, 2 o 1 anios que da al menos
+    N_MIN_NIVELES niveles; si ni con 1 anio se llega, queda en 1."""
+    v = np.concatenate([da.where(oceano()).values.ravel() for da in campos])
+    v = v[np.isfinite(v) & (v < NO_EMERGE)]
+    lo, hi = np.percentile(v, q)
+    for paso in PASOS_ROBUSTOS:
+        niv = np.arange(paso * np.floor(lo / paso), paso * np.ceil(hi / paso) + 1, paso).astype(int)
+        if len(niv) >= N_MIN_NIVELES:
+            break
+    return niv
+
+
+def paso_txt(niv):
+    p = int(niv[1] - niv[0])
+    return "1 año" if p == 1 else f"{p} años"
+
+
+def marcar_no(ax, da, recuadro=False):
+    """Puntos de mar sin emergencia / sin deteccion (NaN), en blanco, debajo
+    de las cajas y del achurado. Conserva los limites del eje."""
+    xl, yl = ax.get_xlim(), ax.get_ylim()
+    no = xr.where(oceano() & da.isnull(), 1.0, np.nan)
+    if bool(no.notnull().any()):
+        no = no.sel(lon=slice(*(PERU["lon"] if recuadro else LON)))
+        no.plot(ax=ax, cmap=mcolors.ListedColormap([COL_NO]), add_colorbar=False, add_labels=False, zorder=1)
+    ax.set_xlim(xl)
+    ax.set_ylim(yl)
+    ax.set_xlabel(""); ax.set_ylabel("")
+
+
+def barra_anio(fig, im, axs, niveles, label="Año", cada=1, **kw):
+    if len(niveles[::cada]) > 41:
+        cada = 2 * cada
     cb = fig.colorbar(im, ax=axs, label=label, ticks=niveles[::cada], extend="both", **kw)
-    cb.ax.tick_params(labelsize=8)
+    cb.ax.tick_params(labelsize=7 if len(niveles[::cada]) > 25 else 8)
+    if kw.get("orientation") == "horizontal":
+        cb.ax.tick_params(axis="x", labelrotation=90)
     return cb
 
 
-def nota_escala(fig, texto=None, y=-0.02):
-    texto = texto or (f"Triángulo superior: no emerge antes de {FIN} (fin del período común de los modelos); "
-                      "inferior: antes de 2000. Gris: tierra o punto sin dato en alguno de los modelos.")
+def nota_escala(fig, texto=None, y=-0.02, hay_no_emerge=True):
+    """Nota bajo los mapas del TOE. Con hay_no_emerge=False (ningun punto
+    sin emerger) se omite la punta de arriba de la barra."""
+    if texto is None:
+        abajo = ("los puntos que emergen antes de 1995 (1990 significa \"1990 o antes\", porque es el primer año con V)")
+        if hay_no_emerge:
+            texto = (f"Barra de colores: la punta de arriba (rojo oscuro) marca los puntos que no emergen antes de {FIN}; "
+                     f"la de abajo (morado oscuro), {abajo.replace('los puntos que', 'los que')}.")
+        else:
+            texto = f"Barra de colores: la punta de abajo (morado oscuro) marca {abajo}."
+        texto += " Gris: tierra o punto sin datos en alguno de los modelos."
     import textwrap
     fig.text(0.5, y, textwrap.fill(texto, 170), ha="center", va="top", fontsize=8)
 
@@ -273,19 +323,40 @@ def mapa_fraccion(ax, da, cmap, titulo=None, letra=None):
 
 
 
-def figura_toe(campo, filas, titulo):
-    """filas: lista de (ruido, ref, kappa, est). Franja 30S-30N + recuadro del Peru."""
+def figura_toe(campo, filas, titulo, robusta=False):
+    """filas: lista de (ruido, ref, kappa, est). Franja 30S-30N + recuadro del Peru.
+    robusta=True: escala ajustada a los anios presentes (percentiles 2-98) y
+    puntos sin emergencia en blanco."""
     m = mapas()
+    if robusta:
+        datos = [m[campo].sel(referencia=r, ruido=ru, kappa=k, estacion=e) for ru, r, k, e in filas]
+        niv = niveles_robustos(datos)
+        fig, axs = plt.subplots(len(filas), 2, figsize=(12, 1.75 * len(filas) + 0.9), layout="constrained",
+                                sharex="col", gridspec_kw=dict(width_ratios=ANCHOS_PERU), squeeze=False)
+        for i, ((ruido, ref, kappa, est), da) in enumerate(zip(filas, datos)):
+            da = da.where(oceano())
+            tit = f"{NOM_RUIDO[ruido].capitalize()}, κ = {kappa}, {NOM_REF[ref]}, {NOM_EST[est]}"
+            im = mapa_anio(axs[i, 0], da, niv, tit, letra=LETRAS[2 * i])
+            mapa_anio(axs[i, 1], da, niv, "      Costa del Perú", letra=LETRAS[2 * i + 1], recuadro=True)
+            marcar_no(axs[i, 0], da)
+            marcar_no(axs[i, 1], da, recuadro=True)
+        barra_anio(fig, im, axs, niv, label="Año de emergencia", shrink=0.8)
+        hay_no = any(bool((d.isnull() & oceano()).any()) for d in datos)
+        nota_escala(fig, (f"Blanco: no emerge antes de {FIN}. " if hay_no else "") + "Gris: tierra o sin datos.")
+        fig.suptitle(titulo)
+        return fig
     fig, axs = plt.subplots(len(filas), 2, figsize=(12, 1.75 * len(filas) + 0.9), layout="constrained", sharex="col",
                             gridspec_kw=dict(width_ratios=ANCHOS_PERU), squeeze=False)
+    hay_no_emerge = False
     for i, (ruido, ref, kappa, est) in enumerate(filas):
         da = m[campo].sel(referencia=ref, ruido=ruido, kappa=kappa, estacion=est)
         da = rellenar_no_emerge(da, valido_conjunto() if campo == "toe_m1" else oceano())
+        hay_no_emerge |= bool((da == NO_EMERGE).any())
         tit = f"{NOM_RUIDO[ruido].capitalize()}, κ = {kappa}, {NOM_REF[ref]}, {NOM_EST[est]}"
         im = mapa_anio(axs[i, 0], da, NIV_TOE, tit, letra=LETRAS[2 * i])
         mapa_anio(axs[i, 1], da, NIV_TOE, "      Costa del Perú", letra=LETRAS[2 * i + 1], recuadro=True)
     barra_anio(fig, im, axs, NIV_TOE, label="Año de emergencia", shrink=0.8)
-    nota_escala(fig)
+    nota_escala(fig, hay_no_emerge=hay_no_emerge)
     fig.suptitle(titulo)
     return fig
 

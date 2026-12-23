@@ -22,7 +22,7 @@ Salidas (data/processed/e4/):
   resumen_toe_modelos.csv    TOE por modelo: mediana, p10, p90, cuantos
                              emergen antes de 2098 y cuantos ya en 2025.
   resumen_tod.csv            ToD de los 45 pares modelo-escenario y de
-                             ERSSTv5 (regresion desde 1921 y desde 1960).
+                             ERSSTv5 (regresion desde 1951).
   contraste_metodos.csv      M1 (kappa=1) frente a ToD, por modelo y
                              escenario, y su diferencia.
   hipotesis_nino12_nino34.csv  prueba de la hipotesis de E1 (Nino 1+2
@@ -129,10 +129,6 @@ def main():
         r["tod_ERSSTv5"] = o.loc[(var, est), "tod"]
         r["tod_ERSSTv5_txt"] = "no detectado" if np.isnan(r["tod_ERSSTv5"]) else f"{r['tod_ERSSTv5']:.0f}"
         r["p_ERSSTv5_2025"] = o.loc[(var, est), "p_fin"]
-        t60 = o.loc[(var, est), "tod_ini1960"]
-        r["tod_ERSSTv5_ini1960"] = t60
-        r["tod_ERSSTv5_ini1960_txt"] = "no detectado" if np.isnan(t60) else f"{t60:.0f}"
-        r["p_ERSSTv5_2025_ini1960"] = o.loc[(var, est), "p_fin_ini1960"]
         filas.append(r)
     pd.DataFrame(filas).to_csv(d / "resumen_tod.csv", index=False, float_format="%.4g")
 
@@ -183,7 +179,7 @@ def main():
     r = pd.read_csv(d / "resumen_tod.csv")
     print("  ToD (anual):", file=sys.stderr)
     print(r[r.estacion == "anual"][["variable", "mediana_txt", "p10_txt", "p90_txt", "n_emerge",
-                                    "n_detecta_con_datos_a_2025", "tod_ERSSTv5_txt", "tod_ERSSTv5_ini1960_txt"]]
+                                    "n_detecta_con_datos_a_2025", "tod_ERSSTv5_txt"]]
           .to_string(index=False), file=sys.stderr)
     c = con[con.estacion == "anual"].groupby("variable").dif_m1_menos_tod.median()
     print(f"  Mediana (TOE M1 kappa=1 - ToD), anual [anios]:\n{c.round(0).to_string()}", file=sys.stderr)

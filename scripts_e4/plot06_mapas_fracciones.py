@@ -2,7 +2,7 @@
 """plot06 -- Figura 6 del informe E4: figures/e4/e4_06_mapas_fracciones.png
 
 Fraccion de la incertidumbre de la TSM anual que aporta cada fuente en
-2050 y 2090, punto por punto de grilla (referencia 1985-2014). Columnas =
+2050 y 2090, punto por punto de grilla (referencia 1951-1980). Columnas =
 variabilidad interna, modelo, escenario (los colores de uncert_cmip).
 
 Entrada: mapas_toe_tod.nc (r08)

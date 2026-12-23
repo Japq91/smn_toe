@@ -54,15 +54,17 @@ def modelos_grupo(nombre=GRUPO):
 
 # --- Periodos -----------------------------------------------------------
 
-# Referencias del cambio Delta T(t). Principal: 1985-2014, los ultimos
-# 30 anios antes de los escenarios (regla de Szabo y Szepszo 2016, que
-# usan 1971-2000 en CMIP3 por la misma razon; igual que E3). Se calcula
-# en paralelo con 1951-1980 (prueba pedida para el informe). La
+# Referencia del cambio Delta T(t): 1951-1980, la unica (decision del
+# usuario, 2026-12-22; antes 1985-2014 principal y 1951-1980 en
+# paralelo). Son los primeros 30 anios del periodo de ajuste 1951-2098,
+# que tambien es el inicio de la comparacion del ruido observado y de la
+# regresion del ToD. No es la regla de Szabo y Szepszo (2016), que usan
+# los 30 anios previos a los escenarios. La
 # referencia solo desplaza la senal: no cambia el ajuste, ni V(t), ni
 # M(t) (la varianza entre modelos de Delta T si cambia, porque cada
 # modelo se desplaza por su propia media de referencia).
-REFERENCIAS = {"1985-2014": (1985, 2014), "1951-1980": (1951, 1980)}
-REF_PRINCIPAL = "1985-2014"
+REFERENCIAS = {"1951-1980": (1951, 1980)}
+REF_PRINCIPAL = "1951-1980"
 
 # Periodo COMUN: todo el analisis usa solo los anios que tienen los 15
 # modelos en los 3 escenarios (decision del equipo, 2026-11-25; es
@@ -145,11 +147,12 @@ DDOF_V = 0
 # (el "zero padding" de W no usa datos).
 TOD_BASE = (COMUN[0], 1950)  # anomalias respecto de esta climatologia
 TOD_PAD = (1861, 1920)       # "zero padding" del indice tropical
-TOD_INICIO = 1921            # inicio de la regresion [1921, T]
-# Solo para ERSSTv5: inicio alternativo 1960. Gopika et al. advierten
-# que en el Pacifico oriental los datos anteriores a 1960 son dudosos, y
-# el ToD observado depende de ese tramo (no se aplica a los modelos).
-TOD_INICIO_OBS_ALT = 1960
+# Inicio de la regresion [1951, T], el unico (decision del usuario,
+# 2026-12-22): el mismo inicio que el ajuste polinomial y la referencia
+# del TOE, para comparar ToD y TOE sobre el mismo periodo, y sin los
+# datos anteriores a 1950, de poca cobertura. Gopika et al. empiezan en
+# 1921. Modelos y ERSSTv5 usan el mismo inicio.
+TOD_INICIO = 1951
 TOD_N_MIN = 10               # T >= TOD_INICIO + N_MIN - 1 (evita n de 2-9)
 TOD_ALFA = 0.05              # nivel de la prueba t (95 %)
 # Direccion de la prueba, fijada a priori: calentamiento (+1, una cola)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""plotA14 -- Figura A14 del informe E4: figures/e4/e4_A14_tod_trimestres.png
+"""plotA13 -- Figura A13 del informe E4: figures/e4/e4_A13_tod_trimestres.png
 
 Tiempo de deteccion (ToD, Gopika et al. 2024) de la TSM de Nino 3.4 y
 Nino 1+2 en cada estacion, con TODOS los modelos y escenarios, como el
@@ -8,12 +8,12 @@ cada uno de los 45 pares modelo-escenario (regresion sobre el indice de
 calentamiento tropical hasta 2098) y se resume en una sola caja por
 estacion (p25-p75, bigotes p10-p90, mediana con su valor; puntos: los
 pares fuera de p10-p90). Junto a ella: ToD de ERSSTv5 (datos hasta 2025;
-regresion desde 1921 y desde 1960) y el TOE del conjunto (Szabo y
-Szepszo; kappa = 1, referencia 1985-2014) con el ruido de los modelos y
+regresion desde 1951) y el TOE del conjunto (Szabo y
+Szepszo; kappa = 1, referencia 1951-1980) con el ruido de los modelos y
 con el observado.
 
 Entrada: tod.csv (r05), toe_conjunto.csv (r04)
-Uso: python3 scripts_e4/plotA14_tod_trimestres.py   (o bash rune4plot.sh A14)
+Uso: python3 scripts_e4/plotA13_tod_trimestres.py   (o bash rune4plot.sh A13)
 """
 import sys
 from pathlib import Path
@@ -21,7 +21,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from plot00_comun_e4 import *  # noqa: F401,F403  (config, cargas y funciones de dibujo comunes)
 
-MARC_OBS = {"tod": ("*", "ERSSTv5, regresión desde 1921"), "tod_ini1960": ("D", "ERSSTv5, regresión desde 1960")}
+MARC_OBS = {"tod": ("*", "ERSSTv5")}
 COL_CAJA = "#56B4E9"
 TOE_ESTILO = {"modelos": dict(color="#0072B2", ls="--", label="TOE del conjunto, ruido de los modelos"),
               "obs": dict(color="#CC79A7", ls=":", label="TOE del conjunto, ruido observado")}
@@ -71,7 +71,7 @@ def main():
     fig.legend(handles=h, loc="outside lower center", ncol=3, frameon=False, fontsize=8)
     fig.suptitle(f"Tiempo de detección de la TSM con todos los modelos y escenarios "
                  f"(cajas: {len(SEL) * len(ESCS)} pares; sobre {FIN} = no detectado)")
-    guardar(fig, "A14_tod_trimestres")
+    guardar(fig, "A13_tod_trimestres")
 
 
 if __name__ == "__main__":

@@ -4,7 +4,7 @@
 Mapa del anio de emergencia (TOE de Szabo y Szepszo) de la TSM anual,
 punto por punto de grilla, como Gopika et al. 2024 y con la escala de
 uncert_cmip: conjunto de 15 modelos y 3 escenarios, kappa = 1, referencia
-1985-2014. Filas = ruido de los modelos y ruido observado; columna derecha
+1951-1980. Filas = ruido de los modelos y ruido observado; columna derecha
 = recuadro de la costa del Peru (como los mapas de uncert_cmip).
 
 Entrada: mapas_toe_tod.nc (r08)
@@ -20,7 +20,8 @@ from plot00_comun_e4 import *  # noqa: F401,F403  (config, cargas y funciones de
 
 def main():
     filas = [(r, REF, 1, "anual") for r in RUIDOS]
-    fig = figura_toe("toe_m1", filas, f"TOE de la TSM anual por punto de grilla (conjunto de {len(SEL)} modelos)")
+    fig = figura_toe("toe_m1", filas, f"TOE de la TSM anual por punto de grilla (conjunto de {len(SEL)} modelos)",
+                     robusta=True)
     guardar(fig, "05_mapas_toe")
 
 

@@ -2,7 +2,7 @@
 """plotA02 -- Figura A2 del informe E4: figures/e4/e4_A02_fraccion_trimestres.png
 
 Como la Figura 3 (fraccion de la incertidumbre en area apilada) para cada
-trimestre, referencia 1985-2014. Filas = trimestres, columnas = cajas.
+trimestre, referencia 1951-1980. Filas = trimestres, columnas = cajas.
 
 Entrada: particion.csv (r03)
 Uso: python3 scripts_e4/plotA02_fraccion_trimestres.py   (o bash rune4plot.sh A02)

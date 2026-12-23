@@ -2,7 +2,7 @@
 """plotA07 -- Figura A7 del informe E4: figures/e4/e4_A07_tsm_relativa.png
 
 Como la Figura 4 (cociente senal/ruido y TOE) para la TSM relativa (caja
-menos la media 30S-30N), referencia 1985-2014: el calentamiento propio de
+menos la media 30S-30N), referencia 1951-1980: el calentamiento propio de
 cada caja respecto del tropico, que emerge mucho mas tarde o no emerge.
 
 Entrada: particion.csv (r03), toe_conjunto.csv (r04)

@@ -19,10 +19,11 @@ from plot00_comun_e4 import *  # noqa: F401,F403  (config, cargas y funciones de
 
 
 def main():
-    fig, axs = plt.subplots(2, 2, figsize=(10, 6.2), layout="constrained", sharex=True, sharey=True)
-    for i, var in enumerate(CAJAS):
-        for j, ref in enumerate(REFS):
-            ax = axs[i, j]
+    fig, axs = plt.subplots(1, 2, figsize=(10, 4.0), layout="constrained", sharex=True, sharey=True)
+    ref = REF
+    for j, var in enumerate(CAJAS):
+        if True:
+            ax = axs[j]
             d = ens(particion(), referencia=ref, variable=var, estacion="anual").dropna(subset=["V"])
             ax.plot(d.anio, d.GV, color=COL_RUIDO["modelos"], lw=1.6, label="|G|/√V, ruido de los modelos (residuos de los 15 modelos)")
             ax.plot(d.anio, d.GV_corr, color=COL_RUIDO["obs"], lw=1.6, ls="--", label=r"|G|/√V$_{corr}$, ruido observado (V · V$_{obs}$/V$_{mod}$)")
@@ -36,11 +37,10 @@ def main():
             ax.set_xlim(d.anio.min(), FIN)
             if j == 0:
                 ax.set_ylabel("Señal / ruido")
-            p0.titulo_panel(ax, LETRAS[2 * i + j], f"{NOM_VAR[var]}, {NOM_REF[ref]}")
-    axs[0, 0].set_ylim(0, None)   # al final: el maximo es el de los cuatro paneles
-    for ax in axs[1]:
-        ax.set_xlabel("Año")
-    h, l = axs[0, 0].get_legend_handles_labels()
+            ax.set_xlabel("Año")
+            p0.titulo_panel(ax, LETRAS[j], f"{NOM_VAR[var]}, {NOM_REF[ref]}")
+    axs[0].set_ylim(0, None)   # al final: el maximo es el de los dos paneles
+    h, l = axs[0].get_legend_handles_labels()
     h += [Line2D([], [], color="k", lw=0.7, ls=":"), Line2D([], [], color="k", lw=0.7, ls="-."),
           tuple(Line2D([], [], color=COL_RUIDO[r], marker="o", ms=6, mec="k", mew=0.5, ls="") for r in RUIDOS)]
     l += ["κ = 1: la señal iguala al ruido", "κ = 2: la señal duplica al ruido",

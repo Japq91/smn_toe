@@ -3,7 +3,7 @@
 
 Valor p de la pendiente de la regresion de la TSM observada (ERSSTv5)
 sobre el indice de calentamiento tropical, en funcion del anio final T de
-la regresion (desde 1921), para el anio y cada trimestre. El ToD es el
+la regresion (desde 1951), para el anio y cada trimestre. El ToD es el
 anio desde el cual p queda bajo 0.05 hasta el final de los datos.
 
 Entrada: tod_pvalores.nc (r05)

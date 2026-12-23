@@ -288,7 +288,7 @@ e3_informe/info/gen_e3_ppt.py      # la regenera desde figures/e3/ y resumen_mul
 
 ## Entregable 4 — Incertidumbre, señal-ruido y tiempo de emergencia
 
-Actividades d) y e) del TdR. Con los 15 modelos del E2 y los tres escenarios (45 pares modelo-escenario) se separa la incertidumbre de la TSM proyectada en Niño 3.4 y Niño 1+2 en variabilidad interna, modelo y escenario, y se calculan la relación señal-ruido y el tiempo de emergencia (TOE) según Szabó y Szépszó (2016), con κ = 1 y 2 y referencias 1985–2014 (principal) y 1951–1980. Como complemento se calcula el tiempo de detección (ToD) de Gopika et al. (2024). Todo se hace para la TSM anual y por trimestre, en las dos cajas y en cada punto de grilla de 30°S–30°N. El TOE se da siempre como par "ruido de los modelos / ruido observado": el ruido observado reescala la varianza interna de los modelos al nivel de ERSSTv5, porque los modelos sobrestiman la variabilidad de Niño 3.4 y subestiman la de Niño 1+2.
+Actividades d) y e) del TdR. Con los 15 modelos del E2 y los tres escenarios (45 pares modelo-escenario) se separa la incertidumbre de la TSM proyectada en Niño 3.4 y Niño 1+2 en variabilidad interna, modelo y escenario, y se calculan la relación señal-ruido y el tiempo de emergencia (TOE) según Szabó y Szépszó (2016), con κ = 1 y 2 y referencia 1951–1980. Como complemento se calcula el tiempo de detección (ToD) de Gopika et al. (2024), con la regresión desde 1951. Todo se hace para la TSM anual y por trimestre, en las dos cajas y en cada punto de grilla de 30°S–30°N. El TOE se da siempre como par "ruido de los modelos / ruido observado": el ruido observado reescala la varianza interna de los modelos al nivel de ERSSTv5, porque los modelos sobrestiman la variabilidad de Niño 3.4 y subestiman la de Niño 1+2.
 
 ### Ejecución
 
@@ -301,17 +301,17 @@ bash rune4plot.sh [desde] [hasta]   # figuras: scripts_e4/plot<código>_<nombre>
 |---|---|---|
 | r00 | Prueba las funciones con series sintéticas de respuesta conocida; si falla, se detiene | (registro) |
 | r01 | Series anuales y trimestrales de modelos y ERSSTv5 (cajas, 30°S–30°N y TSM relativa) | `series_estacionales_1850-2100.nc` |
-| r02 | Polinomio de 4.º grado (señal), residuo y ΔT por referencia | `senal_residuo_1951-2098.nc` |
+| r02 | Polinomio de 4.º grado (señal), residuo y ΔT respecto de 1951–1980 | `senal_residuo_1951-2098.nc` |
 | r03 | V, M, S, T, G, fracciones, STN y ruido observado | `particion.csv`, `ruido_obs.csv` |
 | r04 | TOE del conjunto, por escenario y por modelo | `toe_conjunto.csv`, `toe_por_modelo.csv` |
-| r05 | ToD de modelos y ERSSTv5, y variantes del ToD observado | `tod.csv`, `tod_pvalores.nc`, `tod_obs_*.csv` |
+| r05 | ToD de modelos y ERSSTv5 (regresión desde 1951) | `tod.csv`, `tod_pvalores.nc` |
 | r06 | Variabilidad interna frente a la dispersión entre modelos del E3 | `ruido_enso.csv` |
 | r07 | Tablas resumen, contraste TOE–ToD, hipótesis Niño 1+2 frente a Niño 3.4 | `resumen_*.csv`, `hipotesis_nino12_nino34.csv` |
 | r08, r08b | Mapas del TOE, del ToD, de la señal y del ruido por punto de grilla | `mapas_toe_tod.nc`, `mapas_senal_ruido.nc` |
 | r09 | Exporta la TSM al formato de `uncert_cmip` (verificación cruzada) | `uncert_cmip/` |
 | r10 | Inventario con SHA-256 de los productos de E1–E4 | `inventario_productos.csv` |
 
-Cada figura sale de su propio script, `scripts_e4/plot<código>_<nombre>.py`, que solo lee `data/processed/e4/` y guarda `figures/e4/e4_<código>_<nombre>.png`. Como en el E3, el código es el **número de la figura en el informe**: `01`–`09` las del cuerpo y `A01`–`A16` las del anexo. `rune4plot.sh` las corre en orden y las copia a `e4_informe/figuras/`. Si se agrega, quita o reordena una figura, se renombran script y PNG para que el código siga siendo el número de la figura. Detalle de métodos y decisiones en `scripts_e4/README.md` y `data/processed/e4/README.md`.
+Cada figura sale de su propio script, `scripts_e4/plot<código>_<nombre>.py`, que solo lee `data/processed/e4/` y guarda `figures/e4/e4_<código>_<nombre>.png`. Como en el E3, el código es el **número de la figura en el informe**: `01`–`09` las del cuerpo y `A01`–`A15` las del anexo. `rune4plot.sh` las corre en orden y las copia a `e4_informe/figuras/`. Si se agrega, quita o reordena una figura, se renombran script y PNG para que el código siga siendo el número de la figura. Detalle de métodos y decisiones en `scripts_e4/README.md` y `data/processed/e4/README.md`.
 
 ### Informe, presentación y estudio final
 

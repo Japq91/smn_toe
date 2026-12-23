@@ -9,7 +9,7 @@ campos que r08 no guarda:
   ruido   sqrt(V(t)) del conjunto (residuos de los 15 modelos y los 3
           escenarios, 30 anios previos, suavizado de 10) en ANIOS_RUIDO;
   senal   G(t) = media de Delta T de los 15 modelos y los 3 escenarios
-          (ref. 1985-2014) en ANIOS_SENAL, y la media por escenario.
+          (ref. 1951-1980) en ANIOS_SENAL, y la media por escenario.
 El ruido observado es ruido * sqrt(razon_ruido_obs) de r08 (no se
 guarda aparte). Rapido (~5 min): no calcula ToD ni TOE por modelo.
 

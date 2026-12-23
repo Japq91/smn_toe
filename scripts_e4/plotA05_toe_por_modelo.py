@@ -7,7 +7,7 @@ ruido de todos, Figuras 4-5). Aca, como Hawkins y Sutton (2012), la misma
 regla se aplica a cada modelo y escenario con su propia senal y su propio
 ruido: 45 anios de emergencia, que muestran la dispersion entre modelos y
 son los que se comparan con el ToD. (La prueba de la hipotesis del E1,
-Nino 1+2 frente a Nino 3.4, esta en el estudio final; ver r07.) TSM anual, kappa = 1, referencia 1985-2014. Cajas entre
+Nino 1+2 frente a Nino 3.4, esta en el estudio final; ver r07.) TSM anual, kappa = 1, referencia 1951-1980. Cajas entre
 los 15 modelos (25-75, mediana, bigotes 10-90) y un punto por modelo.
 Columnas = ruido de los modelos y ruido observado.
 

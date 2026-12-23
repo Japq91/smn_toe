@@ -298,10 +298,10 @@ q11 & Curvas y mapas multimodelo para las figuras & \archivo{ens_*.csv}, \archiv
 \midrule
 r00 & Prueba las funciones con series sintéticas de respuesta conocida; si falla, corta & (registro) \\
 r01 & Series anuales y trimestrales de modelos y ERSSTv5, incluida la banda 30°S--30°N & \archivo{series_estacionales_1850-2100.nc} \\
-r02 & Polinomio de 4.º grado (señal), residuo y $\Delta T$ por referencia & \archivo{senal_residuo_1951-2098.nc} \\
+r02 & Polinomio de 4.º grado (señal), residuo y $\Delta T$ respecto de 1951--1980 & \archivo{senal_residuo_1951-2098.nc} \\
 r03 & $V$, $M$, $S$, $T$, $G$, fracciones, STN; ruido observado & \archivo{particion.csv}, \archivo{ruido_obs.csv}, \archivo{ruido_modelos.nc} \\
 r04 & TOE del conjunto, por escenario y por modelo & \archivo{toe_conjunto.csv}, \archivo{toe_por_modelo.csv} \\
-r05 & ToD de modelos y ERSSTv5 (desde 1921 y 1960; inicios 1890--1980; variantes de fin, fórmula y caja de Gopika) & \archivo{tod.csv}, \archivo{tod_pvalores.nc}, \archivo{tod_obs_inicio.csv}, \archivo{tod_obs_variantes.csv} \\
+r05 & ToD de modelos y ERSSTv5, regresión desde 1951 & \archivo{tod.csv}, \archivo{tod_pvalores.nc} \\
 r06 & Variabilidad interna frente a dispersión entre modelos de los cambios de E3 & \archivo{ruido_enso.csv} \\
 r07 & Tablas resumen, contraste TOE--ToD, hipótesis Niño~1+2 frente a Niño~3.4 & \archivo{resumen_*.csv}, \archivo{hipotesis_nino12_nino34.csv} \\
 r08 & TOE y ToD por punto de grilla (unos 55 minutos) & \archivo{mapas_toe_tod.nc} \\
@@ -312,7 +312,7 @@ r10 & Inventario con SHA-256 de E1--E4; con \texttt{--paquete}, el \texttt{.tar.
 \end{tabular}
 \end{table}
 
-\noindent\textbf{Lógica del cálculo.} r02 ajusta a cada serie (modelo, escenario, caja, estación) un polinomio de 4.º grado en 1951--2098: el polinomio es la señal y los residuos dan el ruido ($\sqrt{V}$). r03 calcula $V(t)$ como la varianza de los residuos de los 45 pares modelo-escenario en $[t-30, t-1]$, suavizada con una media móvil de 10 años hacia atrás; $M(t)$ como la media sobre escenarios de la varianza entre modelos de $\Delta T$; $S(t)$ como la varianza entre escenarios de la media multimodelo; y reescala $V$ por el factor $V_{\mathrm{obs}}/V_{\mathrm{mod}}$ (residuos de ERSSTv5 y de los modelos en 1951--2025) para obtener $V_{\mathrm{corr}}$ y el ruido observado, $\sqrt{V_{\mathrm{corr}}}$. r04 busca el primer año con $|G|/\sqrt{V} > \kappa$. r05, independiente de r02--r04, regresa la TSM sobre el índice de calentamiento tropical en $[1921, T]$ y busca el año desde el cual la pendiente es significativa hasta el final. r08 repite r02--r05 en cada punto de grilla con versiones vectorizadas de las mismas funciones (\archivo{common_e4.varianza_interna_acumulada}, \archivo{common_e4.tod_campo}).
+\noindent\textbf{Lógica del cálculo.} r02 ajusta a cada serie (modelo, escenario, caja, estación) un polinomio de 4.º grado en 1951--2098: el polinomio es la señal y los residuos dan el ruido ($\sqrt{V}$). r03 calcula $V(t)$ como la varianza de los residuos de los 45 pares modelo-escenario en $[t-30, t-1]$, suavizada con una media móvil de 10 años hacia atrás; $M(t)$ como la media sobre escenarios de la varianza entre modelos de $\Delta T$; $S(t)$ como la varianza entre escenarios de la media multimodelo; y reescala $V$ por el factor $V_{\mathrm{obs}}/V_{\mathrm{mod}}$ (residuos de ERSSTv5 y de los modelos en 1951--2025) para obtener $V_{\mathrm{corr}}$ y el ruido observado, $\sqrt{V_{\mathrm{corr}}}$. r04 busca el primer año con $|G|/\sqrt{V} > \kappa$. r05, independiente de r02--r04, regresa la TSM sobre el índice de calentamiento tropical en $[1951, T]$ y busca el año desde el cual la pendiente es significativa hasta el final. r08 repite r02--r05 en cada punto de grilla con versiones vectorizadas de las mismas funciones (\archivo{common_e4.varianza_interna_acumulada}, \archivo{common_e4.tod_campo}).
 
 % ============================================================
 \section{Figuras}
@@ -379,16 +379,15 @@ Selección de modelos & 15 que pasan el filtro de eventos & E2, p10--p11 \\
 Periodos E3 & Hist. 1985--2014; P1 2036--2065; P2 2071--2100 & \archivo{common_e3.py}; 30 años cada uno \\
 Significancia E3 & Wilcoxon pareado y Holm, $p < 0.05$; robusto si $\geq 80$\,\% coincide en signo & q10 \\
 Periodo común E4 & 1901--2098; ajuste 1951--2098 & \archivo{common_e4.COMUN}; IITM-ESM empieza en 1901 y termina en 2098--2099 \\
-Referencias E4 & 1985--2014 (principal), 1951--1980 & \archivo{common_e4.REFERENCIAS}; misma regla de \citet{szabo2016} \\
+Referencia E4 & 1951--1980 (única) & \archivo{common_e4.REFERENCIAS}; decisión del estudio (\citet{szabo2016} usan los 30 años previos a los escenarios) \\
 Señal & Polinomio de 4.º grado & \citet[Ec.~12.1]{szabo2016} \\
 Ventana de $V$ & $[t-30, t-1]$ + media móvil de 10 años hacia atrás & \citet{szabo2016}; convención de \archivo{uncert_cmip} \\
 Varianzas & Poblacionales (ddof~$=0$) & Como \citet{hawkins2009} \\
 TOE & Primer año con $|G|/\sqrt{V} > \kappa$; $\kappa = 1, 2$ & \citet[Ec.~12.9]{szabo2016}; $\kappa = 2$ de \citet{hawkins2012} \\
 Ruido observado & $\sqrt{V_{\mathrm{corr}}}$, con $V_{\mathrm{corr}} = V \cdot V_{\mathrm{obs}}/V_{\mathrm{mod}}$; residuos 1951--2025 & Única sensibilidad; motivación de \citet{hawkins2012} \\
-ToD: regresión & $[1921, T]$; $W$ = TSM 30°S--30°N, base 1901--1950 & \citet{gopika2024}; base acortada al periodo común \\
-ToD: $n_{\mathrm{ef}}$ & Producto de autocorrelaciones residuo $\times$ $W$ & \citet{bretherton1999}; r00: 7\,\% de falsas detecciones frente a 9--13\,\% \\
+ToD: regresión & $[1951, T]$ en modelos y ERSSTv5; $W$ = TSM 30°S--30°N, base 1901--1950 & \citet{gopika2024} usan $[1921, T]$; aquí el mismo periodo del TOE; base acortada al periodo común \\
+ToD: $n_{\mathrm{ef}}$ & Producto de autocorrelaciones residuo $\times$ $W$ & \citet{bretherton1999}; r00: 4--7\,\% de falsas detecciones frente a 6--12\,\% \\
 ToD: dirección & Una cola (TSM), dos colas (TSM relativa) & Fijada de antemano \\
-ToD observado & También desde 1960 e inicios 1890--1980 & Datos dudosos antes de 1960 \citep{gopika2024} \\
 Mapas E4 & Solo puntos con océano en los 15 modelos & r08; 3759 de 4231 puntos \\
 \bottomrule
 \end{longtable}

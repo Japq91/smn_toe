@@ -3,8 +3,7 @@
 proyectada en sus tres fuentes (metodo M1: Hawkins y Sutton 2009, con
 las modificaciones de Szabo y Szepszo 2016), con los 15 modelos de E2 y
 los tres escenarios, para cada variable (nino34, nino12, rel34, rel12),
-estacion (anual, DJF, MAM, JJA, SON) y referencia (1985-2014 y
-1951-1980).
+estacion (anual, DJF, MAM, JJA, SON) y referencia 1951-1980.
 
   V(t)  variabilidad interna: varianza de los residuos de todos los
         modelos y escenarios en los 30 anios previos a t, suavizada con

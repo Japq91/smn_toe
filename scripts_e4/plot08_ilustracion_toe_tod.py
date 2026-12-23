@@ -4,7 +4,7 @@
 Comparacion de las series del TOE y del ToD, como la Fig. 2 de Gopika
 et al. (2024).
   Columna izquierda (TOE, con TODOS los modelos, como el resultado del
-    informe): anomalia anual de la TSM respecto de 1985-2014 de los 45
+    informe): anomalia anual de la TSM respecto de 1951-1980 de los 45
     pares modelo-escenario (rango 5-95 %, gris), senal G(t) del conjunto
     (negro) y banda +-kappa sqrt(V(t)) del conjunto (sombra, kappa = 1);
     punteado: borde con el ruido observado. Lineas verticales: TOE del
@@ -15,15 +15,15 @@ et al. (2024).
     resume con la mediana (como en el informe). Anomalia respecto de
     1901-1950 (gris, 5-95 %), mediana de la senal de la regresion sobre W
     en todo el periodo (negro punteado) y de la senal estimada solo con
-    [1921, T] evaluada en T (azul; sombra 10-90 %); en naranja (eje derecho)
+    [1951, T] evaluada en T (azul; sombra 10-90 %); en naranja (eje derecho)
     la mediana de la significancia 1 - p de la pendiente (sombra 25-75 %).
     Linea vertical naranja: mediana del ToD de los 45 pares (sombra: 10-90 %).
   Una leyenda por columna, debajo de las series (los paneles de cada columna
   son iguales); el anio de cada linea vertical va escrito junto a ella.
   Fila 3 (como los paneles c y d de Gopika): mapas del TOE del conjunto
-    (kappa = 1, ruido de los modelos, ref. 1985-2014) y de la mediana del
+    (kappa = 1, ruido de los modelos, ref. 1951-1980) y de la mediana del
     ToD de los 45 pares, con las cajas y la misma escala de anios.
-La figura recalcula W y la regresion en [1921, T] de los 45 pares con
+La figura recalcula W y la regresion en [1951, T] de los 45 pares con
 common_e4 (lo mismo que r05; el p-valor se lee de tod_pvalores.nc).
 
 Entrada: series_estacionales_*.nc (r01), particion.csv (r03),
@@ -134,7 +134,7 @@ def main():
              (_P(color="#D55E00", alpha=0.15), Line2D([], [], color="#D55E00", lw=1.2)),
              (_P(color="0.5", alpha=0.15), Line2D([], [], color="#D55E00", lw=1.4))]
     l_tod = ["anomalía anual, 45 pares (5–95 %)", "señal con todo el período",
-             "señal con [1921, T], en T (mediana; 10–90 %)", "significancia 1 − p (mediana; 25–75 %)",
+             "señal con [1951, T], en T (mediana; 10–90 %)", "significancia 1 − p (mediana; 25–75 %)",
              "ToD (mediana; sombra 10–90 %)"]
     kw = dict(fontsize=8, frameon=False, ncol=2, columnspacing=1.2, handlelength=2.2)
     axs[1, 0].legend(h_toe, l_toe, loc="upper center", bbox_to_anchor=(0.5, -0.17), **kw)
@@ -145,10 +145,15 @@ def main():
     toe = m.toe_m1.sel(referencia=REF, ruido="modelos", kappa=KAPPA, estacion="anual")
     tdd = m.tod_modelo_mediana.sel(variable="sst", estacion="anual")
     # misma escala en los dos mapas, para compararlos directamente
-    mapa_anio(am[0], rellenar_no_emerge(toe, valido_conjunto()), NIV_TOD,
-              f"TOE del conjunto (κ = {KAPPA}, ruido de los modelos)", letra=LETRAS[4])
-    im = mapa_anio(am[1], rellenar_no_emerge(tdd), NIV_TOD, "ToD, mediana de 45 pares", letra=LETRAS[5])
-    barra_anio(sf[1], im, am, NIV_TOD, label="Año", cada=2, orientation="horizontal", shrink=0.6, aspect=50)
+    # escala ajustada a los anios presentes (robusta), comun a los dos mapas
+    niv = niveles_robustos([toe, tdd])
+    for ax, da, tit, k in ((am[0], toe, f"TOE del conjunto (κ = {KAPPA}, ruido de los modelos)", 4),
+                           (am[1], tdd, "ToD, mediana de 45 pares", 5)):
+        da = da.where(oceano())
+        im = mapa_anio(ax, da, niv, tit, letra=LETRAS[k])
+        marcar_no(ax, da)
+    barra_anio(sf[1], im, am, niv, label="Año",
+               orientation="horizontal", shrink=0.6, aspect=50)
     fig.suptitle("Emergencia y detección con los 15 modelos y 3 escenarios (como Gopika et al. 2024, Fig. 2)")
     guardar(fig, "08_ilustracion_toe_tod")
 

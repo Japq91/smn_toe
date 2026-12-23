@@ -14,7 +14,7 @@ Convenciones:
 - `variable` ∈ {nino34, nino12, rel34, rel12}; `rel` es la caja menos la
   TSM 30°S–30°N. r01 trae además `trop30`.
 - `estacion` ∈ {anual, DJF, MAM, JJA, SON}; DJF tiene el año de enero.
-- `referencia` ∈ {1985-2014 (principal), 1951-1980}.
+- `referencia` = 1951-1980 (la única; antes 1985-2014 principal y 1951-1980 en paralelo).
 - `ruido` ∈ {modelos, obs}. `obs` es V(t) reescalado al nivel de ERSSTv5.
 - `kappa` ∈ {1, 2}.
 - Años de TOE/ToD: NaN = no emerge o no se detecta antes de 2098 (2025
@@ -75,11 +75,8 @@ variable y estación, para el conjunto (`number` = conjunto) y por modelo.
   - `tod_2025`: el modelo cortado en 2025, para comparar con lo
     observado.
   - `pendiente_fin`, `p_fin`.
-  - Solo en ERSSTv5: `tod_ini1960`, `pendiente_fin_ini1960` y
-    `p_fin_ini1960` (regresión desde 1960).
+  - Regresión desde 1951 en los modelos y en ERSSTv5 (sin inicios alternativos).
 - `tod_pvalores.nc`: p y pendiente de la regresión para cada fin de ventana T (modelos y ERSSTv5).
-- `tod_obs_inicio.csv` (variable, estacion, inicio, tod, p_fin): ToD de ERSSTv5 con la regresión desde 1890, 1895, ..., 1980 (Gopika et al., Fig. 9).
-- `tod_obs_variantes.csv` (variable, fin, formula, inicio, tod, p_fin): ToD de ERSSTv5 (TSM anual de nino34, nino12 y la caja EEP de Gopika et al., ~2°S–2°N, 180°–100°O) con fin 2025 y 2022 y con las dos fórmulas de n_eff (`bretherton`, la adoptada; `gopika`, r_e²), para cada año de inicio. Compara con Gopika et al., Fig. 9a. `python3 scripts_e4/r05_tod.py variantes` lo regenera solo.
 
 ## `ruido_enso.csv` (r06)
 
@@ -126,8 +123,8 @@ Por punto de grilla (30°S–30°N, ~2°):
 - `tod_modelo(number, escenario, variable, estacion, lat, lon)`: ToD,
   con `variable` = sst o rsst; además `tod_modelo_mediana` y
   `tod_frac_detecta`.
-- `tod_obs(inicio, variable, estacion, lat, lon)`: ToD de ERSSTv5 desde
-  1921 y desde 1960.
+- `tod_obs(variable, estacion, lat, lon)`: ToD de ERSSTv5 (regresión
+  desde 1951).
 
 NaN = no emerge o no se detecta (o tierra).
 
@@ -137,7 +134,7 @@ TSM anual, por punto de grilla, solo donde los 15 modelos tienen mar:
 
 - `ruido(anio_ruido, lat, lon)`: √V del conjunto en 2025 y 2098 (°C).
 - `senal(anio_senal, lat, lon)`: G, media de los 15 modelos y los 3
-  escenarios (ref. 1985–2014), en 2050 y 2098 (°C).
+  escenarios (ref. 1951–1980), en 2050 y 2098 (°C).
 - `senal_escenario(escenario, anio_senal, lat, lon)`: la misma media por
   escenario.
 

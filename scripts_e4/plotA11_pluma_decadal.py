@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""plotA12 -- Figura A12 del informe E4: figures/e4/e4_A12_pluma_decadal.png
+"""plotA11 -- Figura A11 del informe E4: figures/e4/e4_A11_pluma_decadal.png
 
 La Figura 2 (pluma de incertidumbre al estilo de la Fig. 2 de Hawkins y
 Sutton 2011) con la variabilidad interna de MEDIAS DE 10 ANIOS, como en
@@ -26,7 +26,7 @@ Que cambia respecto de la Figura 2:
 
 Entrada: particion.csv (r03), senal_residuo_1951-2098.nc (r02),
          series_estacionales_*.nc (r01)
-Uso: python3 scripts_e4/plotA12_pluma_decadal.py   (o bash rune4plot.sh A12)
+Uso: python3 scripts_e4/plotA11_pluma_decadal.py   (o bash rune4plot.sh A11)
 """
 import sys
 from pathlib import Path
@@ -36,7 +36,7 @@ from plot02_pluma_incertidumbre import figura  # noqa: E402
 
 
 def main():
-    figura(decadal=True, nombre="A12_pluma_decadal")
+    figura(decadal=True, nombre="A11_pluma_decadal")
 
 
 if __name__ == "__main__":

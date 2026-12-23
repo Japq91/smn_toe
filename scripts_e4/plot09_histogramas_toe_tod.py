@@ -5,9 +5,9 @@ Distribucion del ToD y del anio de emergencia entre los 45 pares
 modelo-escenario, TSM anual, como las Figs. 5c-d y 8b de Gopika et al.
 (2024): histograma en clases de 5 anios y, en gris (eje derecho), el
 porcentaje acumulado de pares que ya detectan / ya emergieron. Lineas
-verticales: ToD de ERSSTv5 (regresion desde 1921 y desde 1960) y TOE del
+verticales: ToD de ERSSTv5 (regresion desde 1951) y TOE del
 conjunto (Szabo y Szepszo) con los dos ruidos. Kappa = 1, referencia
-1985-2014.
+1951-1980.
 
 Entrada: tod.csv (r05), toe_por_modelo.csv y toe_conjunto.csv (r04)
 Uso: python3 scripts_e4/plot09_histogramas_toe_tod.py   (o bash rune4plot.sh 09)
@@ -53,12 +53,11 @@ def main():
         t = ens(tod(), fuente="modelo", variable=var, estacion="anual").tod
         histograma(ax, t, COL_TOD, izquierda=True)
         o = ens(tod(), fuente="obs", variable=var, estacion="anual").iloc[0]
-        for col, ls, lab in (("tod", "-", "desde 1921"), ("tod_ini1960", "--", "desde 1960")):
-            v = o[col]
-            if np.isfinite(v):
-                ax.axvline(v, color="k", ls=ls, lw=1.4, label=f"ERSSTv5 {lab}: {v:.0f}")
-            else:
-                ax.plot([], [], color="k", ls=ls, label=f"ERSSTv5 {lab}: no detectado")
+        v = o["tod"]
+        if np.isfinite(v):
+            ax.axvline(v, color="k", ls="-", lw=1.4, label=f"ERSSTv5: {v:.0f}")
+        else:
+            ax.plot([], [], color="k", ls="-", label=f"ERSSTv5: no detectado hasta {c4.OBS_FIN}")
         ax.legend(loc="upper left", fontsize=7, framealpha=0.9, edgecolor="none")
         p0.titulo_panel(ax, LETRAS[2 * i], f"Tiempo de detección, {NOM_VAR[var]}")
         ax = axs[i, 1]

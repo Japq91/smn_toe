@@ -10,9 +10,8 @@ de Szabo y Szepszo):
     Delta T(t) = ajuste(t) - media del ajuste en la referencia
 
 El ajuste es la respuesta forzada (senal) y el residuo la variabilidad
-interna (ruido). Delta T se calcula con las dos referencias
-(1985-2014, principal, y 1951-1980): el ajuste y el residuo no dependen
-de la referencia.
+interna (ruido). Delta T se calcula con la referencia 1951-1980: el
+ajuste y el residuo no dependen de la referencia.
 
 Ademas, para comparar el ruido de los modelos con el observado (r03),
 se ajusta el mismo polinomio en 1951-2025 a los modelos y a ERSSTv5: un

@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""plotA16 -- Figura A16 del informe E4: figures/e4/e4_A16_area_detectada.png
+"""plotA15 -- Figura A15 del informe E4: figures/e4/e4_A15_area_detectada.png
 
 Porcentaje del area oceanica del dominio (30S-30N, ponderada por cos(lat),
 solo puntos con mar en los 15 modelos) donde la senal de la TSM anual ya
 se detecto (ToD, discontinuas) o ya emergio (anio de emergencia de cada
 modelo, continuas), en funcion del anio, como la Fig. 3c-d de Gopika et
 al. (2024): todos los puntos y los 45 pares juntos. Emergencia con kappa
-= 1 y 2, ruido de los modelos, referencia 1985-2014. En negro, el ToD de
-ERSSTv5 (hasta 2025; regresion desde 1921 y desde 1960).
+= 1 y 2, ruido de los modelos, referencia 1951-1980. En negro, el ToD de
+ERSSTv5 (hasta 2025; regresion desde 1951).
 
 Entrada: mapas_toe_tod.nc (r08)
-Uso: python3 scripts_e4/plotA16_area_detectada.py   (o bash rune4plot.sh A16)
+Uso: python3 scripts_e4/plotA15_area_detectada.py   (o bash rune4plot.sh A15)
 """
 import sys
 from pathlib import Path
@@ -42,9 +42,8 @@ def main():
         e = m.toe_m1_modelo.sel(referencia=REF, ruido="modelos", kappa=k, estacion="anual")
         ax.plot(anios, porcentaje(e, peso, anios), color=col, lw=1.8, label=f"emergida (κ = {k}), modelos")
     ao = anios[anios <= c4.OBS_FIN]
-    for ini, ls in ((c4.TOD_INICIO, "--"), (c4.TOD_INICIO_OBS_ALT, ":")):
-        ax.plot(ao, porcentaje(m.tod_obs.sel(inicio=ini, variable="sst", estacion="anual"), peso, ao), color="k",
-                ls=ls, lw=1.6, label=f"detectada, ERSSTv5 (regresión desde {ini})")
+    ax.plot(ao, porcentaje(m.tod_obs.sel(variable="sst", estacion="anual"), peso, ao), color="k",
+            ls="--", lw=1.6, label=f"detectada, ERSSTv5 (regresión desde {c4.TOD_INICIO})")
     ax.axvline(c4.OBS_FIN, color="0.6", lw=0.7, ls=":")
     ax.set_xlim(anios[0], FIN)
     ax.set_ylim(0, 100)
@@ -53,7 +52,7 @@ def main():
     ax.grid(lw=0.4, alpha=0.4)
     ax.legend(fontsize=8, frameon=False, loc="lower right")
     fig.suptitle("Área donde el calentamiento de la TSM anual ya se detectó o ya emergió")
-    guardar(fig, "A16_area_detectada")
+    guardar(fig, "A15_area_detectada")
 
 
 if __name__ == "__main__":

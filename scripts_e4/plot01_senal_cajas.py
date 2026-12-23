@@ -5,7 +5,7 @@ Senal forzada (Delta T: polinomio de 4.o orden menos su media en la
 referencia) de la TSM anual de Nino 3.4 y Nino 1+2: media de los 15
 modelos (linea) y percentiles 10-90 (sombra) en cada escenario, con la
 anomalia observada de ERSSTv5 (1951-2025) y su polinomio. Columnas = las
-dos referencias (1985-2014 y 1951-1980).
+referencia 1951-1980.
 
 Entrada: senal_escenarios.csv (r03), series_estacionales_*.nc (r01),
          senal_residuo_*.nc (r02)
@@ -21,10 +21,11 @@ from plot00_comun_e4 import *  # noqa: F401,F403  (config, cargas y funciones de
 def main():
     sr = nc(f"senal_residuo_{c4.AJUSTE[0]}-{c4.AJUSTE[1]}.nc")
     obs = series().tos_obs.sel(estacion="anual", anio_obs=slice(c4.AJUSTE[0], c4.OBS_FIN))
-    fig, axs = plt.subplots(2, 2, figsize=(10, 6.4), layout="constrained", sharex=True, sharey=True)
-    for i, var in enumerate(CAJAS):
-        for j, ref in enumerate(REFS):
-            ax = axs[i, j]
+    fig, axs = plt.subplots(1, 2, figsize=(10, 3.9), layout="constrained", sharex=True, sharey=True)
+    ref = REF
+    for j, var in enumerate(CAJAS):
+        if True:
+            ax = axs[j]
             r0, r1 = c4.REFERENCIAS[ref]
             ax.axvspan(r0, r1 + 1, color="0.92", zorder=0)
             for esc in ESCS:
@@ -40,11 +41,10 @@ def main():
             ax.axhline(0, color="0.5", lw=0.6)
             ax.set_xlim(c4.AJUSTE[0], c4.AJUSTE[1])
             if j == 0:
-                ax.set_ylabel(f"ΔT {NOM_VAR[var]} [°C]")
-            p0.titulo_panel(ax, LETRAS[2 * i + j], f"{NOM_VAR[var]}, {NOM_REF[ref]}")
-    axs[1, 0].set_xlabel("Año")
-    axs[1, 1].set_xlabel("Año")
-    h, l = axs[0, 0].get_legend_handles_labels()
+                ax.set_ylabel(f"ΔT [°C] (respecto de {ref})")
+            ax.set_xlabel("Año")
+            p0.titulo_panel(ax, LETRAS[j], NOM_VAR[var])
+    h, l = axs[0].get_legend_handles_labels()
     fig.legend(h, l, loc="outside lower center", ncol=5, frameon=False, fontsize=8)
     fig.suptitle(f"Señal forzada de la TSM anual: media y p10-p90 de {len(SEL)} modelos (sombra gris: referencia)")
     guardar(fig, "01_senal_cajas")

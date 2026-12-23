@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""plotA11 -- Figura A11 del informe E4: figures/e4/e4_A11_indice_calentamiento.png
+"""plotA10 -- Figura A10 del informe E4: figures/e4/e4_A10_indice_calentamiento.png
 
 Calentamiento medio de la banda 30S-30N, como la Fig. 1a de Gopika et
 al. (2024): anomalia anual respecto de 1901-1950 (base del ToD, ver
@@ -9,7 +9,7 @@ escenario. Es la base del indice W(t) sobre el que se regresa la TSM de
 cada caja para el ToD.
 
 Entrada: series_estacionales_*.nc (r01)
-Uso: python3 scripts_e4/plotA11_indice_calentamiento.py   (o bash rune4plot.sh A11)
+Uso: python3 scripts_e4/plotA10_indice_calentamiento.py   (o bash rune4plot.sh A10)
 """
 import sys
 from pathlib import Path
@@ -48,7 +48,7 @@ def main():
     ax.grid(lw=0.4, alpha=0.4)
     ax.legend(fontsize=8, frameon=False, loc="upper left")
     fig.suptitle(f"Calentamiento medio 30°S-30°N (ref. {c4.TOD_BASE[0]}-{c4.TOD_BASE[1]}), {len(SEL)} modelos y ERSSTv5")
-    guardar(fig, "A11_indice_calentamiento")
+    guardar(fig, "A10_indice_calentamiento")
 
 
 if __name__ == "__main__":
